@@ -373,7 +373,7 @@ def write_blocks(st):
 {named_block(ngc)}
 {named_block(txs)}
       <div class="look__result" id="look-any">
-        <h3>Anywhere on the sky</h3>
+        <h3>Anywhere on the Sky</h3>
         <p class="look__what">Searching everywhere means checking about {fmt(st['patches_about'])} patches and keeping the brightest. Its score says how far above its band's average it is, in steps of the usual chance wobble.</p>
         <figure class="strip">
 {any_svg}
