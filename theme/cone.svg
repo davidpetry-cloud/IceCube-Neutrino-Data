@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24" viewBox="0 0 120 24">
+  <!-- A muon track (moving right) and the cone-shaped front of its Cherenkov light, like a
+       boat's wake. In ice the light leaves at about 41 degrees to the track, so the front
+       sits about 49 degrees from it. Section-heading flourish, used as a CSS mask coloured
+       by a token. Decorative. -->
+  <g fill="none" stroke="#000" stroke-linecap="round">
+    <path d="M4 12H110" stroke-width="1.6"/>
+    <path d="M110 12l-8.5-9.8M110 12l-8.5 9.8M90 12l-8.5-9.8M90 12l-8.5 9.8M70 12l-8.5-9.8M70 12l-8.5 9.8M50 12l-8.5-9.8M50 12l-8.5 9.8" stroke-width="1"/>
+  </g>
+  <circle cx="111" cy="12" r="3" fill="#000"/>
+</svg>

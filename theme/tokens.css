@@ -1,0 +1,116 @@
+/* Theme tokens: "Light under the ice."
+   Light theme: warm sandstone page (no bright white; white is for print only).
+   Dark theme: polar night over the South Pole, with Cherenkov blue and aurora.
+   The frame (header, footer) is polar night in both themes.
+   Colours are oklch(). Contrast is checked by tools/contrast.mjs; run it after any change.
+   Token naming (as in David's course): a bare hue (--cherenkov, --aurora, --gold, --bronze)
+   is for borders and fills only. Its -text twin is the shade that passes as text.
+   --ink* flips in dark mode, so it is never a background. */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --paper:        oklch(0.912 0.025 80);   /* #EBE1CF sandstone page */
+  --card:         oklch(0.937 0.023 80);    /* one gentle step lighter */
+  --card-sunk:    oklch(0.88 0.028 78);   /* wells: tables, code, figure grounds */
+  --ink:          oklch(0.25 0.035 262);  /* night-blue ink, not brown */
+  --ink-soft:     oklch(0.40 0.03 262);
+  --link:         oklch(0.42 0.14 258);
+  --edge:         oklch(0.56 0.03 262);   /* box outlines, grid lines: 3:1 */
+  --line:         oklch(0.80 0.025 78);   /* lines inside tables only, never an outline */
+  --cherenkov:      oklch(0.52 0.16 256); /* the blue glow a muon leaves in ice */
+  --cherenkov-text: oklch(0.42 0.15 258);
+  --aurora:         oklch(0.55 0.10 172); /* aurora australis green */
+  --aurora-text:    oklch(0.42 0.08 175);
+  --gold:           oklch(0.58 0.11 82);  /* Gold alerts (always with a shape and a word) */
+  --gold-text:      oklch(0.44 0.09 78);
+  --bronze:         oklch(0.54 0.10 48);  /* Bronze alerts */
+  --bronze-text:    oklch(0.44 0.10 45);
+  --sodium:         oklch(0.62 0.12 64);  /* the station's lamp: highlights, never body text */
+  --sodium-text:    oklch(0.45 0.095 60);
+  --focus:          oklch(0.50 0.105 60);  /* focus ring, 3:1 on every surface */
+  --btn-bg:       oklch(0.30 0.06 262);
+  --on-btn:       oklch(0.95 0.015 80);
+  --btn-edge:     oklch(0.30 0.06 262);
+  --lift:    0 1px 2px oklch(0.3 0.04 60 / 0.10), 0 6px 18px oklch(0.3 0.04 60 / 0.10);
+  --lift-hi: 0 2px 4px oklch(0.3 0.04 60 / 0.12), 0 14px 30px oklch(0.3 0.04 60 / 0.16);
+  /* Sky-map energy ramp (sequential, low to high muon energy): ice to deep Cherenkov */
+  --e1: oklch(0.82 0.05 230);
+  --e2: oklch(0.70 0.09 240);
+  --e3: oklch(0.58 0.13 250);
+  --e4: oklch(0.46 0.15 258);
+  --e5: oklch(0.34 0.13 265);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper:        oklch(0.17 0.035 262);  /* polar night, not grey */
+  --card:         oklch(0.22 0.04 260);
+  --card-sunk:    oklch(0.14 0.03 262);
+  --ink:          oklch(0.93 0.015 245);
+  --ink-soft:     oklch(0.80 0.02 245);
+  --link:         oklch(0.80 0.10 240);
+  --edge:         oklch(0.56 0.04 255);
+  --line:         oklch(0.32 0.035 258);
+  --cherenkov:      oklch(0.68 0.13 245);
+  --cherenkov-text: oklch(0.80 0.10 240);
+  --aurora:         oklch(0.70 0.12 168);
+  --aurora-text:    oklch(0.82 0.10 168);
+  --gold:           oklch(0.75 0.12 85);
+  --gold-text:      oklch(0.85 0.11 88);
+  --bronze:         oklch(0.66 0.10 52);
+  --bronze-text:    oklch(0.80 0.08 55);
+  --sodium:         oklch(0.76 0.14 68);
+  --sodium-text:    oklch(0.84 0.12 72);
+  --focus:          oklch(0.80 0.14 72);
+  --btn-bg:       oklch(0.80 0.09 240);
+  --on-btn:       oklch(0.18 0.035 262);
+  --btn-edge:     oklch(0.80 0.09 240);
+  --lift:    0 1px 2px oklch(0 0 0 / 0.35), 0 6px 18px oklch(0 0 0 / 0.35);
+  --lift-hi: 0 2px 4px oklch(0 0 0 / 0.4), 0 14px 30px oklch(0 0 0 / 0.5), 0 0 24px oklch(0.68 0.13 245 / 0.18);
+  --e1: oklch(0.36 0.07 255);
+  --e2: oklch(0.48 0.10 250);
+  --e3: oklch(0.60 0.12 245);
+  --e4: oklch(0.73 0.11 238);
+  --e5: oklch(0.86 0.08 230);
+}
+
+/* The frame: polar night in both themes (header, footer, the dark band behind data art).
+   Kept apart from the themed tokens because it doesn't flip. */
+:root {
+  --frame-bg:       oklch(0.16 0.04 264);
+  --frame-bg-2:     oklch(0.21 0.05 258);
+  --frame-ink:      oklch(0.94 0.015 245);
+  --frame-ink-soft: oklch(0.82 0.03 240);
+  --frame-accent:   oklch(0.82 0.11 170);  /* aurora line and eyebrow text */
+  --focus-frame:    oklch(0.80 0.14 72);
+
+  /* Type: Bodoni Moda for display (the engraved look of old star atlases),
+     Atkinson Hyperlegible Next for reading, Atkinson Hyperlegible Mono for numbers.
+     All three are OFL, to be self-hosted from fonts/ (no third-party requests). */
+  --font-display: "Bodoni Moda", "Bodoni 72", "Didot", Georgia, serif;
+  --font-text: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --font-data: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* One type scale (1rem = 17px, from html { font-size: 106.25% }). Nothing under 11px. */
+  --fs-xs: 0.8rem;      /* 13.6px: labels only (ids, units, legends) */
+  --fs-sm: 0.9rem;      /* 15.3px */
+  --fs-base: 1rem;      /* 17px body */
+  --fs-md: 1.125rem;    /* 19.1px */
+  --fs-lg: 1.25rem;     /* 21.3px */
+  --fs-xl: 1.7rem;      /* 28.9px */
+  --fs-display: clamp(2.1rem, 1.4rem + 3.2vw, 3.6rem);
+  --lh-display: 1.08;
+  --lh-heading: 1.2;
+  --lh-body: 1.62;
+  --measure: 66ch;
+
+  /* One spacing scale: 0 2 4 8 12 16 24 32 48px */
+  --s0: 0; --s1: 2px; --s2: 4px; --s3: 8px; --s4: 12px; --s5: 16px; --s6: 24px; --s7: 32px; --s8: 48px;
+  /* Corners: the cut-corner "facet" of a hexagon on cards, round elsewhere */
+  --r-sm: 4px; --r-md: 8px; --r-lg: 14px; --r-pill: 999px;
+  --facet: 14px;        /* size of the cut corner on cards */
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 220ms;
+}

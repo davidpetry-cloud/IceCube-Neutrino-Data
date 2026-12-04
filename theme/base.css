@@ -1,0 +1,158 @@
+/* Base styles and components for the theme. Every value comes from tokens.css.
+   Ornament lives in the frame; reading areas stay calm. */
+
+html { font-size: 106.25%; } /* 1rem = 17px; the reader's own text size still applies */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--fs-base) / var(--lh-body) var(--font-text);
+  font-optical-sizing: auto;
+}
+
+:where(p, li, dd, figcaption) { max-width: var(--measure); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; font-optical-sizing: auto; margin: 0 0 var(--s4); }
+h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -0.01em; }
+h2 { font-size: var(--fs-xl); line-height: var(--lh-heading); }
+h3 { font-size: var(--fs-lg); line-height: var(--lh-heading); }
+p { margin: 0 0 var(--s5); }
+
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: var(--r-sm); }
+
+/* A glossed scientific term: the real word, then plain words */
+dfn { font-style: normal; font-weight: 700; color: var(--cherenkov-text); }
+
+.num, td.num, .data { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+/* ---------- The frame: polar night, string-grid tile, grain, ice horizon ---------- */
+.frame {
+  position: relative;
+  isolation: isolate;
+  color: var(--frame-ink);
+  background:
+    url("grain.svg"),
+    radial-gradient(120% 90% at 80% 0%, var(--frame-bg-2), transparent 60%),
+    var(--frame-bg);
+  padding: var(--s8) var(--s6) var(--s7);
+}
+.frame::before { /* the detector's string grid, as a tile; decorative */
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  background: var(--frame-accent);
+  -webkit-mask: url("strings-tile.svg") 0 0 / 40px 69.28px repeat;
+          mask: url("strings-tile.svg") 0 0 / 40px 69.28px repeat;
+  opacity: 0.13;
+}
+.frame :focus-visible { outline-color: var(--focus-frame); }
+.frame a { color: var(--frame-ink); }
+.eyebrow {
+  font-size: var(--fs-sm); letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--frame-accent); margin: 0 0 var(--s4);
+}
+.frame .lede { color: var(--frame-ink-soft); font-size: var(--fs-md); }
+.horizon { display: block; width: 100%; height: 40px; margin-top: -1px; }
+.horizon .ice { fill: var(--frame-bg); }
+.horizon .glow { fill: none; stroke: var(--frame-accent); stroke-width: 1.5; }
+
+/* ---------- Section heading flourish: a Cherenkov cone ---------- */
+.flourish::after {
+  content: "";
+  display: block;
+  width: 120px; height: 24px; margin-top: var(--s3);
+  background: var(--cherenkov);
+  -webkit-mask: url("cone.svg") no-repeat; mask: url("cone.svg") no-repeat;
+}
+
+/* ---------- Cards: a hexagon's cut corner where supported, round elsewhere ---------- */
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--edge);
+  border-radius: var(--facet) var(--r-sm) var(--facet) var(--r-sm);
+  corner-shape: bevel round bevel round;
+  box-shadow: var(--lift);
+  padding: clamp(var(--s5), 4vw, var(--s6));
+  transition: box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.card:hover { box-shadow: var(--lift-hi); }
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover { transform: translateY(-6px); } /* a straight lift; nothing tilts */
+}
+.card--gold { border-color: var(--gold); }
+.card--bronze { border-color: var(--bronze); }
+
+/* Alert-type chip: a shape and a word, never colour alone */
+.chip {
+  display: inline-flex; align-items: center; gap: var(--s3);
+  font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  background: var(--card); border: 1.5px solid currentColor; border-radius: var(--r-pill);
+  padding: var(--s1) var(--s4);
+}
+.chip--gold { color: var(--gold-text); }
+.chip--bronze { color: var(--bronze-text); }
+.chip svg { width: 0.9em; height: 0.9em; fill: currentColor; }
+
+/* "Chance it came from space": 20 hexagons, a number and words */
+.odds { display: grid; gap: var(--s3); margin: var(--s5) 0; }
+.odds__label { font-size: var(--fs-base); }
+.odds__hexes { display: grid; grid-template-columns: repeat(10, 18px); gap: var(--s2); } /* two rows of ten: easy to count */
+.odds__hexes svg { width: 18px; height: 20px; }
+.odds__hexes .on { fill: var(--cherenkov); stroke: var(--cherenkov); }
+.odds__hexes .off { fill: none; stroke: var(--edge); }
+
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--s2) var(--s5); margin: 0; }
+dl.facts dt { color: var(--ink-soft); }
+dl.facts dd { margin: 0; }
+.card { container-type: inline-size; }
+@container (max-width: 24rem) {
+  dl.facts { grid-template-columns: 1fr; gap: 0; }
+  dl.facts dd { margin-bottom: var(--s3); }
+}
+
+/* ---------- Buttons: 44px tall, a 2px ring so the shape shows in both themes ---------- */
+.btn {
+  min-height: 44px; padding: var(--s3) var(--s6);
+  font: 700 var(--fs-base) / 1.2 var(--font-text);
+  border-radius: var(--r-md); border: 2px solid var(--btn-edge); cursor: pointer;
+  transition: background-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.btn--primary { background: var(--btn-bg); color: var(--on-btn); }
+.btn--quiet { background: transparent; color: var(--ink); }
+.btn--quiet:hover { background: var(--card-sunk); }
+
+/* ---------- Tables, written twice so nothing scrolls sideways at 320px ---------- */
+.data-wrap { container-type: inline-size; }
+table.data { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+table.data caption { text-align: left; font-family: var(--font-text); font-weight: 700; margin-bottom: var(--s3); }
+table.data th, table.data td { padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); text-align: left; }
+table.data th { font-family: var(--font-text); color: var(--ink-soft); font-weight: 700; }
+table.data td.num { text-align: right; }
+.ref-list { display: none; list-style: none; padding: 0; margin: 0; }
+.ref-list li { border-top: 1px solid var(--line); padding: var(--s4) 0; }
+@container (max-width: 34rem) {
+  table.data { display: none; }
+  .ref-list { display: block; }
+}
+
+/* ---------- Figures ---------- */
+figure { margin: 0; }
+.sky { width: 100%; height: auto; display: block; background: var(--card-sunk); border-radius: var(--r-lg); }
+.sky .outline { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+.sky .grid { fill: none; stroke: var(--line); stroke-width: 1; }
+.sky .plane { fill: none; stroke: var(--aurora); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sky .gold { fill: var(--gold); stroke: var(--paper); stroke-width: 1.5; }
+.sky .bronze { fill: none; stroke: var(--bronze); stroke-width: 2.5; }
+figcaption { font-size: var(--fs-sm); color: var(--ink-soft); margin-top: var(--s3); }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: var(--s4); padding: 0; list-style: none; }
+.swatches li { font-size: var(--fs-xs); }
+.swatches span { display: block; height: 40px; border-radius: var(--r-sm); border: 1.5px solid var(--edge); margin-bottom: var(--s2); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media print {
+  .frame { background: none; color: #000; } .frame::before, .horizon { display: none; }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'">
+<title>Theme specimen · Light under the ice (prototype)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="specimen.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="hex" viewBox="0 0 18 20"><path d="M9 1L17 5.5V14.5L9 19L1 14.5V5.5Z" stroke-width="1.5"/></symbol></svg>
+<a class="skip" href="#main">Skip to the specimen</a>
+<header class="frame">
+  <div class="frame__inner">
+    <p class="eyebrow">Prototype · theme specimen</p>
+    <h1>Light under the ice</h1>
+    <p class="lede">A theme for a learning project about IceCube's public neutrino data: polar night, Cherenkov blue, aurora green and the station's sodium lamp, on a tile drawn from the detector's own string grid.</p>
+    <p class="disclaimer">Not affiliated with or endorsed by the IceCube Collaboration, the NSF or the University of Wisconsin–Madison. Data: IceCat-1, CC0.</p>
+  </div>
+</header>
+<svg class="horizon" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ice" d="M0 0H1200V10Q600 46 0 10Z"/><path class="glow" d="M0 10Q600 46 1200 10"/></svg>
+<main id="main" class="panels">
+  <section class="panel" data-theme="light" aria-labelledby="h-l">
+    <h2 class="flourish" id="h-l">Light theme: sandstone</h2>
+    <p>A <dfn>neutrino</dfn> is a tiny particle with no electric charge. It passes through almost everything, so catching one takes a cubic kilometer of ice. When one does hit, it can make a <dfn>muon</dfn>, which leaves a trail of faint blue <dfn>Cherenkov light</dfn>.</p>
+
+    <article class="card card--gold" aria-labelledby="a-l">
+      <p class="chip chip--gold"><svg aria-hidden="true" focusable="false" viewBox="0 0 10 10"><path d="M5 0L10 5L5 10L0 5Z"/></svg>Gold alert</p>
+      <h3 id="a-l">IC110610A</h3>
+      <dl class="facts">
+        <dt>When</dt><dd class="data">10 June 2011, 10:13 UTC</dd>
+        <dt>Where in the sky</dt><dd class="data">RA 272.55°, Dec +35.64°</dd>
+        <dt>Energy</dt><dd class="data">about 294 TeV</dd>
+      </dl>
+      <div class="odds">
+        <p class="odds__label" id="o-l"><strong>Chance it came from space: 75%.</strong> Three in four alerts like this one would be from space; one in four would come from our own air. We can't tell which this one is.</p>
+        <div class="odds__hexes" role="img" aria-label="15 of 20 hexagons filled: a 75% chance this event came from space"><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg></div>
+      </div>
+      <p><button class="btn btn--primary" type="button" aria-describedby="note-l">Show where it might be</button>
+         <button class="btn btn--quiet" type="button" aria-describedby="note-l">Next alert</button></p>
+      <p class="note" id="note-l">Sample buttons: they do nothing in this specimen.</p>
+    </article>
+
+    <figure class="sky-fig">
+      <svg class="sky" viewBox="0 0 400 200" role="img" aria-labelledby="s-l">
+        <title id="s-l">Whole-sky map, equal-area. Two Gold alerts, IC110610A in the northern sky and IC110514A near the celestial equator, and one Bronze alert, IC110616A, near the equator on the other side. A dashed line marks the plane of our galaxy.</title>
+        <ellipse class="outline" cx="200" cy="100" rx="190" ry="95"/>
+        <path class="grid" d="M10 100H390 M35.5 52.5Q200 66 364.5 52.5 M35.5 147.5Q200 134 364.5 147.5 M105 17.7Q200 33.5 295 17.7 M105 182.3Q200 166.5 295 182.3 M200 5V195 M200 5Q323 28 334.4 100Q323 172 200 195 M200 5Q277 22 269.5 100Q277 178 200 195 M200 5Q77 28 65.6 100Q77 172 200 195 M200 5Q123 22 130.5 100Q123 178 200 195"/>
+        <path class="plane" d="M288.4 15.9 L285.8 16.6 L283.9 17.6 L282.7 18.7 L282.0 20.0 L281.9 21.5 L282.1 23.2 L282.8 25.1 L283.7 27.2 L284.7 29.4 L285.9 31.7 L287.2 34.2 L288.4 36.8 L289.7 39.5 L290.8 42.3 L291.9 45.2 L292.9 48.1 L293.8 51.1 L294.5 54.2 L295.1 57.3 L295.6 60.4 L295.9 63.7 L296.0 66.9 L296.0 70.2 L295.8 73.4 L295.5 76.7 L295.0 80.1 L294.3 83.4 L293.5 86.7 L292.6 90.1 L291.4 93.4 L290.2 96.8 L288.7 100.1 L287.1 103.4 L285.4 106.7 L283.5 109.9 L281.4 113.2 L279.2 116.4 L276.9 119.6 L274.5 122.7 L271.9 125.8 L269.1 128.9 L266.3 131.9 L263.3 134.8 L260.2 137.7 L256.9 140.5 L253.6 143.3 L250.2 146.0 L246.6 148.5 L243.0 151.0 L239.3 153.4 L235.6 155.7 L231.7 157.9 L227.8 160.0 L223.9 161.9 L220.0 163.6 L216.0 165.2 L212.0 166.6 L208.0 167.8 L204.0 168.8 L200.0 169.5 L195.9 169.9 L191.9 170.1 L187.7 170.1 L183.5 169.7 L179.2 169.1 L174.8 168.3 L170.4 167.2 L165.9 165.9 L161.4 164.5 L156.8 162.8 L152.3 161.0 L147.8 159.0 L143.3 156.9 L138.9 154.6 L134.6 152.2 L130.3 149.8 L126.2 147.2 L122.2 144.5 L118.4 141.7 L114.6 138.9 L111.1 135.9 L107.6 132.9 L104.4 129.8 L101.3 126.7 L98.4 123.5 L95.7 120.2 L93.1 117.0 L90.8 113.6 L88.6 110.2 L86.7 106.8 L84.9 103.4 L83.4 99.9 L82.0 96.4 L80.9 92.9 L80.0 89.4 L79.3 85.9 L78.8 82.4 L78.6 78.9 L78.5 75.4 L78.7 71.9 L79.1 68.4 L79.7 65.0 L80.5 61.6 L81.6 58.2 L82.8 54.9 L84.3 51.6 L85.9 48.4 L87.7 45.2 L89.7 42.1 L91.8 39.1 L94.0 36.2 L96.3 33.4 L98.7 30.7 L101.1 28.2 L103.4 25.7 L105.6 23.4 L107.7 21.3 L109.4 19.3 L110.7 17.5"/>
+        <path class="gold" d="M110.7 49.7L116.7 55.7L110.7 61.7L104.7 55.7Z"/>
+        <path class="gold" d="M248.4 96.3L254.4 102.3L248.4 108.3L242.4 102.3Z"/>
+        <circle class="bronze" cx="322.4" cy="92.9" r="5"/>
+      </svg>
+      <figcaption>Three alerts from IceCat-1 on an equal-area sky map (Hammer projection), right ascension increasing to the left. Filled diamonds: Gold. Rings: Bronze. Dashed line: the Milky Way's plane. Each alert's 90% region is a few degrees across, too small to draw at this size.</figcaption>
+    </figure>
+
+    <div class="data-wrap">
+      <table class="data">
+        <caption>The first three alert tracks in IceCat-1</caption>
+        <thead><tr><th scope="col">Alert</th><th scope="col">Kind</th><th scope="col">RA</th><th scope="col">Dec</th><th scope="col">Energy (TeV)</th><th scope="col">From space</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="data">IC110514A</th><td>Gold</td><td class="num">138.47°</td><td class="num">−1.94°</td><td class="num">187</td><td class="num">51%</td></tr>
+          <tr><th scope="row" class="data">IC110610A</th><td>Gold</td><td class="num">272.55°</td><td class="num">+35.64°</td><td class="num">294</td><td class="num">75%</td></tr>
+          <tr><th scope="row" class="data">IC110616A</th><td>Bronze</td><td class="num">71.15°</td><td class="num">+5.38°</td><td class="num">109</td><td class="num">26%</td></tr>
+        </tbody>
+      </table>
+      <ul class="ref-list" aria-label="The first three alert tracks in IceCat-1">
+        <li><strong class="data">IC110514A</strong> · Gold · RA <span class="data">138.47°</span>, Dec <span class="data">−1.94°</span> · <span class="data">187</span> TeV · <span class="data">51%</span> from space</li>
+        <li><strong class="data">IC110610A</strong> · Gold · RA <span class="data">272.55°</span>, Dec <span class="data">+35.64°</span> · <span class="data">294</span> TeV · <span class="data">75%</span> from space</li>
+        <li><strong class="data">IC110616A</strong> · Bronze · RA <span class="data">71.15°</span>, Dec <span class="data">+5.38°</span> · <span class="data">109</span> TeV · <span class="data">26%</span> from space</li>
+      </ul>
+    </div>
+
+    <h3>Colours</h3>
+    <ul class="swatches">
+      <li><span class="sw-paper"></span>paper</li><li><span class="sw-card"></span>card</li><li><span class="sw-ink"></span>ink</li>
+      <li><span class="sw-cherenkov"></span>cherenkov</li><li><span class="sw-aurora"></span>aurora</li><li><span class="sw-sodium"></span>sodium</li>
+      <li><span class="sw-gold"></span>gold</li><li><span class="sw-bronze"></span>bronze</li>
+      <li><span class="sw-e1"></span>energy 1</li><li><span class="sw-e3"></span>energy 3</li><li><span class="sw-e5"></span>energy 5</li>
+    </ul>
+  </section>
+  <section class="panel" data-theme="dark" aria-labelledby="h-d">
+    <h2 class="flourish" id="h-d">Dark theme: polar night</h2>
+    <p>A <dfn>neutrino</dfn> is a tiny particle with no electric charge. It passes through almost everything, so catching one takes a cubic kilometer of ice. When one does hit, it can make a <dfn>muon</dfn>, which leaves a trail of faint blue <dfn>Cherenkov light</dfn>.</p>
+
+    <article class="card card--gold" aria-labelledby="a-d">
+      <p class="chip chip--gold"><svg aria-hidden="true" focusable="false" viewBox="0 0 10 10"><path d="M5 0L10 5L5 10L0 5Z"/></svg>Gold alert</p>
+      <h3 id="a-d">IC110610A</h3>
+      <dl class="facts">
+        <dt>When</dt><dd class="data">10 June 2011, 10:13 UTC</dd>
+        <dt>Where in the sky</dt><dd class="data">RA 272.55°, Dec +35.64°</dd>
+        <dt>Energy</dt><dd class="data">about 294 TeV</dd>
+      </dl>
+      <div class="odds">
+        <p class="odds__label" id="o-d"><strong>Chance it came from space: 75%.</strong> Three in four alerts like this one would be from space; one in four would come from our own air. We can't tell which this one is.</p>
+        <div class="odds__hexes" role="img" aria-label="15 of 20 hexagons filled: a 75% chance this event came from space"><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="on"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg><svg aria-hidden="true" focusable="false"><use href="#hex" class="off"/></svg></div>
+      </div>
+      <p><button class="btn btn--primary" type="button" aria-describedby="note-d">Show where it might be</button>
+         <button class="btn btn--quiet" type="button" aria-describedby="note-d">Next alert</button></p>
+      <p class="note" id="note-d">Sample buttons: they do nothing in this specimen.</p>
+    </article>
+
+    <figure class="sky-fig">
+      <svg class="sky" viewBox="0 0 400 200" role="img" aria-labelledby="s-d">
+        <title id="s-d">Whole-sky map, equal-area. Two Gold alerts, IC110610A in the northern sky and IC110514A near the celestial equator, and one Bronze alert, IC110616A, near the equator on the other side. A dashed line marks the plane of our galaxy.</title>
+        <ellipse class="outline" cx="200" cy="100" rx="190" ry="95"/>
+        <path class="grid" d="M10 100H390 M35.5 52.5Q200 66 364.5 52.5 M35.5 147.5Q200 134 364.5 147.5 M105 17.7Q200 33.5 295 17.7 M105 182.3Q200 166.5 295 182.3 M200 5V195 M200 5Q323 28 334.4 100Q323 172 200 195 M200 5Q277 22 269.5 100Q277 178 200 195 M200 5Q77 28 65.6 100Q77 172 200 195 M200 5Q123 22 130.5 100Q123 178 200 195"/>
+        <path class="plane" d="M288.4 15.9 L285.8 16.6 L283.9 17.6 L282.7 18.7 L282.0 20.0 L281.9 21.5 L282.1 23.2 L282.8 25.1 L283.7 27.2 L284.7 29.4 L285.9 31.7 L287.2 34.2 L288.4 36.8 L289.7 39.5 L290.8 42.3 L291.9 45.2 L292.9 48.1 L293.8 51.1 L294.5 54.2 L295.1 57.3 L295.6 60.4 L295.9 63.7 L296.0 66.9 L296.0 70.2 L295.8 73.4 L295.5 76.7 L295.0 80.1 L294.3 83.4 L293.5 86.7 L292.6 90.1 L291.4 93.4 L290.2 96.8 L288.7 100.1 L287.1 103.4 L285.4 106.7 L283.5 109.9 L281.4 113.2 L279.2 116.4 L276.9 119.6 L274.5 122.7 L271.9 125.8 L269.1 128.9 L266.3 131.9 L263.3 134.8 L260.2 137.7 L256.9 140.5 L253.6 143.3 L250.2 146.0 L246.6 148.5 L243.0 151.0 L239.3 153.4 L235.6 155.7 L231.7 157.9 L227.8 160.0 L223.9 161.9 L220.0 163.6 L216.0 165.2 L212.0 166.6 L208.0 167.8 L204.0 168.8 L200.0 169.5 L195.9 169.9 L191.9 170.1 L187.7 170.1 L183.5 169.7 L179.2 169.1 L174.8 168.3 L170.4 167.2 L165.9 165.9 L161.4 164.5 L156.8 162.8 L152.3 161.0 L147.8 159.0 L143.3 156.9 L138.9 154.6 L134.6 152.2 L130.3 149.8 L126.2 147.2 L122.2 144.5 L118.4 141.7 L114.6 138.9 L111.1 135.9 L107.6 132.9 L104.4 129.8 L101.3 126.7 L98.4 123.5 L95.7 120.2 L93.1 117.0 L90.8 113.6 L88.6 110.2 L86.7 106.8 L84.9 103.4 L83.4 99.9 L82.0 96.4 L80.9 92.9 L80.0 89.4 L79.3 85.9 L78.8 82.4 L78.6 78.9 L78.5 75.4 L78.7 71.9 L79.1 68.4 L79.7 65.0 L80.5 61.6 L81.6 58.2 L82.8 54.9 L84.3 51.6 L85.9 48.4 L87.7 45.2 L89.7 42.1 L91.8 39.1 L94.0 36.2 L96.3 33.4 L98.7 30.7 L101.1 28.2 L103.4 25.7 L105.6 23.4 L107.7 21.3 L109.4 19.3 L110.7 17.5"/>
+        <path class="gold" d="M110.7 49.7L116.7 55.7L110.7 61.7L104.7 55.7Z"/>
+        <path class="gold" d="M248.4 96.3L254.4 102.3L248.4 108.3L242.4 102.3Z"/>
+        <circle class="bronze" cx="322.4" cy="92.9" r="5"/>
+      </svg>
+      <figcaption>Three alerts from IceCat-1 on an equal-area sky map (Hammer projection), right ascension increasing to the left. Filled diamonds: Gold. Rings: Bronze. Dashed line: the Milky Way's plane. Each alert's 90% region is a few degrees across, too small to draw at this size.</figcaption>
+    </figure>
+
+    <div class="data-wrap">
+      <table class="data">
+        <caption>The first three alert tracks in IceCat-1</caption>
+        <thead><tr><th scope="col">Alert</th><th scope="col">Kind</th><th scope="col">RA</th><th scope="col">Dec</th><th scope="col">Energy (TeV)</th><th scope="col">From space</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" class="data">IC110514A</th><td>Gold</td><td class="num">138.47°</td><td class="num">−1.94°</td><td class="num">187</td><td class="num">51%</td></tr>
+          <tr><th scope="row" class="data">IC110610A</th><td>Gold</td><td class="num">272.55°</td><td class="num">+35.64°</td><td class="num">294</td><td class="num">75%</td></tr>
+          <tr><th scope="row" class="data">IC110616A</th><td>Bronze</td><td class="num">71.15°</td><td class="num">+5.38°</td><td class="num">109</td><td class="num">26%</td></tr>
+        </tbody>
+      </table>
+      <ul class="ref-list" aria-label="The first three alert tracks in IceCat-1">
+        <li><strong class="data">IC110514A</strong> · Gold · RA <span class="data">138.47°</span>, Dec <span class="data">−1.94°</span> · <span class="data">187</span> TeV · <span class="data">51%</span> from space</li>
+        <li><strong class="data">IC110610A</strong> · Gold · RA <span class="data">272.55°</span>, Dec <span class="data">+35.64°</span> · <span class="data">294</span> TeV · <span class="data">75%</span> from space</li>
+        <li><strong class="data">IC110616A</strong> · Bronze · RA <span class="data">71.15°</span>, Dec <span class="data">+5.38°</span> · <span class="data">109</span> TeV · <span class="data">26%</span> from space</li>
+      </ul>
+    </div>
+
+    <h3>Colours</h3>
+    <ul class="swatches">
+      <li><span class="sw-paper"></span>paper</li><li><span class="sw-card"></span>card</li><li><span class="sw-ink"></span>ink</li>
+      <li><span class="sw-cherenkov"></span>cherenkov</li><li><span class="sw-aurora"></span>aurora</li><li><span class="sw-sodium"></span>sodium</li>
+      <li><span class="sw-gold"></span>gold</li><li><span class="sw-bronze"></span>bronze</li>
+      <li><span class="sw-e1"></span>energy 1</li><li><span class="sw-e3"></span>energy 3</li><li><span class="sw-e5"></span>energy 5</li>
+    </ul>
+  </section>
+</main>
+<footer class="frame frame--foot">
+  <p>Display type: Bodoni Moda. Reading type: Atkinson Hyperlegible Next. Numbers: Atkinson Hyperlegible Mono. All three are OFL and will be self-hosted; until they're added, this page falls back to fonts already on your device.</p>
+</footer>
+</body>
+</html>
