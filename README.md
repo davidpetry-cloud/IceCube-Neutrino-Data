@@ -14,7 +14,7 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 
 **Status: public prototype.**
 - **Live (prototype):** https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/
-- What exists: a plan, a theme with self-hosted fonts, three pieces of data art, a drawing of the Cherenkov shockwave, the first lesson, "Real Sky or Shuffled Sky?", "A Neutrino's Journey", an animated explainer of where cosmic neutrinos start and how they reach the ice, and "The Alert Desk", a lesson on what an alert's chance of coming from space means
+- What exists: a plan, a theme with self-hosted fonts, three pieces of data art, a drawing of the Cherenkov shockwave, the first lesson, "Real Sky or Shuffled Sky?", "A Neutrino's Journey", an animated explainer of where cosmic neutrinos start and how they reach the ice (with a to-scale moving picture of the muon's cone of light), and "The Alert Desk", a lesson on what an alert's chance of being made in deep space means, why those neutrinos matter, and one real alert followed in three parts. Every lesson step is one panel ending in a "Keep this" line, and every moving figure has a Pause button
 - This project is not affiliated with or endorsed by the IceCube Collaboration, the NSF or
   UW–Madison.
 - The data is IceCube's, released as CC0.
@@ -27,7 +27,8 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 | `docs/theme.md` | The "Light Under The Ice" theme: colours, type, layout, contrast results |
 | `docs/data-art.md` | How the data art is made, and what it does and doesn't show |
 | `theme/` | Tokens, base styles, self-hosted OFL fonts (`theme/fonts/`), ornaments, the data art, and `specimen.html`, which shows both themes |
-| `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py`, `make_season_ribbon.py` |
+| `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py`, `make_season_ribbon.py`, `make_shockwave.py`, and one script per lesson: `make_idea_a.py`, `make_journey.py`, `make_idea_b.py` |
+| `site/` | The three lessons, their figures (`site/art/`, each moving figure with a `-still` twin), `figure-pause.js` and `alert-desk.js` |
 | `tools/contrast.mjs` | Contrast check for every colour pairing, in both themes |
 
 ## The data art
@@ -35,7 +36,7 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 - **The sky of IceTracks-DR2:** all 1,643,355 track events from 2008 to 2022, each drawn
   as wide as its uncertainty.
 - **The alert frieze:** all 348 IceCat-1 alerts as cones of light. Each is filled up to its
-  chance of coming from space.
+  chance of being made in deep space.
 - **The season ribbon:** fourteen years as one woven ribbon. It widens as the detector grew
   from 40 strings to 86.
 

@@ -151,7 +151,6 @@ dl.tally dd { margin: 0; font-weight: 700; }
 .journey-time:has(input:checked) .pick__hint { display: none; }
 @supports not selector(:has(*)) { .pick__result { display: block; } .pick__hint { display: none; } }
 
-.recall .reveal { margin-top: var(--s4); }
 .sources { font-size: var(--fs-sm); }
 .sources li { margin-bottom: var(--s3); }
 
