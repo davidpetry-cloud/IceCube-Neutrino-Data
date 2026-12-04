@@ -1,4 +1,4 @@
-"""A neutrino's journey: three animated figures. Writes site/art/journey-{birth,travellers,earth}.svg.
+"""A Neutrino's Journey: three animated figures. Writes site/art/journey-{birth,travellers,earth}.svg.
 
 No words inside the drawings: the page gives each figure a key in HTML, so nothing shrinks
 past reading size on a phone. Every traveller has its own line shape as well as its own colour:

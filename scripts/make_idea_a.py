@@ -1,4 +1,4 @@
-"""Idea A, "Real sky or shuffled sky?": the numbers, sky maps and figures for site/real-or-shuffled.html.
+"""Idea A, "Real Sky or Shuffled Sky?": the numbers, sky maps and figures for site/real-or-shuffled.html.
 
 Reads data/raw/IceTracks-DR2/events/*.csv (run scripts/pull_data.py first). Writes:
   - site/art/score-*.webp: the real sky and three shuffled skies, drawn the same way;

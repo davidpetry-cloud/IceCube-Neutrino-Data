@@ -1,4 +1,4 @@
-// The alert desk: adds up the chances of the alerts you pick. It only does sums on this page:
+// The Alert Desk: adds up the chances of the alerts you pick. It only does sums on this page:
 // it stores nothing and sends nothing. Without it, the page tells you how to add them yourself.
 (() => {
   const LIMIT = 4;
