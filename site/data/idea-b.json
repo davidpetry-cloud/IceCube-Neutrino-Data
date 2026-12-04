@@ -81,6 +81,37 @@
     "max_km": 12685,
     "expected_from_deep_space": 126.2
   },
+  "energy_bands": [
+    {
+      "from_tev": 0,
+      "to_tev": 150,
+      "count": 170,
+      "median_chance": 0.343,
+      "through_earth": 150
+    },
+    {
+      "from_tev": 150,
+      "to_tev": 300,
+      "count": 132,
+      "median_chance": 0.512,
+      "through_earth": 98
+    },
+    {
+      "from_tev": 300,
+      "to_tev": 1000,
+      "count": 34,
+      "median_chance": 0.805,
+      "through_earth": 23
+    },
+    {
+      "from_tev": 1000,
+      "to_tev": null,
+      "count": 12,
+      "median_chance": 0.282,
+      "through_earth": 3
+    }
+  ],
+  "energy_median_tev": 151.5,
   "cards": [
     {
       "name": "IC190124A",

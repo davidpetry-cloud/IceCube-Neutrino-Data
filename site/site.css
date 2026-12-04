@@ -298,3 +298,7 @@ dl.tally dd { margin: 0; font-weight: 700; }
 .define { margin-bottom: var(--s5); padding: var(--s4) var(--s5); background: var(--card-sunk); border-left: 4px solid var(--cherenkov); border-radius: 0 var(--r-md) var(--r-md) 0; }
 .define dfn { font-style: normal; font-weight: 700; }
 .define p:last-child { margin-bottom: 0; }
+/* Why these neutrinos matter: four short cards, two by two when there's room */
+.why { list-style: none; padding: 0; margin: var(--s4) 0 var(--s6); display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.why li { max-width: none; margin: 0; padding: var(--s4) var(--s5); background: var(--card-sunk); border-radius: var(--r-lg); border-top: 3px solid var(--cherenkov); }
+.why strong { display: block; margin-bottom: var(--s2); color: var(--ink); font-size: var(--fs-md); }

@@ -196,3 +196,13 @@ north of the sky's equator, so up through the Earth at the South Pole; half cros
 make_idea_b.py, `through_earth` in idea-b.json). Crossing the Earth shows the track was made
 by a neutrino and that its path stayed straight; it doesn't show where the neutrino was made,
 since air-made neutrinos from the far side come through too.
+
+Then (David, 4 December 2026): "I forgot about the energy." Step 1 now gives a one-line
+definition, then "Why These Neutrinos Matter" as four short cards: a straight line home;
+through the whole Earth; energy beyond any machine (typical alert about 150 TeV, over ten
+times CERN's 13.6 TeV, "the highest energy ever reached in a Lab"); and too much for the
+Earth (of 12 alerts above 1,000 TeV, 3 came up through it; IceCube, Nature 551, 596, 2017,
+doi:10.1038/nature24459, checked on Crossref). By energy, the middle chance is 34% below
+150 TeV, 51% at 150–300, 81% at 300–1,000 and 28% above 1,000 TeV (`energy_bands` in
+idea-b.json). That explains Step 1's surprise: IC171108A, 20,310 TeV, came from Dec −20.7°,
+down through the air, at 18%.
