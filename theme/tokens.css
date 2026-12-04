@@ -84,6 +84,10 @@
   --frame-ink-soft: oklch(0.82 0.03 240);
   --frame-accent:   oklch(0.82 0.11 170);  /* aurora line and eyebrow text */
   --focus-frame:    oklch(0.80 0.14 72);
+  --frame-gold:     oklch(0.78 0.12 85);   /* Gold alerts on the frame */
+  --frame-bronze:   oklch(0.70 0.10 52);   /* Bronze alerts on the frame */
+  --frame-cherenkov: oklch(0.68 0.13 245); /* cone fills on the frame */
+  --frame-line:     oklch(0.42 0.04 255);  /* faint rules inside a frame figure */
 
   /* Type: Bodoni Moda for display (the engraved look of old star atlases),
      Atkinson Hyperlegible Next for reading, Atkinson Hyperlegible Mono for numbers.

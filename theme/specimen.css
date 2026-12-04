@@ -26,3 +26,33 @@
 .sky-art { margin: 0; }
 .sky-art img { display: block; width: 100%; height: auto; background: radial-gradient(ellipse closest-side, var(--frame-bg) 97%, transparent 99%); } /* the sky as a dark window over the tile */
 .sky-art figcaption { color: var(--frame-ink-soft); font-size: var(--fs-sm); max-width: 60ch; margin-top: var(--s3); }
+
+/* The alert frieze: a dark band in both themes */
+.frame--band { padding: var(--s7) var(--s6) var(--s6); }
+.frieze { max-width: 76rem; margin: 0 auto; container-type: inline-size; }
+.frieze__h { color: var(--frame-ink); }
+.frieze__art--narrow { display: none; }
+@container (max-width: 44rem) {
+  .frieze__art--wide { display: none; }
+  .frieze__art--narrow { display: block; }
+}
+.frieze__svg { display: block; width: 100%; height: auto; }
+.frieze__equator { stroke: var(--frame-line); stroke-width: 1; stroke-dasharray: 3 5; fill: none; }
+.frieze__tick { stroke: var(--frame-line); stroke-width: 1; fill: none; }
+.frieze__year { fill: var(--frame-ink-soft); font-family: var(--font-data); }
+.frieze__fill { fill: var(--frame-cherenkov); fill-opacity: 0.55; }
+.frieze__edge { fill: none; stroke-width: 1.4; stroke-linejoin: round; }
+.frieze__cone--gold .frieze__edge { stroke: var(--frame-gold); }
+.frieze__cone--bronze .frieze__edge { stroke: var(--frame-bronze); }
+.frieze__mark { fill: var(--frame-gold); }
+.frieze__ring { fill: var(--frame-bg); stroke: var(--frame-bronze); stroke-width: 1.2; }
+.frieze__halo { fill: none; stroke: var(--frame-accent); stroke-width: 2.5; }
+.frieze__caption { color: var(--frame-ink-soft); font-size: var(--fs-sm); max-width: 72ch; margin: var(--s4) 0; }
+.frieze__numbers { color: var(--frame-ink); }
+.frieze__numbers summary { min-height: 44px; display: flex; align-items: center; gap: var(--s3); cursor: pointer; font-weight: 700; list-style: none; }
+.frieze__numbers summary::-webkit-details-marker { display: none; }
+.frieze__numbers summary::before { content: "▸"; }
+.frieze__numbers[open] summary::before { content: "▾"; } /* swapped, not rotated */
+.frieze__numbers .data, .frieze__numbers .ref-list { --line: var(--frame-line); color: var(--frame-ink); }
+.frieze__numbers table.data th { color: var(--frame-ink-soft); }
+.frame--band + .frame--foot { margin-top: 0; padding-top: 0; }

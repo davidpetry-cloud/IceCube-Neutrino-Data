@@ -59,7 +59,9 @@ for (const bg of ["paper", "card"]) {
 PAIRS.push(["on-btn", "btn-bg", TEXT]);
 // The frame (header, footer) is polar night in both themes
 PAIRS.push(["frame-ink", "frame-bg", TEXT], ["frame-ink-soft", "frame-bg", TEXT],
-  ["frame-accent", "frame-bg", TEXT], ["focus-frame", "frame-bg", UI]);
+  ["frame-accent", "frame-bg", TEXT], ["focus-frame", "frame-bg", UI],
+  ["frame-gold", "frame-bg", UI], ["frame-cherenkov", "frame-bg", UI], ["frame-bronze", "frame-bg", UI], ["frame-line", "frame-bg", 1.5]);
+// --frame-line is a faint guide (equator, year ticks), never the only cue: 1.5:1 keeps it quiet but visible
 
 const frame = block(":root {");
 const themes = { light: { ...frame, ...block(":root,") }, dark: { ...frame, ...block('[data-theme="dark"]') } };

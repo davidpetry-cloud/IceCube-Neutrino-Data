@@ -85,8 +85,47 @@ security find-certificate -a -p /System/Library/Keychains/SystemRootCertificates
 SSL_CERT_FILE=/tmp/roots.pem .venv/bin/python -I scripts/pull_data.py
 ```
 
+## Second piece: the alert frieze (4 December 2026)
+
+**What it is:** all 348 IceCat-1 alert tracks (14 May 2011 to 14 October 2023), each drawn
+as a cone of light, in a dark band below the specimen's panels. Made by
+`scripts/make_alert_frieze.py`, which writes the SVG straight into `theme/specimen.html`
+between the `frieze` markers. To change it, edit the script, not that block.
+
+**How each alert is drawn:**
+
+| What you see | What it means |
+|---|---|
+| Position across | When the alert happened |
+| Position up and down | Where in the sky it came from, north at the top (by the sine of declination, so equal areas get equal space) |
+| Size | Energy, on a log scale |
+| How full the cone is | The chance it came from space. Each cone is filled from its base up to that chance, so a half-full cone is a 50% chance |
+| Gold outline and a diamond at the tip | A Gold alert |
+| Bronze outline and a ring at the tip | A Bronze alert |
+
+The shape carries the alert type, so it never depends on colour alone. Every cone has the
+same shape, because light leaves a muon at about 41° in ice.
+
+**What it shows (from the data):**
+- There are 126 Gold and 222 Bronze alerts. Half of all alerts had a chance of 41% or less.
+- The most energetic alert, IC171108A (about 20,000 TeV), had only an 18% chance:
+  **more energy doesn't mean more likely.**
+- The circled cone is IC170922A (63%), the 2017 alert that led telescopes to the blazar
+  TXS 0506+056.
+
+**Accessibility and layout:**
+- The frieze is drawn twice: one row for wide screens, and three rows (2011–14, 2015–18,
+  2019–23) when it's narrow. A container query swaps them, so nothing scrolls sideways at
+  320px.
+- Year labels reach at least 12.8px on screen at the narrowest width each version is used.
+- Each SVG has a title and a description that carry the same information as the picture.
+- The numbers by year are one click away, in "The numbers behind the frieze." There they
+  appear as a table and as a stacked list.
+- New frame tokens (`--frame-gold`, `--frame-bronze`, `--frame-cherenkov`, `--frame-line`)
+  are in the contrast check. All pass. `--frame-line` is a faint guide at 2.29:1 and never
+  the only cue.
+- The numbers are saved in `theme/art/alert-frieze.json`.
+
 ## Next pieces (from the plan)
 
-- **The alert-cone frieze** (IceCat-1, already downloaded): 348 alerts as small Cherenkov
-  cones, sized by energy and filled by chance-from-space.
 - **The season ribbon:** 14 bands showing the detector growing from 40 strings to 86.

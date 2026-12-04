@@ -1,0 +1,116 @@
+{
+  "alerts": 348,
+  "gold": 126,
+  "bronze": 222,
+  "first": "2011-05-14",
+  "last": "2023-10-14",
+  "median_chance": 0.41,
+  "biggest": {
+    "name": "IC171108A",
+    "energy_TeV": 20310.0,
+    "chance": 0.179
+  },
+  "likeliest": {
+    "name": "IC140611A",
+    "chance": 0.997
+  },
+  "highlight": {
+    "name": "IC170922A",
+    "chance": 0.631,
+    "energy_TeV": 264.0
+  },
+  "by_year": [
+    {
+      "year": 2011,
+      "alerts": 19,
+      "gold": 6,
+      "bronze": 13,
+      "median_chance": 43
+    },
+    {
+      "year": 2012,
+      "alerts": 17,
+      "gold": 9,
+      "bronze": 8,
+      "median_chance": 44
+    },
+    {
+      "year": 2013,
+      "alerts": 28,
+      "gold": 8,
+      "bronze": 20,
+      "median_chance": 36
+    },
+    {
+      "year": 2014,
+      "alerts": 33,
+      "gold": 12,
+      "bronze": 21,
+      "median_chance": 43
+    },
+    {
+      "year": 2015,
+      "alerts": 33,
+      "gold": 12,
+      "bronze": 21,
+      "median_chance": 37
+    },
+    {
+      "year": 2016,
+      "alerts": 30,
+      "gold": 12,
+      "bronze": 18,
+      "median_chance": 41
+    },
+    {
+      "year": 2017,
+      "alerts": 27,
+      "gold": 13,
+      "bronze": 14,
+      "median_chance": 46
+    },
+    {
+      "year": 2018,
+      "alerts": 29,
+      "gold": 7,
+      "bronze": 22,
+      "median_chance": 40
+    },
+    {
+      "year": 2019,
+      "alerts": 30,
+      "gold": 12,
+      "bronze": 18,
+      "median_chance": 46
+    },
+    {
+      "year": 2020,
+      "alerts": 29,
+      "gold": 12,
+      "bronze": 17,
+      "median_chance": 41
+    },
+    {
+      "year": 2021,
+      "alerts": 18,
+      "gold": 4,
+      "bronze": 14,
+      "median_chance": 37
+    },
+    {
+      "year": 2022,
+      "alerts": 33,
+      "gold": 13,
+      "bronze": 20,
+      "median_chance": 38
+    },
+    {
+      "year": 2023,
+      "alerts": 22,
+      "gold": 6,
+      "bronze": 16,
+      "median_chance": 42
+    }
+  ],
+  "source": "IceCube Collaboration, IceCat-1 (doi:10.7910/DVN/SCRUCD), CC0 1.0"
+}
