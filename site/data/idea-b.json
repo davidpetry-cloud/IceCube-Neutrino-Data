@@ -1,0 +1,176 @@
+{
+  "source": "IceCat-1 (IceCube Collaboration, ApJS 269, 25, 2023), doi:10.7910/DVN/SCRUCD, CC0 1.0",
+  "alerts": 348,
+  "first": "2011-05-14",
+  "last": "2023-10-14",
+  "expected_from_space": 156.1,
+  "expected_from_air": 191.9,
+  "gold": {
+    "count": 126,
+    "mean_chance": 0.588
+  },
+  "bronze": {
+    "count": 222,
+    "mean_chance": 0.369
+  },
+  "at_least_90": 8,
+  "most_energetic": {
+    "name": "IC171108A",
+    "energy_tev": 20310.0,
+    "chance": 0.179
+  },
+  "corr_log_energy_chance": 0.29,
+  "bands": [
+    {
+      "from": 0,
+      "to": 0.2,
+      "count": 10,
+      "expected_from_space": 1.7
+    },
+    {
+      "from": 0.2,
+      "to": 0.4,
+      "count": 156,
+      "expected_from_space": 50.7
+    },
+    {
+      "from": 0.4,
+      "to": 0.6,
+      "count": 125,
+      "expected_from_space": 60.9
+    },
+    {
+      "from": 0.6,
+      "to": 0.8,
+      "count": 37,
+      "expected_from_space": 25.2
+    },
+    {
+      "from": 0.8,
+      "to": 1,
+      "count": 20,
+      "expected_from_space": 17.7
+    }
+  ],
+  "regions": [
+    {
+      "key": "south",
+      "label": "The southern sky",
+      "count": 30,
+      "median_chance": 0.262,
+      "expected_from_space": 9.9
+    },
+    {
+      "key": "equator",
+      "label": "Around the equator",
+      "count": 266,
+      "median_chance": 0.395,
+      "expected_from_space": 119.5
+    },
+    {
+      "key": "north",
+      "label": "The far northern sky",
+      "count": 52,
+      "median_chance": 0.491,
+      "expected_from_space": 26.7
+    }
+  ],
+  "cards": [
+    {
+      "name": "IC190124A",
+      "date": "2019-01-24",
+      "gold": true,
+      "energy": 157.0,
+      "dec": -32.22,
+      "signal": 0.743
+    },
+    {
+      "name": "IC161127A",
+      "date": "2016-11-27",
+      "gold": false,
+      "energy": 139.0,
+      "dec": 73.27,
+      "signal": 0.453
+    },
+    {
+      "name": "IC201007A",
+      "date": "2020-10-07",
+      "gold": true,
+      "energy": 683.0,
+      "dec": 5.34,
+      "signal": 0.885
+    },
+    {
+      "name": "IC141114A",
+      "date": "2014-11-14",
+      "gold": false,
+      "energy": 110.0,
+      "dec": 28.0,
+      "signal": 0.38
+    },
+    {
+      "name": "IC190515A",
+      "date": "2019-05-15",
+      "gold": true,
+      "energy": 457.0,
+      "dec": 12.6,
+      "signal": 0.816
+    },
+    {
+      "name": "IC140611A",
+      "date": "2014-06-11",
+      "gold": true,
+      "energy": 5960.0,
+      "dec": 11.45,
+      "signal": 0.997
+    },
+    {
+      "name": "IC180205A",
+      "date": "2018-02-05",
+      "gold": false,
+      "energy": 113.0,
+      "dec": -10.54,
+      "signal": 0.229
+    },
+    {
+      "name": "IC171108A",
+      "date": "2017-11-08",
+      "gold": false,
+      "energy": 20310.0,
+      "dec": -20.7,
+      "signal": 0.179
+    },
+    {
+      "name": "IC130627B",
+      "date": "2013-06-27",
+      "gold": false,
+      "energy": 122.0,
+      "dec": 3.73,
+      "signal": 0.309
+    },
+    {
+      "name": "IC170922A",
+      "date": "2017-09-22",
+      "gold": true,
+      "energy": 264.0,
+      "dec": 5.79,
+      "signal": 0.631
+    },
+    {
+      "name": "IC190730A",
+      "date": "2019-07-30",
+      "gold": true,
+      "energy": 298.0,
+      "dec": 10.77,
+      "signal": 0.67
+    },
+    {
+      "name": "IC120523A",
+      "date": "2012-05-23",
+      "gold": true,
+      "energy": 213.0,
+      "dec": 26.44,
+      "signal": 0.525
+    }
+  ]
+}

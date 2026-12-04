@@ -66,6 +66,8 @@ PAIRS.push(["frame-ink", "frame-bg", TEXT], ["frame-ink-soft", "frame-bg", TEXT]
 PAIRS.push(["sodium", "card", UI]); // only ever on a card: on --paper it is 2.88:1, so never put it there
 // A neutrino's journey: key swatches on the dark figure window; ruler dots and the aside edge on cards
 PAIRS.push(["frame-gold", "frame-bg", UI], ["frame-cherenkov", "frame-bg", UI], ["frame-ink-soft", "frame-bg", UI], ["cherenkov", "card", UI], ["aurora", "card", UI]);
+// The alert desk: Gold and Bronze badge shapes, hexagon fills and edges on cards
+PAIRS.push(["gold", "card", UI], ["bronze", "card", UI], ["ink-soft", "card", UI], ["cherenkov", "card-sunk", UI]);
 PAIRS.push(["ink", "card-sunk", TEXT], ["ink-soft", "card-sunk", TEXT], ["frame-ink", "frame-bg-2", TEXT],
   ["frame-ink-soft", "frame-bg", UI]);
 // --frame-line is a faint guide (equator, year ticks), never the only cue: 1.5:1 keeps it quiet but visible

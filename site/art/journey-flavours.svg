@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">On the way, it changes kind</title>
+<desc id="d">A neutrino travels along a dashed line from left to right, changing kind as it goes: a circle for the electron kind, a square for the muon kind, a triangle for the tau kind. A bar on the left shows the mix expected where it starts: about one third electron, two thirds muon and no tau. A bar on the right shows the mix measured on arrival: 30 electron, 37 muon and 33 tau in every 100.</desc>
+<style>
+.nu{fill:none;stroke:#E9EEF7;stroke-width:7;stroke-dasharray:22 16;stroke-linecap:round}
+.gam{fill:none;stroke:#499FE3;stroke-width:6;stroke-linecap:round}
+.cr{fill:none;stroke:#E0A24E;stroke-width:7;stroke-linecap:round}
+.mu{fill:none;stroke:#F5E6C8;stroke-width:7;stroke-linecap:round}
+.ghost{opacity:.38}
+.run{fill:none;stroke-linecap:round;stroke-dasharray:70 1070;stroke-dashoffset:70}
+.run.cr{stroke:#F5E6C8}
+.field{fill:none;stroke:#3E4E63;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+@keyframes flow{to{stroke-dashoffset:-76}}
+@keyframes run{0%{stroke-dashoffset:70;opacity:1}88%{opacity:1}100%{stroke-dashoffset:-1000;opacity:0}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.nu.flow{animation:flow 1.6s linear infinite}
+.run{animation:run 3.6s ease-in infinite}
+.d1{animation-delay:.6s}.d2{animation-delay:1.2s}
+.pulse{animation:pulse 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.nu.flow,.run,.pulse{animation:none}.run{display:none}}
+</style>
+<defs>
+<filter id="blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter>
+<radialGradient id="disk"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000"/><stop offset=".55" stop-color="#F5E6C8"/><stop offset=".75" stop-color="#E0A24E" stop-opacity=".7"/><stop offset="1" stop-color="#E0A24E" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="560" fill="#0B1630"/>
+<style>@keyframes travel{from{transform:translateX(0)}to{transform:translateX(800px)}}@keyframes k0{0%,31%{opacity:1}34%,97%{opacity:0}100%{opacity:1}}@keyframes k1{0%,31%{opacity:0}34%,64%{opacity:1}67%,100%{opacity:0}}@keyframes k2{0%,64%{opacity:0}67%,97%{opacity:1}100%{opacity:0}}.mover{animation:travel 7.5s linear infinite}.k0{animation:k0 2.5s linear infinite}.k1{animation:k1 2.5s linear infinite}.k2{animation:k2 2.5s linear infinite}.trail{opacity:.4}@media (prefers-reduced-motion: reduce){.mover{display:none}.trail{opacity:1}}</style>
+<rect x="60" y="60" width="90" height="340" rx="8" fill="none" stroke="#3E4E63" stroke-width="3"/>
+<rect x="66" y="289.7" width="78" height="107.3" rx="4" fill="#499FE3" opacity=".3"/>
+<circle cx="105.0" cy="343.3" r="14" fill="#499FE3" stroke="#0B1630" stroke-width="3"/>
+<rect x="66" y="63.0" width="78" height="220.7" rx="4" fill="#E0A24E" opacity=".3"/>
+<rect x="91.0" y="159.3" width="28" height="28" rx="3" fill="#E0A24E" stroke="#0B1630" stroke-width="3"/>
+<rect x="1050" y="60" width="90" height="340" rx="8" fill="none" stroke="#3E4E63" stroke-width="3"/>
+<rect x="1056" y="301.0" width="78" height="96.0" rx="4" fill="#499FE3" opacity=".3"/>
+<circle cx="1095.0" cy="349.0" r="14" fill="#499FE3" stroke="#0B1630" stroke-width="3"/>
+<rect x="1056" y="175.2" width="78" height="119.8" rx="4" fill="#E0A24E" opacity=".3"/>
+<rect x="1081.0" y="221.1" width="28" height="28" rx="3" fill="#E0A24E" stroke="#0B1630" stroke-width="3"/>
+<rect x="1056" y="63.0" width="78" height="106.2" rx="4" fill="#73DBB9" opacity=".3"/>
+<path d="M1095.0 100.0L1111.1 129.0L1078.9 129.0Z" fill="#73DBB9" stroke="#0B1630" stroke-width="3"/>
+<path class="nu flow" d="M200 230L1000 230"/>
+<g class="trail"><circle cx="240.0" cy="230.0" r="17" fill="#499FE3" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><rect x="295.0" y="213.0" width="34" height="34" rx="3" fill="#E0A24E" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><path d="M384.0 210.4L403.6 245.6L364.4 245.6Z" fill="#73DBB9" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><circle cx="456.0" cy="230.0" r="17" fill="#499FE3" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><rect x="511.0" y="213.0" width="34" height="34" rx="3" fill="#E0A24E" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><path d="M600.0 210.4L619.5 245.6L580.5 245.6Z" fill="#73DBB9" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><circle cx="672.0" cy="230.0" r="17" fill="#499FE3" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><rect x="727.0" y="213.0" width="34" height="34" rx="3" fill="#E0A24E" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><path d="M816.0 210.4L835.5 245.6L796.5 245.6Z" fill="#73DBB9" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><circle cx="888.0" cy="230.0" r="17" fill="#499FE3" stroke="#0B1630" stroke-width="3"/></g>
+<g class="trail"><rect x="943.0" y="213.0" width="34" height="34" rx="3" fill="#E0A24E" stroke="#0B1630" stroke-width="3"/></g>
+<g class="mover"><circle class="k0" cx="200.0" cy="168.0" r="22" fill="#499FE3" stroke="#0B1630" stroke-width="3"/><rect class="k1" x="178.0" y="146.0" width="44" height="44" rx="3" fill="#E0A24E" stroke="#0B1630" stroke-width="3"/><path class="k2" d="M200.0 142.7L225.3 188.2L174.7 188.2Z" fill="#73DBB9" stroke="#0B1630" stroke-width="3"/></g>
+</svg>

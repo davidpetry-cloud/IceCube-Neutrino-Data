@@ -177,8 +177,62 @@ def earth():
     svg("earth", "Through the Earth", desc, body)
 
 
+def flavours():
+    """The three kinds swap on the way: a marker changes shape as it travels.
+    Left bar: expected at the source from pion decay, about 1 : 2 : 0 (Learned and Pakvasa, 1995).
+    Right bar: measured on arrival, 0.30 : 0.37 : 0.33 (IceCube, arXiv:2510.24957)."""
+    y, x0, x1 = 230, 200, 1000
+    colors = {"e": BLUE, "m": AMBER, "t": AURORA}
+
+    def shape(k, cx, cy, r=17, cls=""):
+        c = f' class="{cls}"' if cls else ""
+        if k == "e":
+            return f'<circle{c} cx="{cx:.1f}" cy="{cy:.1f}" r="{r}" fill="{colors[k]}" stroke="{BG}" stroke-width="3"/>'
+        if k == "m":
+            return f'<rect{c} x="{cx - r:.1f}" y="{cy - r:.1f}" width="{2 * r}" height="{2 * r}" rx="3" fill="{colors[k]}" stroke="{BG}" stroke-width="3"/>'
+        h = r * 1.15
+        return (f'<path{c} d="M{cx:.1f} {cy - h:.1f}L{cx + h:.1f} {cy + h * 0.8:.1f}L{cx - h:.1f} {cy + h * 0.8:.1f}Z" '
+                f'fill="{colors[k]}" stroke="{BG}" stroke-width="3"/>')
+
+    def bar(x, shares):
+        top, height, w = 60, 340, 90
+        out, yb = [], top + height
+        out.append(f'<rect x="{x}" y="{top}" width="{w}" height="{height}" rx="8" fill="none" stroke="{LINE}" stroke-width="3"/>')
+        for k, f in shares:
+            hgt = height * f
+            if hgt < 1:
+                continue
+            yb -= hgt
+            out.append(f'<rect x="{x + 6}" y="{yb + 3:.1f}" width="{w - 12}" height="{hgt - 6:.1f}" rx="4" fill="{colors[k]}" opacity=".3"/>')
+            out.append(shape(k, x + w / 2, yb + hgt / 2, 14))
+        return out
+
+    body = [f'<style>@keyframes travel{{from{{transform:translateX(0)}}to{{transform:translateX({x1 - x0}px)}}}}'
+            '@keyframes k0{0%,31%{opacity:1}34%,97%{opacity:0}100%{opacity:1}}'
+            '@keyframes k1{0%,31%{opacity:0}34%,64%{opacity:1}67%,100%{opacity:0}}'
+            '@keyframes k2{0%,64%{opacity:0}67%,97%{opacity:1}100%{opacity:0}}'
+            '.mover{animation:travel 7.5s linear infinite}.k0{animation:k0 2.5s linear infinite}'
+            '.k1{animation:k1 2.5s linear infinite}.k2{animation:k2 2.5s linear infinite}'
+            '.trail{opacity:.4}'
+            '@media (prefers-reduced-motion: reduce){.mover{display:none}.trail{opacity:1}}</style>']
+    body += bar(60, [("e", 1 / 3), ("m", 2 / 3), ("t", 0)])
+    body += bar(1050, [("e", 0.30), ("m", 0.37), ("t", 0.33)])
+    body += traveller("nu", f"M{x0} {y}L{x1} {y}")
+    # a still trail of changing shapes along the way (what the moving marker does, drawn whole)
+    order = "emt" * 6
+    for i, k in enumerate(order[:11]):
+        body.append(f'<g class="trail">{shape(k, x0 + 40 + i * 72, y)}</g>')
+    body.append(f'<g class="mover">{shape("e", x0, y - 62, 22, "k0")}{shape("m", x0, y - 62, 22, "k1")}{shape("t", x0, y - 62, 22, "k2")}</g>')
+    desc = ("A neutrino travels along a dashed line from left to right, changing kind as it goes: a circle for "
+            "the electron kind, a square for the muon kind, a triangle for the tau kind. A bar on the left shows "
+            "the mix expected where it starts: about one third electron, two thirds muon and no tau. A bar on the "
+            "right shows the mix measured on arrival: 30 electron, 37 muon and 33 tau in every 100.")
+    svg("flavours", "On the way, it changes kind", desc, body)
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     birth()
     travellers()
     earth()
+    flavours()

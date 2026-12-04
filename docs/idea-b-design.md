@@ -1,7 +1,10 @@
 # Idea B: "The alert desk" — design for David's OK
 
-**Status: proposed, 4 December 2026. Nothing is built yet.** David chose idea B on
-4 December 2026, after idea A went live.
+**Status: built 4 December 2026** (`site/alert-desk.html`, `site/alert-desk.js`,
+`scripts/make_idea_b.py`, `site/data/idea-b.json`). David chose idea B on 4 December 2026 and
+asked to build it without answering the questions below, so the defaults were used: the four
+objectives as written, twelve cards and four picks, and the live 261123A story, re-checked on
+4 December 2026 (nine circulars). **Re-check the circulars before each publish.**
 
 ## What the learner leaves with (objectives first)
 
@@ -49,9 +52,15 @@ read in its own text):
 - **Circular 46386:** a first spectrum. It said "type I SN", but couldn't settle which kind.
 - **Circular 46398, 2 December 2026:** a second spectrum. A Type Ia supernova, "therefore
   unrelated to the neutrino."
-- **Circular 46402, 4 December 2026 (today):** Fermi-LAT found a new gamma-ray excess
-  0.85° from the neutrino's best direction, near a known radio source. The circular doesn't
-  say whether it's linked. **The story is still open.**
+- **Circular 46402, 4 December 2026 (today):** Fermi-LAT found no catalogued gamma-ray source
+  in the region and no significant new emission at the best-fit position. But in 18 years of
+  integrated data it found a new 6.0σ excess, Fermi J2125.5+2439, 0.85° from the best
+  direction; its likely counterpart is the flat-spectrum radio source CRATES J2125+2442. It
+  was not detected in the day or month before the alert. **The story is still open.**
+- Also read at build time: 46346 (GRB 261123A, a gamma-ray burst more than 30° away that
+  shares the date-name only), 46358 (MASTER robotic telescopes began within hours), 46367
+  (IceCube: no further tracks within ±500 s), 46392 (Einstein Probe: no X-rays from
+  AT 2026ahvn).
 
 **How we use them:** the GCN pages state no license. So the page tells the story in its own
 words, with each circular linked and numbered. It copies no maps or text. A note says it was

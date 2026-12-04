@@ -14,7 +14,7 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 
 **Status: public prototype.**
 - **Live (prototype):** https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/
-- What exists: a plan, a theme with self-hosted fonts, three pieces of data art, a drawing of the Cherenkov shockwave, the first lesson, "Real sky or shuffled sky?", and "A neutrino's journey", an animated explainer of where cosmic neutrinos start and how they reach the ice
+- What exists: a plan, a theme with self-hosted fonts, three pieces of data art, a drawing of the Cherenkov shockwave, the first lesson, "Real sky or shuffled sky?", "A neutrino's journey", an animated explainer of where cosmic neutrinos start and how they reach the ice, and "The alert desk", a lesson on what an alert's chance of coming from space means
 - This project is not affiliated with or endorsed by the IceCube Collaboration, the NSF or
   UW–Madison.
 - The data is IceCube's, released as CC0.

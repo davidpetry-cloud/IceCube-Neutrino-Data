@@ -22,6 +22,7 @@ Page: `site/neutrino-journey.html`. Figures: `scripts/make_journey.py` writes `s
 | The Milky Way: emission from the Galactic plane at 5.7σ, 12 years of data, all three flavours | IceCube Collaboration, arXiv:2607.25966 (submitted 28 July 2026; a preprint, not yet reviewed) |
 | Cosmic rays hitting interstellar gas make pions, which decay into neutrinos and gamma rays; cosmic rays are bent by magnetic fields, so they don't point back | IceCube Galactic-plane papers (arXiv:2307.04427) and their introductions |
 | The three kinds of neutrino arrive mixed about evenly: 0.30 : 0.37 : 0.33 | IceCube Collaboration, arXiv:2510.24957 (submitted 28 October 2025) |
+| Where they start, pion decay gives about 1 : 2 : 0 (electron : muon : tau) | Learned and Pakvasa, *Astroparticle Physics* 3, 267 (1995), doi:10.1016/0927-6505(94)00043-3 (the original; the 2025 measurement shows the arriving mix) |
 | Above about 40 TeV, the Earth starts to absorb neutrinos; IceCube measured it with 10,784 upward muons | IceCube Collaboration, *Nature* 551, 596 (2017), arXiv:1711.08119 |
 | Most events are background from cosmic rays hitting our air | IceCat-1 and IceTracks-DR2 papers; this site's "Real sky or shuffled sky?" |
 
@@ -47,6 +48,7 @@ died out about 66 million years ago; Earth is about 4.5 billion years old.
 | Where it starts | A cosmic ray runs in; a neutrino (dashes) and a gamma ray (wave) run out | One collision, two messengers |
 | Three travellers | Each runs along its own path: straight, curled, cut off | Only the neutrino keeps its direction |
 | Space and time | Dashes flow along the ruler | The trip, at almost the speed of light |
+| On the way, it changes kind (added at David's request) | A marker travels the dashed line and changes shape: circle, square, triangle | Each neutrino keeps changing kind; bars show the mix at the start and on arrival |
 | Through the Earth | Dashes pass through the Earth; air muons stop at the ground | The Earth as a filter, and why it isn't enough |
 
 Each figure is a dark window with no words inside; a key in HTML below names every line, and
