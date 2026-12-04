@@ -108,3 +108,48 @@ dl.tally dd { margin: 0; font-weight: 700; }
 .photo figcaption { padding: var(--s4) var(--s5) var(--s5); font-size: var(--fs-sm); color: var(--ink); }
 .photo .credit { display: block; margin-top: var(--s3); color: var(--ink-soft); }
 .photos__terms { font-size: var(--fs-sm); color: var(--ink-soft); margin-top: var(--s5); }
+
+/* A neutrino's journey (site/neutrino-journey.html) */
+.fig { background: var(--frame-bg); border-radius: var(--r-lg); padding: var(--s4); box-shadow: var(--lift); margin: var(--s6) 0; }
+.fig img { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+.fig figcaption { color: var(--frame-ink-soft); font-size: var(--fs-sm); margin-top: var(--s4); }
+.linekey { list-style: none; padding: 0; margin: 0 0 var(--s3); display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); color: var(--frame-ink); }
+.linekey li { display: flex; align-items: center; gap: var(--s3); margin: 0; }
+.linekey svg { width: 48px; height: 16px; flex: none; overflow: visible; }
+.sw { fill: none; stroke-width: 3; stroke-linecap: round; }
+.sw--nu { stroke: var(--frame-ink); stroke-dasharray: 6 5; }
+.sw--gam { stroke: var(--frame-cherenkov); }
+.sw--cr { stroke: var(--frame-gold); }
+.sw--mu { stroke: var(--frame-ink-soft); }
+.aside { background: var(--card); border: 1.5px solid var(--edge); border-left: 6px solid var(--aurora); border-radius: var(--r-lg); padding: var(--s5); margin-top: var(--s6); }
+.aside p:last-child { margin-bottom: 0; }
+
+/* Space and time: a ruler down the page, with neutrino dashes flowing toward IceCube */
+.ruler { list-style: none; margin: var(--s6) 0 var(--s4); padding: 0 0 0 2em; position: relative; display: grid; gap: var(--s5); }
+.ruler::before { content: ""; position: absolute; left: calc(0.6em - 1.5px); top: 0.5em; bottom: 0.5em; width: 3px;
+  background: repeating-linear-gradient(to bottom, var(--cherenkov) 0 10px, transparent 10px 18px); background-size: 3px 18px;
+  animation: ruler-flow 1.4s linear infinite; }
+@keyframes ruler-flow { to { background-position: 0 18px; } }
+.ruler li { position: relative; margin: 0; }
+.ruler li::before { content: ""; position: absolute; left: calc(-2em + 0.6em - 0.5em); top: 0.3em; width: 1em; height: 1em; box-sizing: border-box; border-radius: 50%; background: var(--card); border: 3px solid var(--cherenkov); }
+.ruler li:last-child::before { background: var(--cherenkov); }
+.ruler span { display: block; color: var(--ink-soft); font-family: var(--font-data); }
+
+/* Follow one neutrino: the chosen trip shows (all show where :has() isn't supported) */
+.pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--s2) var(--s4); }
+.pick legend { grid-column: 1 / -1; }
+.pick__hint { color: var(--ink-soft); }
+.pick__result { display: none; background: var(--card); border: 1.5px solid var(--edge); border-radius: var(--r-lg); padding: var(--s5); margin-top: var(--s5); }
+.pick__result p:last-child { margin-bottom: 0; }
+.journey-time:has(input[value="ngc1068"]:checked) #trip-ngc1068,
+.journey-time:has(input[value="txs0506"]:checked) #trip-txs0506,
+.journey-time:has(input[value="milkyway"]:checked) #trip-milkyway { display: block; }
+.journey-time:has(input:checked) .pick__hint { display: none; }
+@supports not selector(:has(*)) { .pick__result { display: block; } .pick__hint { display: none; } }
+
+.recall .reveal { margin-top: var(--s4); }
+.sources { font-size: var(--fs-sm); }
+.sources li { margin-bottom: var(--s3); }
+
+@media (prefers-reduced-motion: reduce) { .ruler::before { animation: none; } }
+@media print { .pick__result { display: block; } .ruler::before { animation: none; } }

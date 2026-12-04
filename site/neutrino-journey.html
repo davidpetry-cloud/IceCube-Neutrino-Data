@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+<title>A neutrino's journey · IceCube's public data (prototype)</title>
+<meta name="description" content="Where a neutrino from space is made, why it travels in a straight line, how long its trip takes, and why most neutrinos IceCube catches were made in our own air.">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../theme/fonts.css">
+<link rel="stylesheet" href="../theme/tokens.css">
+<link rel="stylesheet" href="../theme/base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header class="frame">
+  <div class="frame__inner">
+    <div class="frame__bar">
+      <p class="eyebrow">Prototype · IceCube's public data</p>
+      <button class="btn btn--frame" id="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button>
+    </div>
+    <h1>A neutrino's journey</h1>
+    <p class="lede">A neutrino that reaches the ice under the South Pole may have travelled for millions or billions of years. Where did it start, what happened on the way, and how can anyone tell?</p>
+    <p class="disclaimer">Not affiliated with or endorsed by the IceCube Collaboration, the NSF or the University of Wisconsin–Madison. The pictures are drawn by this project and are not to scale.</p>
+  </div>
+</header>
+<svg class="horizon" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ice" d="M0 0H1200V10Q600 46 0 10Z"/><path class="glow" d="M0 10Q600 46 1200 10"/></svg>
+
+<main id="main" class="lesson">
+  <section class="intro" aria-labelledby="h-goal">
+    <h2 class="flourish" id="h-goal">What you'll be able to do</h2>
+    <ul class="goals">
+      <li>Describe how a neutrino from space is made.</li>
+      <li>Explain why a neutrino points back to where it was made, when a cosmic ray doesn't.</li>
+      <li>Estimate how long ago a neutrino set out, from how far away it started.</li>
+      <li>Explain why most neutrinos IceCube catches were made in our own air.</li>
+    </ul>
+    <p class="note">About 10 minutes. Nothing here needs an account, and the page sends nothing anywhere.</p>
+    <p class="note"><strong>How this page helps it stick.</strong> Each idea comes back more than once: as a picture, in words, and as a question. At the end you answer from memory before you check. Pulling an idea back out of memory, again and again, is what makes it last. Practice does more than reading it twice.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-birth">
+    <h2 class="flourish" id="h-birth">Step 1 · Where it starts</h2>
+    <p>Some galaxies have a giant black hole at their centre, feeding on gas. Near it, <dfn>cosmic rays</dfn> are sped up to enormous energies. Most are protons: the centres of hydrogen atoms.</p>
+    <p>When a cosmic ray slams into gas or light, it makes short-lived particles called <dfn>pions</dfn>. They break up within a split second. Some become <strong>neutrinos</strong>. Others become <strong>gamma rays</strong>, the most energetic kind of light. So a neutrino is born with a gamma ray as a twin.</p>
+    <figure class="fig">
+      <img src="art/journey-birth.svg" width="1200" height="560" alt="A black hole sits in a glowing disk of gas. A cosmic ray, a solid amber line, curls out from near it and hits gas and light. From that collision, a neutrino, dashed, goes straight on, and a gamma ray, a wavy blue line, goes off at an angle.">
+      <figcaption>
+        <ul class="linekey" aria-label="Key to the lines">
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--cr" d="M3 8H45"/></svg>Cosmic ray: solid line</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--nu" d="M3 8H45"/></svg>Neutrino: dashed line</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--gam" d="M3 8q5-8 10 0t10 0 10 0 10 0"/></svg>Gamma ray: wavy line</li>
+        </ul>
+        One collision, two messengers. The neutrino has no electric charge and makes no light of its own, so it's drawn dashed.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="step" aria-labelledby="h-travel">
+    <h2 class="flourish" id="h-travel">Step 2 · Three travellers part ways</h2>
+    <p>All three set off toward us. Only one is sure to arrive pointing the right way.</p>
+    <figure class="fig">
+      <img src="art/journey-travellers.svg" width="1200" height="560" alt="Three paths leave a black hole on the left, heading for Earth on the right. The neutrino, dashed, goes in a straight line and arrives from the source's direction. The gamma ray, wavy, is stopped partway by a cloud of dust and gas, marked with a cross. The cosmic ray, solid amber, is bent this way and that by magnetic fields, drawn as faint dotted loops, and reaches Earth from the wrong side.">
+      <figcaption>
+        <ul class="linekey" aria-label="Key to the lines">
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--nu" d="M3 8H45"/></svg>Neutrino: straight to Earth</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--gam" d="M3 8q5-8 10 0t10 0 10 0 10 0"/></svg>Gamma ray: can be stopped</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--cr" d="M3 12C12 0 20 16 28 6S40 4 45 8"/></svg>Cosmic ray: bent on the way</li>
+        </ul>
+      </figcaption>
+    </figure>
+    <ul>
+      <li><strong>The cosmic ray</strong> has an electric charge, so magnetic fields in space bend its path. By the time it reaches us, it comes from the wrong direction. Nobody can trace it back.</li>
+      <li><strong>The gamma ray</strong> travels straight, but dust, gas and light can stop it. Near the galaxy NGC 1068, IceCube saw at least ten times more neutrinos than the gamma rays could match. The likely reason: thick gas and light near the black hole swallow the gamma rays.</li>
+      <li><strong>The neutrino</strong> has no charge and almost never hits anything. It keeps going in a straight line, so it points back to where it was made.</li>
+    </ul>
+    <div class="aside">
+      <h3>On the way, it changes kind</h3>
+      <p>Neutrinos come in three kinds, called <dfn>flavours</dfn>: electron, muon and tau. Over a long trip, each neutrino swaps from one to another. By the time they reach Earth, the three are about evenly mixed. In 2025, IceCube measured 30, 37 and 33 in every 100. The muon kind makes the long, straight tracks IceCube uses to find directions.</p>
+    </div>
+  </section>
+
+  <section class="step journey-time" aria-labelledby="h-time">
+    <h2 class="flourish" id="h-time">Step 3 · Space and time</h2>
+    <p>Neutrinos travel at almost the speed of light. So a source's distance in <dfn>light-years</dfn> tells you about how many years its neutrino has been on the way. Every neutrino is a message from the past.</p>
+    <ol class="ruler" aria-label="How far away, from farthest to nearest">
+      <li><strong>TXS 0506+056,</strong> a galaxy with a jet aimed near us <span>about 4 billion light-years</span></li>
+      <li><strong>NGC 1068,</strong> a nearby active galaxy <span>about 47 million light-years</span></li>
+      <li><strong>The middle of our galaxy,</strong> the Milky Way <span>about 26,000 light-years</span></li>
+      <li><strong>The Sun</strong> <span>about 8 light-minutes</span></li>
+      <li><strong>IceCube,</strong> under the South Pole <span>here</span></li>
+    </ol>
+    <p class="note">The stops are drawn evenly, but the gaps are not even. TXS 0506+056 is about 85 times farther than NGC 1068. NGC 1068 is about 1,800 times farther than the middle of our galaxy.</p>
+    <fieldset class="pick">
+      <legend>Follow one neutrino</legend>
+      <label class="choice"><input type="radio" name="trip" value="ngc1068"> From NGC 1068</label>
+      <label class="choice"><input type="radio" name="trip" value="txs0506"> From TXS 0506+056</label>
+      <label class="choice"><input type="radio" name="trip" value="milkyway"> From our own galaxy</label>
+    </fieldset>
+    <p class="pick__hint">Choose one to see its trip.</p>
+    <div class="pick__result" id="trip-ngc1068">
+      <h3>From NGC 1068</h3>
+      <p>Your neutrino left about <strong>47 million years ago</strong>. On Earth, the dinosaurs, other than birds, had been gone for about 19 million years.</p>
+      <p>In 2022, IceCube reported about 79 more neutrinos from this galaxy's direction than chance would give. That's strong evidence, though not yet proof.</p>
+    </div>
+    <div class="pick__result" id="trip-txs0506">
+      <h3>From TXS 0506+056</h3>
+      <p>Your neutrino set out about <strong>3.7 billion years ago</strong>, by NASA's count. Earth was then less than a billion years old, and any life was single cells.</p>
+      <p>Why 3.7 billion years for 4 billion light-years? The universe grew during the trip, and astronomers measure distance in more than one way.</p>
+      <p>It arrived on 22 September 2017, carrying about 290 TeV, and set off IceCube's alert. Telescopes then found the galaxy flaring.</p>
+    </div>
+    <div class="pick__result" id="trip-milkyway">
+      <h3>From our own galaxy</h3>
+      <p>These neutrinos come from all along the Milky Way, where cosmic rays hit the gas between the stars. They set out thousands to tens of thousands of years ago.</p>
+      <p>One from near the middle, about 26,000 light-years away, left <strong>during the last ice age</strong>.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="h-earth">
+    <h2 class="flourish" id="h-earth">Step 4 · Through the Earth</h2>
+    <p>When IceCube studies the northern sky, it looks down through the whole Earth. The rock stops the muons made in our air. Neutrinos pass straight through. So a track coming up from below is almost always made by a neutrino.</p>
+    <figure class="fig">
+      <img src="art/journey-earth.svg" width="1200" height="560" alt="A cut through the Earth, with IceCube marked as a small square at the South Pole, at the bottom. On the left, a neutrino from deep space, dashed, passes straight through the whole Earth into IceCube. On the right, a cosmic ray, solid amber, hits the air on the far side of the Earth. That makes muons, short solid lines that the ground stops within a short way, and a neutrino, dashed, that passes through the Earth into IceCube just like the one from space.">
+      <figcaption>
+        <ul class="linekey" aria-label="Key to the lines">
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--nu" d="M3 8H45"/></svg>Neutrino: passes through</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--cr" d="M3 8H45"/></svg>Cosmic ray: hits the air</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--mu" d="M3 8H38M38 2V14"/></svg>Muon: stopped by the ground</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><rect class="sw sw--mu" x="16" y="1" width="14" height="14" rx="2"/></svg>IceCube, at the South Pole</li>
+        </ul>
+      </figcaption>
+    </figure>
+    <div class="aside">
+      <h3>The twist: our air makes neutrinos too</h3>
+      <p>Cosmic rays hit the air all over the Earth, all the time. Those collisions make neutrinos as well as muons. These neutrinos pass through the Earth just as easily as ones from space.</p>
+      <p>So <strong>most neutrinos IceCube catches were made in our own air</strong>, and only a few came from deep space. A single track can't tell you which it is. That's why every finding needs the counting in <a href="real-or-shuffled.html">"Real sky or shuffled sky?"</a>.</p>
+      <p>At the very highest energies, even the Earth starts to stop neutrinos. IceCube measured this in 2017: above about 40 TeV, fewer get through the longest paths.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="h-ice">
+    <h2 class="flourish" id="h-ice">Step 5 · Into the ice</h2>
+    <p>Very rarely, a neutrino hits an atom in the ice. A muon neutrino can make a muon, which races on in almost the same direction. It moves faster than light can travel through ice, so it leaves a cone of blue light, like a sonic boom. The sensors catch that light, and the journey ends as a track of numbers.</p>
+    <figure class="fig">
+      <img src="../theme/art/shockwave.svg" width="1200" height="640" loading="lazy" alt="Diagram: a dashed neutrino path meets a bright muon track rising to the right. Circles of light spread from points along the track and meet in a cone trailing behind the muon. Sensors on three vertical strings glow inside the cone; the string ahead of the muon is still dark.">
+      <figcaption>The last moment of the journey, drawn to scale: strings 125 m apart, a sensor every 17 m. The light leaves at about 41° to the track. In real ice, dust blurs the cone.</figcaption>
+    </figure>
+  </section>
+
+  <section class="step ideas" aria-labelledby="h-ideas">
+    <h2 class="flourish" id="h-ideas">Step 6 · Three ideas to keep</h2>
+    <div class="ideas__grid">
+      <article class="idea">
+        <h3>A messenger that goes straight</h3>
+        <p>A neutrino points back to where it was made. A cosmic ray, bent by magnetic fields, can't. That's why neutrinos can find the places where cosmic rays are made.</p>
+      </article>
+      <article class="idea">
+        <h3>Born as twins</h3>
+        <p>Neutrinos and gamma rays come from the same collisions, so telescopes look for both. When the gamma rays are missing, as with NGC 1068, the place is likely thick with gas and light.</p>
+      </article>
+      <article class="idea">
+        <h3>Old news from far away</h3>
+        <p>Every arrival is a message from the past. The farther its source, the older the news: years to light-years, one for one.</p>
+      </article>
+    </div>
+    <details class="reveal limits">
+      <summary>What this page can't tell you</summary>
+      <div class="reveal__body">
+        <ul>
+          <li><strong>Most sources are still unknown.</strong> IceCube has found strong hints for a few places. Where most of its cosmic neutrinos come from is still open.</li>
+          <li><strong>Evidence, not proof.</strong> NGC 1068 stands at 4.2σ and TXS 0506+056 at about 3σ, below the 5σ physicists use for a discovery. The Milky Way reached 5.7σ in a paper from July 2026 that hasn't yet been reviewed.</li>
+          <li><strong>Gamma rays don't always vanish.</strong> TXS 0506+056's gamma rays were seen in 2017. How many get stopped depends on the place and the distance.</li>
+          <li><strong>The pictures aren't to scale,</strong> except the last one. Real cosmic rays also bend in our galaxy's fields, not just between galaxies.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="step transfer" aria-labelledby="h-transfer">
+    <h2 class="flourish" id="h-transfer">Use it this week</h2>
+    <p>Information can travel like a cosmic ray: bent on the way, until you can't tell where it started. Pick one thing you read or hear this week. For example:</p>
+    <ul>
+      <li>a quote passed along through several posts;</li>
+      <li>a screenshot of a screenshot;</li>
+      <li>an AI tool's summary of someone else's summary.</li>
+    </ul>
+    <p>Ask two questions:</p>
+    <ol>
+      <li><strong>Can I trace it straight back to where it started?</strong></li>
+      <li><strong>What could have bent it on the way?</strong></li>
+    </ol>
+  </section>
+
+  <section class="step recall" aria-labelledby="h-recall">
+    <h2 class="flourish" id="h-recall">Try it from memory</h2>
+    <p>Answer each question in your head, or out loud, before you open it. Don't scroll back up. Then come back in a few days and try again: spacing it out helps it last.</p>
+    <details class="reveal">
+      <summary>What two things come out of the collision that makes a neutrino?</summary>
+      <div class="reveal__body"><p>A neutrino and a gamma ray. A cosmic ray hits gas or light, making pions, which break up into both.</p></div>
+    </details>
+    <details class="reveal">
+      <summary>Why can't we trace a cosmic ray back to where it was made?</summary>
+      <div class="reveal__body"><p>It has an electric charge, so magnetic fields bend its path. It arrives from the wrong direction. A neutrino has no charge and goes straight.</p></div>
+    </details>
+    <details class="reveal">
+      <summary>A galaxy is 47 million light-years away. About how long ago did its neutrino set out?</summary>
+      <div class="reveal__body"><p>About 47 million years ago. Neutrinos travel at almost the speed of light, so light-years and years match, one for one.</p></div>
+    </details>
+    <details class="reveal">
+      <summary>IceCube looks through the Earth. Why are most of its neutrinos still made in our air?</summary>
+      <div class="reveal__body"><p>The Earth stops muons, but not neutrinos. Cosmic rays hitting the air make neutrinos too, and those pass through the Earth just as easily as ones from space.</p></div>
+    </details>
+  </section>
+
+  <section class="step credits" aria-labelledby="h-credits">
+    <h2 class="flourish" id="h-credits">Sources and thanks</h2>
+    <p>The science on this page comes from the <a href="https://icecube.wisc.edu/">IceCube Neutrino Observatory</a>, run by an international collaboration and funded mainly by the U.S. National Science Foundation. In October 2026 the Nobel Prize in Physics went to Francis Halzen, IceCube's principal investigator, who gave the credit to the whole collaboration.</p>
+    <ul class="sources">
+      <li>IceCube Collaboration (2022). Evidence for neutrino emission from the nearby active galaxy NGC 1068. <cite>Science</cite>, 378, 538–543. <a href="https://arxiv.org/abs/2211.09972">arXiv:2211.09972</a></li>
+      <li>IceCube Collaboration and others (2018). Multimessenger observations of a flaring blazar coincident with high-energy neutrino IceCube-170922A. <cite>Science</cite>, 361, eaat1378. <a href="https://arxiv.org/abs/1807.08816">arXiv:1807.08816</a></li>
+      <li>IceCube Collaboration (2026). High-energy neutrino emission from the Milky Way. Preprint, <a href="https://arxiv.org/abs/2607.25966">arXiv:2607.25966</a></li>
+      <li>IceCube Collaboration (2025). Characterization of the three-flavor composition of cosmic neutrinos with IceCube. Preprint, <a href="https://arxiv.org/abs/2510.24957">arXiv:2510.24957</a></li>
+      <li>IceCube Collaboration (2017). Measurement of the multi-TeV neutrino cross section with IceCube using Earth absorption. <cite>Nature</cite>, 551, 596–600. <a href="https://arxiv.org/abs/1711.08119">arXiv:1711.08119</a></li>
+      <li>Distances: Uppsala University (8 November 2022) for NGC 1068; NSF and NASA (July 2018) for TXS 0506+056.</li>
+      <li>On learning from memory: Agarwal, P. K., Nunes, L. D., &amp; Blunt, J. R. (2021). Retrieval practice consistently benefits student learning. <cite>Educational Psychology Review</cite>, 33, 1409–1453. <a href="https://doi.org/10.1007/s10648-021-09595-9">doi:10.1007/s10648-021-09595-9</a></li>
+    </ul>
+  </section>
+</main>
+<footer class="frame frame--foot">
+  <div class="frame__inner">
+    <p><strong>Pictures:</strong> drawn by this project from the physics in the sources above, not by IceCube. They are not to scale, except the last.</p>
+    <p>A learning prototype. Code: MIT. Words and pictures: CC BY 4.0. Fonts: SIL Open Font License, served from this site.</p>
+  </div>
+</footer>
+</body>
+</html>
