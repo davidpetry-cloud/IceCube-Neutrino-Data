@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
+<title id="t">A muon's shockwave of light in the ice</title>
+<desc id="d">A neutrino, drawn dashed because it makes no light, enters from the lower left and hits a nucleus in the ice. From that point a muon runs up to the right. It moves faster than light can move through ice, so the light it gives off piles up into a cone trailing behind it, like the sonic boom of a jet. Circles show the light spreading from points along the track; the cone is where they meet. Short arrows show the light leaving at about 41 degrees to the track. Sensors on three vertical strings glow where the cone has already reached them, brightest near the track.</desc>
+<style>
+.nu{stroke:#B9C5D6;stroke-width:3;stroke-dasharray:10 12;fill:none}
+.mu{stroke:#F5E6C8;stroke-width:4;stroke-linecap:round;fill:none}
+.wave{fill:none;stroke:#499FE3;stroke-width:2}
+.front{stroke:#73DBB9;stroke-width:3.5;fill:none;stroke-linecap:round}
+.ray{stroke:#73DBB9;stroke-width:2.5;fill:none}
+.string{stroke:#3E4E63;stroke-width:2}
+.dom{fill:#0B1630;stroke:#B9C5D6;stroke-width:1.5}
+.lit{fill:#499FE3}
+.head{fill:#F5E6C8}
+.vertex{fill:none;stroke:#F5E6C8;stroke-width:2.5}
+@keyframes flow{to{stroke-dashoffset:-44}}
+@keyframes glow{0%,100%{opacity:.55}50%{opacity:1}}
+.nu{animation:flow 2.4s linear infinite}
+.lit{animation:glow 4s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.nu,.lit{animation:none}}
+</style>
+<defs><filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="5"/></filter><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#73DBB9"/></marker></defs>
+<path class="string" d="M200 20V620"/>
+<path class="string" d="M600 20V620"/>
+<path class="string" d="M1000 20V620"/>
+<path class="nu" d="M-117.3 620.3L130.0 540.0"/>
+<circle class="wave" cx="130.0" cy="540.0" r="485.2" opacity="0.25"/>
+<circle class="wave" cx="215.6" cy="512.2" r="417.0" opacity="0.33"/>
+<circle class="wave" cx="301.2" cy="484.4" r="348.7" opacity="0.42"/>
+<circle class="wave" cx="386.8" cy="456.6" r="280.5" opacity="0.50"/>
+<circle class="wave" cx="472.4" cy="428.8" r="212.3" opacity="0.59"/>
+<circle class="wave" cx="558.0" cy="400.9" r="144.0" opacity="0.67"/>
+<circle class="wave" cx="643.6" cy="373.1" r="75.8" opacity="0.76"/>
+<circle class="wave" cx="729.2" cy="345.3" r="7.6" opacity="0.84"/>
+<path class="front" d="M738.7 342.2L382.1 125.4"/>
+<path class="ray" marker-end="url(#arrow)" d="M415.3 447.3l171.2 71.6"/>
+<path class="ray" marker-end="url(#arrow)" d="M662.6 367.0l40.3 16.9"/>
+<path class="front" d="M738.7 342.2L577.6 727.2"/>
+<path class="ray" marker-end="url(#arrow)" d="M415.3 447.3l96.4 -158.6"/>
+<path class="ray" marker-end="url(#arrow)" d="M662.6 367.0l22.7 -37.3"/>
+<circle class="dom" cx="200" cy="40.0" r="8"/>
+<circle class="dom" cx="200" cy="94.4" r="8"/>
+<circle class="lit" cx="200" cy="94.4" r="13.4" opacity="0.41" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="94.4" r="4.1" opacity="0.64"/>
+<circle class="dom" cx="200" cy="148.8" r="8"/>
+<circle class="lit" cx="200" cy="148.8" r="14.0" opacity="0.43" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="148.8" r="4.3" opacity="0.67"/>
+<circle class="dom" cx="200" cy="203.2" r="8"/>
+<circle class="lit" cx="200" cy="203.2" r="14.7" opacity="0.47" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="203.2" r="4.6" opacity="0.70"/>
+<circle class="dom" cx="200" cy="257.6" r="8"/>
+<circle class="lit" cx="200" cy="257.6" r="15.5" opacity="0.50" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="257.6" r="4.8" opacity="0.73"/>
+<circle class="dom" cx="200" cy="312.0" r="8"/>
+<circle class="lit" cx="200" cy="312.0" r="16.5" opacity="0.55" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="312.0" r="5.2" opacity="0.77"/>
+<circle class="dom" cx="200" cy="366.4" r="8"/>
+<circle class="lit" cx="200" cy="366.4" r="17.7" opacity="0.60" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="366.4" r="5.6" opacity="0.82"/>
+<circle class="dom" cx="200" cy="420.8" r="8"/>
+<circle class="lit" cx="200" cy="420.8" r="19.0" opacity="0.66" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="420.8" r="6.0" opacity="0.88"/>
+<circle class="dom" cx="200" cy="475.2" r="8"/>
+<circle class="lit" cx="200" cy="475.2" r="20.6" opacity="0.74" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="475.2" r="6.5" opacity="0.94"/>
+<circle class="dom" cx="200" cy="529.6" r="8"/>
+<circle class="lit" cx="200" cy="529.6" r="21.6" opacity="0.78" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="529.6" r="6.9" opacity="0.98"/>
+<circle class="dom" cx="200" cy="584.0" r="8"/>
+<circle class="lit" cx="200" cy="584.0" r="19.8" opacity="0.70" filter="url(#soft)"/>
+<circle class="lit" cx="200" cy="584.0" r="6.3" opacity="0.91"/>
+<circle class="dom" cx="600" cy="40.0" r="8"/>
+<circle class="dom" cx="600" cy="94.4" r="8"/>
+<circle class="dom" cx="600" cy="148.8" r="8"/>
+<circle class="dom" cx="600" cy="203.2" r="8"/>
+<circle class="dom" cx="600" cy="257.6" r="8"/>
+<circle class="dom" cx="600" cy="312.0" r="8"/>
+<circle class="lit" cx="600" cy="312.0" r="19.6" opacity="0.69" filter="url(#soft)"/>
+<circle class="lit" cx="600" cy="312.0" r="6.2" opacity="0.90"/>
+<circle class="dom" cx="600" cy="366.4" r="8"/>
+<circle class="lit" cx="600" cy="366.4" r="21.3" opacity="0.77" filter="url(#soft)"/>
+<circle class="lit" cx="600" cy="366.4" r="6.8" opacity="0.97"/>
+<circle class="dom" cx="600" cy="420.8" r="8"/>
+<circle class="lit" cx="600" cy="420.8" r="20.9" opacity="0.75" filter="url(#soft)"/>
+<circle class="lit" cx="600" cy="420.8" r="6.6" opacity="0.95"/>
+<circle class="dom" cx="600" cy="475.2" r="8"/>
+<circle class="lit" cx="600" cy="475.2" r="19.2" opacity="0.67" filter="url(#soft)"/>
+<circle class="lit" cx="600" cy="475.2" r="6.1" opacity="0.89"/>
+<circle class="dom" cx="600" cy="529.6" r="8"/>
+<circle class="lit" cx="600" cy="529.6" r="17.9" opacity="0.61" filter="url(#soft)"/>
+<circle class="lit" cx="600" cy="529.6" r="5.6" opacity="0.83"/>
+<circle class="dom" cx="600" cy="584.0" r="8"/>
+<circle class="lit" cx="600" cy="584.0" r="16.7" opacity="0.56" filter="url(#soft)"/>
+<circle class="lit" cx="600" cy="584.0" r="5.2" opacity="0.78"/>
+<circle class="dom" cx="1000" cy="40.0" r="8"/>
+<circle class="dom" cx="1000" cy="94.4" r="8"/>
+<circle class="dom" cx="1000" cy="148.8" r="8"/>
+<circle class="dom" cx="1000" cy="203.2" r="8"/>
+<circle class="dom" cx="1000" cy="257.6" r="8"/>
+<circle class="dom" cx="1000" cy="312.0" r="8"/>
+<circle class="dom" cx="1000" cy="366.4" r="8"/>
+<circle class="dom" cx="1000" cy="420.8" r="8"/>
+<circle class="dom" cx="1000" cy="475.2" r="8"/>
+<circle class="dom" cx="1000" cy="529.6" r="8"/>
+<circle class="dom" cx="1000" cy="584.0" r="8"/>
+<path class="mu" d="M130.0 540.0L738.7 342.2"/>
+<circle class="vertex" cx="130" cy="540" r="11"/>
+<circle class="head" cx="738.7" cy="342.2" r="7"/>
+</svg>

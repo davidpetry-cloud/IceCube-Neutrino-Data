@@ -60,6 +60,14 @@ dfn { font-style: normal; font-weight: 700; color: var(--cherenkov-text); }
 .horizon .ice { fill: var(--frame-bg); }
 .horizon .glow { fill: none; stroke: var(--frame-accent); stroke-width: 1.5; }
 
+/* Header art: beside the text on wide screens, below it on narrow ones, never behind text,
+   so text contrast never depends on the drawing. */
+.frame__inner--art { display: grid; gap: var(--s6); align-items: center; }
+@media (min-width: 60em) { .frame__inner--art { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+.shock-art { margin: 0; }
+.shock-art img { display: block; width: 100%; height: auto; background: var(--frame-bg); border-radius: var(--r-lg); box-shadow: 0 0 0 1px var(--frame-line); }
+.shock-art figcaption { color: var(--frame-ink-soft); font-size: var(--fs-sm); max-width: 60ch; margin-top: var(--s3); }
+
 /* ---------- Section heading flourish: a Cherenkov cone ---------- */
 .flourish::after {
   content: "";

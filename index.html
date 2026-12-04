@@ -15,7 +15,8 @@
 <body>
 <a class="skip" href="#main">Skip to the contents</a>
 <header class="frame">
-  <div class="frame__inner">
+  <div class="frame__inner frame__inner--art">
+    <div class="frame__text">
     <div class="frame__bar">
       <p class="eyebrow">Prototype · IceCube's public data</p>
       <button class="btn btn--frame" id="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button>
@@ -23,6 +24,11 @@
     <h1>Light under the ice</h1>
     <p class="lede">A learning project built on the neutrino data IceCube shares with the public. One lesson runs through it: a detection is a probability, not a fact.</p>
     <p class="disclaimer">Not affiliated with or endorsed by the IceCube Collaboration, the NSF or the University of Wisconsin–Madison. Data: IceTracks-DR2 and IceCat-1, released by IceCube as CC0.</p>
+    </div>
+    <figure class="shock-art">
+      <img src="theme/art/shockwave.svg" width="1200" height="640" alt="Diagram: a dashed neutrino path meets a bright muon track rising to the right. Circles of light spread from points along the track and meet in a cone trailing behind the muon. Sensors on three vertical strings glow inside the cone; the string ahead of the muon is still dark.">
+      <figcaption>A neutrino (dashed) makes no light. When one hits a nucleus in the ice, it can make a muon (the bright line). The muon moves faster than light can travel through ice, so its light piles up into a cone, like the sonic boom of a jet. The light leaves at about 41° to the track, and sensors glow once the cone has passed them. Drawn to scale: strings 125 m apart, a sensor every 17 m. In real ice, dust scatters the light, so the sensors see a blur, not this sharp edge.</figcaption>
+    </figure>
   </div>
 </header>
 <svg class="horizon" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ice" d="M0 0H1200V10Q600 46 0 10Z"/><path class="glow" d="M0 10Q600 46 1200 10"/></svg>

@@ -12,8 +12,9 @@ for IceCube and the discovery of high-energy neutrinos from space. He credits th
 collaboration of about 450 scientists at 58 institutions in 14 countries. See
 `docs/plan.md` for the sources and the earlier neutrino prizes this work stands on.
 
-**Status: prototype, not yet a site.**
-- What exists: a plan, a theme with self-hosted fonts, and three pieces of data art.
+**Status: public prototype.**
+- **Live (prototype):** https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/
+- What exists: a plan, a theme with self-hosted fonts, three pieces of data art, a drawing of the Cherenkov shockwave, and the first lesson, "Real sky or shuffled sky?"
 - This project is not affiliated with or endorsed by the IceCube Collaboration, the NSF or
   UW–Madison.
 - The data is IceCube's, released as CC0.

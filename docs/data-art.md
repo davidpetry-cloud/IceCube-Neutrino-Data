@@ -176,3 +176,47 @@ SVG into `theme/specimen.html` between the `ribbon` markers.
 
 - Data-art ideas still open: the detector as tilework (all 5,160 sensors from above), for
   the explainer page.
+
+## Fourth piece: the shockwave (4 December 2026)
+
+**What it is:** how a neutrino's muon lights up the ice, drawn from the physics. It replaces
+the sky as the header art on the front page and the specimen. The sky images stay in
+`theme/art/` for later use. Made by `scripts/make_shockwave.py`, which writes
+`theme/art/shockwave.svg`. David asked for it, and asked for research before shipping.
+
+**The physics, and where each number comes from (checked 4 December 2026):**
+
+| What's drawn | Value | Source |
+|---|---|---|
+| The neutrino makes no light itself; the charged muon it makes does | — | IceCube detector page: muons "emit Cherenkov light, as a result of traveling through the ice faster than light travels in ice" ([icecube.wisc.edu](https://icecube.wisc.edu/science/icecube/detector)) |
+| Light leaves at about 41° to the track | cos θ = 1/(βn), β ≈ 1 | IceCube Collaboration (2013), NIM A 711:73, section 1: photons are emitted in a cone of about 41° for relativistic particles ([arXiv:1301.5361](https://arxiv.org/abs/1301.5361)) |
+| Phase index of ice | n = 1.319 at 400 nm (so 40.7°) | Price & Woschnagg (2001), Astropart. Phys. 15:97, eq. 3, evaluated at 0.4 µm ([arXiv:hep-ex/0008001](https://arxiv.org/abs/hep-ex/0008001)). A 2016 study of ice's crystal structure finds 40.3° to 40.5° at 546 nm and calls the effect at most about a percent ([arXiv:1602.03714](https://arxiv.org/abs/1602.03714)) |
+| The phase index sets the angle; the group index (about 1.356 at 400 nm) sets when a pulse arrives | — | Price & Woschnagg (2001), sections 1–2 |
+| The cone is "like a sonic boom" | the same geometry: cos θ = (wave speed)/(particle speed) | Physics FAQ, "Is there an equivalent of the sonic boom for light?" ([math.ucr.edu](https://math.ucr.edu/home/baez/physics/Relativity/SpeedOfLight/cherenkov.html)). Its caveat: a sonic boom is a nonlinear effect, and light waves are linear. So the caption says "like," not "is" |
+| Strings 125 m apart, a sensor every 17 m | to scale, 1 m = 3.2 px | IceCube detector page |
+| Light scatters and is absorbed in the ice | effective scattering length about 5 to 90 m, absorption length about 20 to 280 m at 400 nm, by depth | IceCube (2013), table 3. These values come from a summary of the table, not yet read line by line; the caption makes no numerical claim from them |
+
+**How it's drawn:**
+- Each point the muon passed sends out a sphere of light, with radius (distance the muon has
+  run since) / n. The spheres pile up on a cone, the shock front, at asin(1/n) ≈ 49° to the
+  track. The light itself travels at 40.7° to the track, at right angles to the front.
+- A sensor is lit if it's inside at least one sphere, so the light has had time to reach it.
+  It's brighter nearer the track. That brightness rule is a simplification, and the caption
+  says so: in real ice, dust scatters the light, so sensors see a blurred, late cone, not this
+  sharp edge. IceCube can't see the cone directly; it reconstructs the track from when and
+  how much light each sensor recorded.
+- The string ahead of the muon is still dark: its light hasn't arrived yet.
+
+**What it does not show:**
+- The extra light from showers along very energetic muons.
+- The depth layers of dust.
+- The real colour mix (Cherenkov light is strongest at short, blue-to-ultraviolet
+  wavelengths).
+
+**Accessibility:**
+- The image has a full text alternative. The SVG also carries its own title and description.
+- The caption is visible and says what's simplified.
+- The only motion is the neutrino's dashes drifting and the sensors' glow breathing. Both
+  stop when the device asks for reduced motion.
+- It sits beside the text on wide screens and below it on narrow ones, never behind text.
+- Checked at 320px with no sideways scrolling.

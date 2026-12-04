@@ -99,3 +99,6 @@ dl.tally dd { margin: 0; font-weight: 700; }
   .look__result { display: block; }
   .reveal__body { display: block; }
 }
+
+/* Pages with header art get a little more room */
+.frame__inner--art { max-width: 72rem; }
