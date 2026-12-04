@@ -50,6 +50,7 @@ died out about 66 million years ago; Earth is about 4.5 billion years old.
 | Space and time | Dashes flow along the ruler | The trip, at almost the speed of light |
 | On the way, it changes kind (added at David's request) | A marker travels the dashed line and changes shape: circle, square, triangle | Each neutrino keeps changing kind; bars show the mix at the start and on arrival |
 | Through the Earth | Dashes pass through the Earth; air muons stop at the ground | The Earth as a filter, and why it isn't enough |
+| Into the ice (added at David's request) | The neutrino strikes; the muon runs 200 m; circles of light grow at c/n from each point it passes; the cone grows from the strike point; each sensor lights at the moment the light first reaches it; arrows show the 41° light at the end | The physics, drawn to scale and slowed about nine million times; a Pause button shows the last frame still (WCAG 2.2.2), and reduced motion shows it from the start |
 
 Each figure is a dark window with no words inside; a key in HTML below names every line, and
 every line has its own shape (dashed, wavy, solid, curled), never colour alone. With reduced

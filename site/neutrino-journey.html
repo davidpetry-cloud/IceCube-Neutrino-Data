@@ -7,6 +7,7 @@
 <title>A Neutrino's Journey · IceCube's public data (prototype)</title>
 <meta name="description" content="Where a neutrino from space is made, why it travels in a straight line, how long its trip takes, and why most neutrinos IceCube catches were made in our own air.">
 <script src="theme.js"></script>
+<script src="figure-pause.js" defer></script>
 <link rel="stylesheet" href="../theme/fonts.css">
 <link rel="stylesheet" href="../theme/tokens.css">
 <link rel="stylesheet" href="../theme/base.css">
@@ -157,9 +158,20 @@
   <section class="step" aria-labelledby="h-ice">
     <h2 class="flourish" id="h-ice"><span class="step__num">Step 5</span> Into the Ice</h2>
     <p>Very rarely, a neutrino hits an atom in the ice. A muon neutrino can make a muon, which races on in almost the same direction. It moves faster than light can travel through ice, so it leaves a cone of blue light, like a sonic boom. The sensors catch that light, and the journey ends as a track of numbers.</p>
-    <figure class="fig">
-      <img src="../theme/art/shockwave.svg" width="1200" height="640" loading="lazy" alt="Diagram: a dashed neutrino path meets a bright muon track rising to the right. Circles of light spread from points along the track and meet in a cone trailing behind the muon. Sensors on three vertical strings glow inside the cone; the string ahead of the muon is still dark.">
-      <figcaption>The last moment of the journey, drawn to scale: strings 125 m apart, a sensor every 17 m. The light leaves at about 41° to the track. In real ice, dust blurs the cone.</figcaption>
+    <figure class="fig fig--motion">
+      <img src="art/journey-ice.svg" data-still="art/journey-ice-still.svg" width="1200" height="640" loading="lazy" alt="Animation, drawn to scale. Three sensor strings stand upright, 125 metres apart, with a sensor every 17 metres. A neutrino, dashed, comes in from the lower left and strikes the ice. A muon, a solid pale line, runs from that point up to the right, faster than light can travel through ice. Circles of light spread from each point it passes and pile up into a cone that trails behind it, like a sonic boom. Sensors light up, brightest near the track, as the cone reaches them; the string ahead of the muon stays dark. Arrows show the light leaving at about 41 degrees to the track.">
+      <figcaption>
+        <button type="button" class="btn btn--frame fig__pause" hidden>Pause</button>
+        <ul class="linekey" aria-label="Key to the lines">
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--nu" d="M3 8H45"/></svg>Neutrino: makes no light</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--mu" d="M3 8H45"/></svg>Muon: faster than light in ice</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw sw--gam" cx="24" cy="8" r="7"/></svg>Light spreading from one point</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--cone" d="M3 8H45"/></svg>The cone, where the circles meet</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--cone-thin" d="M3 13L42 3M34 1L42 3L37 9"/></svg>Where the light goes: about 41°</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--mu" d="M24 0V16"/><circle class="sw-shape sw-shape--e" cx="24" cy="8" r="5"/></svg>Sensor: glows when the light arrives</li>
+        </ul>
+        The last moment of the journey, drawn to scale: strings 125 m apart, a sensor every 17 m. The light leaves at about 41° to the track. The muon's 200 m take less than a millionth of a second; here they're slowed down about nine million times. In real ice, dust blurs the cone.
+      </figcaption>
     </figure>
     <p class="keep"><span class="keep__label">Keep this</span> IceCube never sees the neutrino itself, only the cone of blue light its muon leaves.</p>
   </section>

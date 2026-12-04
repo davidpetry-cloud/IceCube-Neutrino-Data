@@ -1,4 +1,4 @@
-"""A Neutrino's Journey: three animated figures. Writes site/art/journey-{birth,travellers,earth}.svg.
+"""A Neutrino's Journey: animated figures. Writes site/art/journey-{birth,travellers,earth,flavours,ice,ice-still}.svg.
 
 No words inside the drawings: the page gives each figure a key in HTML, so nothing shrinks
 past reading size on a phone. Every traveller has its own line shape as well as its own colour:
@@ -53,10 +53,10 @@ DEFS = """<defs>
 </defs>"""
 
 
-def svg(name, title, desc, body):
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">',
+def svg(name, title, desc, body, h=H):
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t d">',
            f"<title id=\"t\">{title}</title>", f'<desc id="d">{desc}</desc>', STYLE, DEFS,
-           f'<rect width="{W}" height="{H}" fill="{BG}"/>', *body, "</svg>"]
+           f'<rect width="{W}" height="{h}" fill="{BG}"/>', *body, "</svg>"]
     (OUT / f"journey-{name}.svg").write_text("\n".join(out))
     print("wrote", f"site/art/journey-{name}.svg")
 
@@ -230,9 +230,151 @@ def flavours():
     svg("flavours", "On the way, it changes kind", desc, body)
 
 
+def ice(animate=True):
+    """Into the ice, drawn to scale and set moving (David, 4 December 2026).
+    The physics is make_shockwave.py's: n = 1.319 (phase index of ice at 400 nm, Price and
+    Woschnagg 2001), light leaves at acos(1/n), about 41 degrees to the track; the front sits at
+    asin(1/n), about 49 degrees. 1 m = 3.2 px: strings 125 m apart, a sensor every 17 m, and
+    200 m of muon track. The motion is the physics run slowly:
+      - at every moment the track and the cone are the final picture scaled down about the
+        vertex, so they grow from it in a straight line, at a steady speed;
+      - each circle of light starts when the muon passes its point and grows at c/n;
+      - each sensor lights at the first moment any circle reaches it (computed, not placed).
+    The muon's 200 m take about 0.67 microseconds; here they take 6 seconds, slowed about nine
+    million times. Dust in real ice blurs and delays the light; the caption says so.
+    animate=False writes the last frame, still: for reduced motion and the Pause button."""
+    Hh = 640
+    N = 1.319
+    CHER, CONE = math.acos(1 / N), math.asin(1 / N)
+    ang = math.radians(-18)
+    ux, uy = math.cos(ang), math.sin(ang)
+    vx, vy = -uy, ux
+    x0, y0 = 130, 540                       # the vertex: where the neutrino strikes
+    L = 640                                 # 200 m of track at 3.2 px per metre
+    P = lambda s: (x0 + ux * s, y0 + uy * s)
+    hx, hy = P(L)
+    T = 11.0                                # one loop, seconds
+    t_in, t_run = 1.2, 6.0                  # the neutrino arrives; the muon runs
+    t_end = t_in + t_run
+    pc = lambda t: f"{100 * t / T:.2f}%"
+    body, css = [], []
+
+    # strings and the scene's resting parts
+    strings = [200, 600, 1000]
+    for sx in strings:
+        body.append(f'<path d="M{sx} 20V{Hh - 20}" stroke="{LINE}" stroke-width="3"/>')
+    nx, ny = x0 - ux * 300, y0 - uy * 300
+    body.append(f'<path class="nu flow" d="M{nx:.1f} {ny:.1f}L{x0} {y0}"/>')
+    body.append(f'<circle cx="{x0}" cy="{y0}" r="13" fill="none" stroke="{LAMP}" stroke-width="3"/>')
+
+    scene = ['<g class="scene">']
+    # circles of light: from points along the track, each starting when the muon passes
+    for i, s0 in enumerate(range(0, L, 64)):
+        cx, cy = P(s0)
+        r = (L - s0) / N
+        if r < 6:
+            continue
+        op = 0.3 + 0.55 * s0 / L
+        te = t_in + t_run * s0 / L
+        scene.append(f'<circle class="wv w{i}" cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="none" stroke="{BLUE}" stroke-width="2.5" opacity="{op:.2f}"/>')
+        css.append(f"@keyframes w{i}{{0%,{pc(te)}{{transform:scale(0);opacity:0}}{pc(te + 0.05)}{{opacity:{op:.2f}}}"
+                   f"{pc(t_end)},100%{{transform:scale(1);opacity:{op:.2f}}}}}"
+                   f".w{i}{{animation:w{i} {T}s linear infinite}}")
+
+    # sensors: the moment the light first reaches each one
+    m = 3.2
+    for sx in strings:
+        y = 40.0
+        while y < Hh - 30:
+            # earliest time: min over track points of (when the muon passes) + (distance / light speed)
+            tau = min((s0 + N * math.hypot(sx - P(s0)[0], y - P(s0)[1])) / L for s0 in range(0, L + 1, 2))
+            scene.append(f'<circle cx="{sx}" cy="{y:.1f}" r="10" fill="{BG}" stroke="{SOFT}" stroke-width="2"/>')
+            if tau <= 1:
+                dx, dy = sx - x0, y - y0
+                across = abs(dx * vx + dy * vy)
+                lv = math.exp(-across / (100 * m))
+                th = t_in + t_run * tau
+                k = f"s{sx}_{int(y)}"
+                o1, o2 = 0.25 + 0.55 * lv, 0.5 + 0.5 * lv
+                scene.append(f'<g class="lit {k}"><circle cx="{sx}" cy="{y:.1f}" r="{12 + 12 * lv:.1f}" fill="{BLUE}" opacity="{o1:.2f}" filter="url(#soft)"/>'
+                             f'<circle cx="{sx}" cy="{y:.1f}" r="{4 + 4 * lv:.1f}" fill="{BLUE}" opacity="{o2:.2f}"/></g>')
+                css.append(f"@keyframes {k}{{0%,{pc(th)}{{opacity:0;transform:scale(.4)}}{pc(th + 0.12)}{{opacity:1;transform:scale(1.6)}}"
+                           f"{pc(th + 0.7)},100%{{opacity:1;transform:scale(1)}}}}"
+                           f".{k}{{animation:{k} {T}s linear infinite}}")
+            y += 17 * m
+
+    # the track and the cone, grown from the vertex
+    reach = L / N
+    back = math.sqrt(L ** 2 - reach ** 2)
+    grow = [f'<g class="grow"><path d="M{x0} {y0}L{hx:.1f} {hy:.1f}" stroke="{LAMP}" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>']
+    for side in (1, -1):
+        fa = ang + math.pi + side * CONE
+        ex, ey = hx + back * math.cos(fa), hy + back * math.sin(fa)
+        grow.append(f'<path d="M{hx:.1f} {hy:.1f}L{ex:.1f} {ey:.1f}" stroke="{AURORA}" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>')
+    grow.append("</g>")
+    scene += grow
+    css.append(f"@keyframes grow{{0%,{pc(t_in)}{{transform:scale(.001)}}{pc(t_end)},100%{{transform:scale(1)}}}}"
+               f".grow{{transform-box:view-box;transform-origin:{x0}px {y0}px;animation:grow {T}s linear infinite}}")
+
+    # where the light goes: arrows at the Cherenkov angle, shown once the cone is whole
+    rays = ['<g class="rays">']
+    for side in (1, -1):
+        for s0 in (300, 540):
+            px, py = P(s0)
+            ra = ang + side * CHER
+            ln = (L - s0) / N * 0.75
+            rays.append(f'<path d="M{px:.1f} {py:.1f}l{ln * math.cos(ra):.1f} {ln * math.sin(ra):.1f}" stroke="{AURORA}" stroke-width="3" marker-end="url(#ahead)"/>')
+    rays.append("</g>")
+    scene += rays
+    css.append(f"@keyframes rays{{0%,{pc(t_end + 0.2)}{{opacity:0}}{pc(t_end + 0.9)},100%{{opacity:1}}}}"
+               f".rays{{animation:rays {T}s linear infinite}}")
+
+    # the muon's head, running from the vertex
+    scene.append(f'<circle class="head" cx="{x0}" cy="{y0}" r="10" fill="{LAMP}"/>')
+    dxh, dyh = hx - x0, hy - y0
+    css.append(f".head{{transform:translate({dxh:.1f}px,{dyh:.1f}px)}}"
+               f"@keyframes head{{0%,{pc(t_in)}{{transform:translate(0,0);opacity:0}}{pc(t_in + 0.01)}{{opacity:1}}"
+               f"{pc(t_end)},100%{{transform:translate({dxh:.1f}px,{dyh:.1f}px);opacity:1}}}}"
+               f".head{{animation:head {T}s linear infinite}}")
+    scene.append("</g>")
+    body += scene
+
+    # the neutrino arriving, and the flash where it strikes (motion only)
+    body.append(f'<circle class="nuhead" cx="{nx:.1f}" cy="{ny:.1f}" r="9" fill="{INK}"/>')
+    body.append(f'<circle class="flash" cx="{x0}" cy="{y0}" r="13" fill="none" stroke="{LAMP}" stroke-width="4"/>')
+    css.append(f".nuhead,.flash{{opacity:0}}"
+               f"@keyframes nuhead{{0%{{transform:translate(0,0);opacity:1}}{pc(t_in)}{{transform:translate({x0 - nx:.1f}px,{y0 - ny:.1f}px);opacity:1}}{pc(t_in + 0.05)},100%{{opacity:0}}}}"
+               f".nuhead{{animation:nuhead {T}s linear infinite}}"
+               f"@keyframes flash{{0%,{pc(t_in)}{{transform:scale(.6);opacity:0}}{pc(t_in + 0.05)}{{opacity:1}}{pc(t_in + 0.8)},100%{{transform:scale(3.2);opacity:0}}}}"
+               f".flash{{transform-box:fill-box;transform-origin:center;animation:flash {T}s ease-out infinite}}")
+    # the whole picture fades, then starts again
+    css.append(f"@keyframes scene{{0%,{pc(T - 1.0)}{{opacity:1}}{pc(T - 0.3)},100%{{opacity:0}}}}"
+               f".scene{{animation:scene {T}s linear infinite}}"
+               ".wv,.lit{transform-box:fill-box;transform-origin:center}")
+
+    head = [f'<defs><marker id="ahead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="{AURORA}"/></marker></defs>']
+    if animate:
+        head.append("<style>" + "".join(css) +
+                    "@media (prefers-reduced-motion: reduce){.scene,.scene *,.grow,.head,.rays,.wv,.lit{animation:none}"
+                    ".nuhead,.flash{display:none}}</style>")
+    else:
+        body = [b for b in body if 'class="nuhead"' not in b and 'class="flash"' not in b]
+        head.append(f"<style>.head{{transform:translate({dxh:.1f}px,{dyh:.1f}px)}}.nu.flow{{animation:none}}</style>")
+    desc = ("Drawn to scale. Three sensor strings stand upright, 125 metres apart, with a sensor every 17 metres. "
+            "A neutrino, dashed, comes in from the lower left and strikes the ice. A muon, a solid pale line, runs "
+            "from that point up to the right, faster than light can travel through ice. Circles of light spread "
+            "from each point it passes, and pile up into a cone that trails behind it, like a sonic boom. Sensors "
+            "light up, brightest near the track, as the cone reaches them; the string ahead of the muon stays dark. "
+            "Arrows show the light leaving at about 41 degrees to the track.")
+    name = "ice" if animate else "ice-still"
+    svg(name, "Into the ice: a muon's cone of light", desc, head + body, h=Hh)
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     birth()
     travellers()
     earth()
     flavours()
+    ice()
+    ice(animate=False)

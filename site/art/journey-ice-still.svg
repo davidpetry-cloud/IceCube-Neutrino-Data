@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
+<title id="t">Into the ice: a muon's cone of light</title>
+<desc id="d">Drawn to scale. Three sensor strings stand upright, 125 metres apart, with a sensor every 17 metres. A neutrino, dashed, comes in from the lower left and strikes the ice. A muon, a solid pale line, runs from that point up to the right, faster than light can travel through ice. Circles of light spread from each point it passes, and pile up into a cone that trails behind it, like a sonic boom. Sensors light up, brightest near the track, as the cone reaches them; the string ahead of the muon stays dark. Arrows show the light leaving at about 41 degrees to the track.</desc>
+<style>
+.nu{fill:none;stroke:#E9EEF7;stroke-width:7;stroke-dasharray:22 16;stroke-linecap:round}
+.gam{fill:none;stroke:#499FE3;stroke-width:6;stroke-linecap:round}
+.cr{fill:none;stroke:#E0A24E;stroke-width:7;stroke-linecap:round}
+.mu{fill:none;stroke:#F5E6C8;stroke-width:7;stroke-linecap:round}
+.ghost{opacity:.38}
+.run{fill:none;stroke-linecap:round;stroke-dasharray:70 1070;stroke-dashoffset:70}
+.run.cr{stroke:#F5E6C8}
+.field{fill:none;stroke:#3E4E63;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+@keyframes flow{to{stroke-dashoffset:-76}}
+@keyframes run{0%{stroke-dashoffset:70;opacity:1}88%{opacity:1}100%{stroke-dashoffset:-1000;opacity:0}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.nu.flow{animation:flow 1.6s linear infinite}
+.run{animation:run 3.6s ease-in infinite}
+.d1{animation-delay:.6s}.d2{animation-delay:1.2s}
+.pulse{animation:pulse 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.nu.flow,.run,.pulse{animation:none}.run{display:none}}
+</style>
+<defs>
+<filter id="blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter>
+<radialGradient id="disk"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000"/><stop offset=".55" stop-color="#F5E6C8"/><stop offset=".75" stop-color="#E0A24E" stop-opacity=".7"/><stop offset="1" stop-color="#E0A24E" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="640" fill="#0B1630"/>
+<defs><marker id="ahead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#73DBB9"/></marker></defs>
+<style>.head{transform:translate(608.7px,-197.8px)}.nu.flow{animation:none}</style>
+<path d="M200 20V620" stroke="#3E4E63" stroke-width="3"/>
+<path d="M600 20V620" stroke="#3E4E63" stroke-width="3"/>
+<path d="M1000 20V620" stroke="#3E4E63" stroke-width="3"/>
+<path class="nu flow" d="M-155.3 632.7L130 540"/>
+<circle cx="130" cy="540" r="13" fill="none" stroke="#F5E6C8" stroke-width="3"/>
+<g class="scene">
+<circle class="wv w0" cx="130.0" cy="540.0" r="485.2" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.30"/>
+<circle class="wv w1" cx="190.9" cy="520.2" r="436.7" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.35"/>
+<circle class="wv w2" cx="251.7" cy="500.4" r="388.2" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.41"/>
+<circle class="wv w3" cx="312.6" cy="480.7" r="339.7" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.46"/>
+<circle class="wv w4" cx="373.5" cy="460.9" r="291.1" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.52"/>
+<circle class="wv w5" cx="434.3" cy="441.1" r="242.6" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.57"/>
+<circle class="wv w6" cx="495.2" cy="421.3" r="194.1" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.63"/>
+<circle class="wv w7" cx="556.1" cy="401.6" r="145.6" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.69"/>
+<circle class="wv w8" cx="616.9" cy="381.8" r="97.0" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.74"/>
+<circle class="wv w9" cx="677.8" cy="362.0" r="48.5" fill="none" stroke="#499FE3" stroke-width="2.5" opacity="0.79"/>
+<circle cx="200" cy="40.0" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="200" cy="94.4" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_94"><circle cx="200" cy="94.4" r="15.4" fill="#499FE3" opacity="0.41" filter="url(#soft)"/><circle cx="200" cy="94.4" r="5.1" fill="#499FE3" opacity="0.64"/></g>
+<circle cx="200" cy="148.8" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_148"><circle cx="200" cy="148.8" r="16.0" fill="#499FE3" opacity="0.43" filter="url(#soft)"/><circle cx="200" cy="148.8" r="5.3" fill="#499FE3" opacity="0.67"/></g>
+<circle cx="200" cy="203.2" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_203"><circle cx="200" cy="203.2" r="16.7" fill="#499FE3" opacity="0.47" filter="url(#soft)"/><circle cx="200" cy="203.2" r="5.6" fill="#499FE3" opacity="0.70"/></g>
+<circle cx="200" cy="257.6" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_257"><circle cx="200" cy="257.6" r="17.5" fill="#499FE3" opacity="0.50" filter="url(#soft)"/><circle cx="200" cy="257.6" r="5.8" fill="#499FE3" opacity="0.73"/></g>
+<circle cx="200" cy="312.0" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_312"><circle cx="200" cy="312.0" r="18.5" fill="#499FE3" opacity="0.55" filter="url(#soft)"/><circle cx="200" cy="312.0" r="6.2" fill="#499FE3" opacity="0.77"/></g>
+<circle cx="200" cy="366.4" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_366"><circle cx="200" cy="366.4" r="19.7" fill="#499FE3" opacity="0.60" filter="url(#soft)"/><circle cx="200" cy="366.4" r="6.6" fill="#499FE3" opacity="0.82"/></g>
+<circle cx="200" cy="420.8" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_420"><circle cx="200" cy="420.8" r="21.0" fill="#499FE3" opacity="0.66" filter="url(#soft)"/><circle cx="200" cy="420.8" r="7.0" fill="#499FE3" opacity="0.88"/></g>
+<circle cx="200" cy="475.2" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_475"><circle cx="200" cy="475.2" r="22.6" fill="#499FE3" opacity="0.74" filter="url(#soft)"/><circle cx="200" cy="475.2" r="7.5" fill="#499FE3" opacity="0.94"/></g>
+<circle cx="200" cy="529.6" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_529"><circle cx="200" cy="529.6" r="23.6" fill="#499FE3" opacity="0.78" filter="url(#soft)"/><circle cx="200" cy="529.6" r="7.9" fill="#499FE3" opacity="0.98"/></g>
+<circle cx="200" cy="584.0" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s200_583"><circle cx="200" cy="584.0" r="21.8" fill="#499FE3" opacity="0.70" filter="url(#soft)"/><circle cx="200" cy="584.0" r="7.3" fill="#499FE3" opacity="0.91"/></g>
+<circle cx="600" cy="40.0" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="600" cy="94.4" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="600" cy="148.8" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="600" cy="203.2" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="600" cy="257.6" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="600" cy="312.0" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s600_312"><circle cx="600" cy="312.0" r="21.6" fill="#499FE3" opacity="0.69" filter="url(#soft)"/><circle cx="600" cy="312.0" r="7.2" fill="#499FE3" opacity="0.90"/></g>
+<circle cx="600" cy="366.4" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s600_366"><circle cx="600" cy="366.4" r="23.3" fill="#499FE3" opacity="0.77" filter="url(#soft)"/><circle cx="600" cy="366.4" r="7.8" fill="#499FE3" opacity="0.97"/></g>
+<circle cx="600" cy="420.8" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s600_420"><circle cx="600" cy="420.8" r="22.9" fill="#499FE3" opacity="0.75" filter="url(#soft)"/><circle cx="600" cy="420.8" r="7.6" fill="#499FE3" opacity="0.95"/></g>
+<circle cx="600" cy="475.2" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s600_475"><circle cx="600" cy="475.2" r="21.2" fill="#499FE3" opacity="0.67" filter="url(#soft)"/><circle cx="600" cy="475.2" r="7.1" fill="#499FE3" opacity="0.89"/></g>
+<circle cx="600" cy="529.6" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s600_529"><circle cx="600" cy="529.6" r="19.9" fill="#499FE3" opacity="0.61" filter="url(#soft)"/><circle cx="600" cy="529.6" r="6.6" fill="#499FE3" opacity="0.83"/></g>
+<circle cx="600" cy="584.0" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="lit s600_583"><circle cx="600" cy="584.0" r="18.7" fill="#499FE3" opacity="0.56" filter="url(#soft)"/><circle cx="600" cy="584.0" r="6.2" fill="#499FE3" opacity="0.78"/></g>
+<circle cx="1000" cy="40.0" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="94.4" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="148.8" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="203.2" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="257.6" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="312.0" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="366.4" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="420.8" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="475.2" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="529.6" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="1000" cy="584.0" r="10" fill="#0B1630" stroke="#B9C5D6" stroke-width="2"/>
+<g class="grow"><path d="M130 540L738.7 342.2" stroke="#F5E6C8" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<path d="M738.7 342.2L382.1 125.4" stroke="#73DBB9" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+<path d="M738.7 342.2L577.6 727.2" stroke="#73DBB9" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+</g>
+<g class="rays">
+<path d="M415.3 447.3l178.4 74.6" stroke="#73DBB9" stroke-width="3" marker-end="url(#ahead)"/>
+<path d="M643.6 373.1l52.5 21.9" stroke="#73DBB9" stroke-width="3" marker-end="url(#ahead)"/>
+<path d="M415.3 447.3l100.4 -165.2" stroke="#73DBB9" stroke-width="3" marker-end="url(#ahead)"/>
+<path d="M643.6 373.1l29.5 -48.6" stroke="#73DBB9" stroke-width="3" marker-end="url(#ahead)"/>
+</g>
+<circle class="head" cx="130" cy="540" r="10" fill="#F5E6C8"/>
+</g>
+</svg>

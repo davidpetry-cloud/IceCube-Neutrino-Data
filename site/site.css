@@ -285,3 +285,11 @@ dl.tally dd { margin: 0; font-weight: 700; }
   .lesson > .step:not(.credits) { box-shadow: none; border: 1px solid var(--edge); break-inside: avoid-page; }
   .keep, .act { background: none; border: 1px solid var(--edge); }
 }
+
+/* A moving figure's Pause button (site/figure-pause.js), and the cone in its key */
+.fig :focus-visible { outline-color: var(--focus-frame); }
+.fig__pause { display: block; margin: 0 0 var(--s4) auto; }
+.sw--cone { stroke: var(--frame-accent); stroke-width: 5; }
+.sw--cone-thin { stroke: var(--frame-accent); }
+.sw--gam { fill: none; }
+@media (prefers-reduced-motion: reduce) { .fig__pause { display: none; } }
