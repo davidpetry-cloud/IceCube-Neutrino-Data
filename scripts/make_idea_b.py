@@ -115,7 +115,7 @@ def card_html(a, i):
         <p class="alert-card__meta">{a['date_text']} {kind}</p>
         <div class="alert-card__figs">{fill}{sky}</div>
         <dl class="alert-card__facts">
-          <div><dt>Chance it came from space</dt><dd class="alert-card__chance">{pct(a['signal'])}</dd></div>
+          <div><dt>Chance it was made in deep space</dt><dd class="alert-card__chance">{pct(a['signal'])}</dd></div>
           <div><dt>Energy</dt><dd>{fmt_energy(a['energy'])}</dd></div>
           <div><dt>Sky</dt><dd>{label}, {a['dec']:+.0f}°</dd></div>
         </dl>
@@ -185,10 +185,10 @@ def main():
         inside = [a for a in alerts if lo <= a["signal"] < hi]
         span = f"{round(lo * 100)}–{round(min(hi, 1) * 100)}%"
         title = f"Alerts with a {span} chance"
-        desc = (f"{b['count']} hexagons, one per alert with a {span} chance of coming from space, each filled to its "
-                f"own chance. Together about {b['expected_from_space']:g} of them are expected from space.")
+        desc = (f"{b['count']} hexagons, one per alert with a {span} chance of being made in deep space, each filled to its "
+                f"own chance. Together about {b['expected_from_space']:g} of them are expected to have been made in deep space.")
         rows.append(f"""    <div class="band">
-      <p class="band__label"><strong>{span}</strong> <span>{b['count']} alerts · about {b['expected_from_space']:g} from space</span></p>
+      <p class="band__label"><strong>{span}</strong> <span>{b['count']} alerts · about {b['expected_from_space']:g} made in deep space</span></p>
       {band_svg(inside, f"b{round(lo * 10)}", title, desc)}
     </div>""")
     page = replace_block(page, "bands", "\n".join(rows))

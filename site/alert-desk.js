@@ -39,8 +39,8 @@
       all.textContent = pct(every);
       say.textContent = n < LIMIT
         ? `Picked ${n}. Pick ${LIMIT - n} more.`
-        : `You can expect about ${one(total)} of your four to be from space, and about ${one(LIMIT - total)} from our air. ` +
-          `The chance that all four are from space is ${pct(every)}.`;
+        : `You can expect about ${one(total)} of your four to have been made in deep space, and about ${one(LIMIT - total)} in our air. ` +
+          `The chance that all four were made in deep space is ${pct(every)}.`;
     }
 
     desk.addEventListener("change", (e) => {

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
 <title id="t">Through the Earth</title>
-<desc id="d">A cut through the Earth, with IceCube marked as a small square at the South Pole, at the bottom. On the left, a neutrino from deep space, dashed, passes straight through the whole Earth into IceCube. On the right, a cosmic ray, solid amber, hits the air on the far side of the Earth. That makes muons, short solid lines that the ground stops within a short way, and a neutrino, dashed, that passes through the Earth into IceCube just like the one from space.</desc>
+<desc id="d">A cut through the Earth, with IceCube marked as a small square at the South Pole, at the bottom. On the left, a neutrino from deep space, dashed, passes straight through the whole Earth into IceCube. On the right, a cosmic ray, solid amber, hits the air on the far side of the Earth. That makes muons, short solid lines that the ground stops within a short way, and a neutrino, dashed, that passes through the Earth into IceCube just like the one from deep space.</desc>
 <style>
 .nu{fill:none;stroke:#E9EEF7;stroke-width:7;stroke-dasharray:22 16;stroke-linecap:round}
 .gam{fill:none;stroke:#499FE3;stroke-width:6;stroke-linecap:round}

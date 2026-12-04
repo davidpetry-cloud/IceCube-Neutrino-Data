@@ -8,7 +8,7 @@ The rules (nothing invented, nothing random):
   - across: time, from the first alert (May 2011) to the last (October 2023);
   - up and down: where in the sky, north at the top (equal-area: by the sine of declination);
   - size: the alert's estimated neutrino energy (log scale), so a bigger cone means more energy;
-  - fill: the cone fills from its base up to the alert's chance of coming from space
+  - fill: the cone fills from its base up to the alert's chance of being made in deep space
     (IceCube's "signalness"), so a half-full cone is a 50% chance;
   - outline: Gold alerts in gold with a small diamond at the tip, Bronze in bronze with a ring,
     so the kind of alert never depends on colour alone;
@@ -119,7 +119,7 @@ def main():
 
     title = f"{n} IceCube alert tracks, {first['date'][:7]} to {last['date'][:7]}, each drawn as a cone of light"
     desc = (f"Time runs left to right; higher means further north in the sky. Bigger cones had more energy. "
-            f"Each cone is filled from its base to its chance of coming from space. {gold} Gold alerts have a diamond "
+            f"Each cone is filled from its base to its chance of being made in deep space. {gold} Gold alerts have a diamond "
             f"at the tip, {n - gold} Bronze alerts a ring. Half of all alerts had a chance of {round(med * 100)}% or less. "
             f"The biggest cone, {biggest['name']}, had only a {round(biggest['signal'] * 100)}% chance. "
             f"The circled cone is {HIGHLIGHT}, the 2017 alert that led telescopes to the blazar TXS 0506+056; "
@@ -143,7 +143,7 @@ def main():
   <div class="frieze__art frieze__art--narrow">
 {narrow}
   </div>
-  <p class="frieze__caption">Each cone is one of IceCube's {n} alert tracks from IceCat-1. Across: time. Higher: further north in the sky. Bigger: more energy. Each cone is filled up to its chance of coming from space. A diamond at the tip marks a Gold alert and a ring a Bronze one. The biggest cone, {biggest['name']}, had only a {round(biggest['signal'] * 100)}% chance: more energy doesn't mean more likely. The circled cone is {HIGHLIGHT}, the alert that led telescopes to the blazar TXS 0506+056 in 2017 ({round(hl['signal'] * 100)}%).</p>
+  <p class="frieze__caption">Each cone is one of IceCube's {n} alert tracks from IceCat-1. Across: time. Higher: further north in the sky. Bigger: more energy. Each cone is filled up to its chance of being made in deep space. A diamond at the tip marks a Gold alert and a ring a Bronze one. The biggest cone, {biggest['name']}, had only a {round(biggest['signal'] * 100)}% chance: more energy doesn't mean more likely. The circled cone is {HIGHLIGHT}, the alert that led telescopes to the blazar TXS 0506+056 in 2017 ({round(hl['signal'] * 100)}%).</p>
   <details class="frieze__numbers">
     <summary>The numbers behind the frieze</summary>
     <div class="data-wrap">

@@ -293,3 +293,7 @@ dl.tally dd { margin: 0; font-weight: 700; }
 .sw--cone-thin { stroke: var(--frame-accent); }
 .sw--gam { fill: none; }
 @media (prefers-reduced-motion: reduce) { .fig__pause { display: none; } }
+
+/* What the chance means: said once, where the cards first show it */
+.define { padding: var(--s4) var(--s5); background: var(--card-sunk); border-left: 4px solid var(--cherenkov); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.define dfn { font-style: normal; font-weight: 700; }

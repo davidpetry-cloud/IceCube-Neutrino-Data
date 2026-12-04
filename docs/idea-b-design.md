@@ -8,7 +8,7 @@ objectives as written, twelve cards and four picks, and the live 261123A story, 
 
 ## What the learner leaves with (objectives first)
 
-1. **Explain** what an alert's "chance it came from space" describes: alerts *like this
+1. **Explain** what an alert's "chance it was made in deep space" describes: alerts *like this
    one*, not this one event.
 2. **Estimate** how many alerts in a group came from space, by adding up their chances.
 3. **Describe** two things the chance depends on: where in the sky the alert came from, and
@@ -170,3 +170,14 @@ learnability. New pages follow the same shape.
 On the Alert Desk, Step 3 tells IceCube-261123A in three parts (the alert; the search,
 25 to 30 November; the answer so far, 2 to 4 December), each with one "Is it evidence?"
 question, instead of six small dated steps.
+
+## The chance's name (4 December 2026)
+
+David found "chance it came from space" vague: in a sense everything came from space, and
+the neutrinos made in our air start with a cosmic ray from space. What the number measures is
+where the neutrino was *made*. We weighed "recently arrived from space" (no: deep-space
+neutrinos are the old ones, and air-made ones arrive milliseconds after they're made) and
+"trackable to deep space" (no: every alert has a direction, and most deep-space neutrinos
+still can't be traced to a source). David chose **"made in deep space"**, against "made in
+our air". Step 1 says once, in plain words, what the two mean. IceCube's own term is
+*signalness*; the physics terms are astrophysical and atmospheric.

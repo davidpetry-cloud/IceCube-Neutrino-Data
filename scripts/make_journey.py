@@ -173,7 +173,7 @@ def earth():
             "On the left, a neutrino from deep space, dashed, passes straight through the whole Earth into IceCube. "
             "On the right, a cosmic ray, solid amber, hits the air on the far side of the Earth. That makes muons, "
             "short solid lines that the ground stops within a short way, and a neutrino, dashed, that passes through "
-            "the Earth into IceCube just like the one from space.")
+            "the Earth into IceCube just like the one from deep space.")
     svg("earth", "Through the Earth", desc, body)
 
 

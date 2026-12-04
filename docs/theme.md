@@ -13,7 +13,7 @@ is really there at the South Pole:
 | Element | What it is | Where it's used |
 |---|---|---|
 | **Polar night** | The six-month dark at the Pole; a deep blue-black, not grey | The frame (header, footer) in both themes; the dark theme's page |
-| **Cherenkov blue** | The glow a muon leaves in ice, the light IceCube records | Accent, links, the "chance it came from space" meter, the sky-map energy ramp |
+| **Cherenkov blue** | The glow a muon leaves in ice, the light IceCube records | Accent, links, the "chance it was made in deep space" meter, the sky-map energy ramp |
 | **Aurora green** | The aurora australis over the station | The horizon line, eyebrows, the Galactic plane on maps |
 | **Sodium amber** | The station's warm lamp in the dark | Focus ring, highlights. Never body text |
 | **Gold and bronze** | IceCube's own names for its two kinds of track alert | Alert chips and map markers, always with a shape and a word |
@@ -72,7 +72,7 @@ GitHub (`ofl/bodonimoda`, `ofl/atkinsonhyperlegiblenext`, `ofl/atkinsonhyperlegi
     browsers show plain rounded corners, which is fine.
   - Each card is outlined at 1.5px in `--edge`, or in its alert colour.
   - On hover a card lifts straight up 6px and its shadow deepens. Nothing tilts or warps.
-- **"Chance it came from space"** appears three ways:
+- **"Chance it was made in deep space"** appears three ways:
   - 20 hexagons in two rows of ten, so 15 filled is easy to count;
   - the number, "75%";
   - a sentence that says what it does and doesn't mean: "We can't tell which this one is."
