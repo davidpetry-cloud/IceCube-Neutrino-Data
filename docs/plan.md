@@ -232,6 +232,18 @@ checked 4 December 2026.
 - It's commercial media (© Curved Light Productions). Link to it; don't copy audio, images
   or text.
 
+**Nobel Prize telephone interview, October 2026**
+([nobelprize.org, with transcript](https://www.nobelprize.org/prizes/physics/2026/halzen/interview/)),
+read 4 December 2026. It's citable, unlike the StarTalk audio. In it, Halzen:
+- says his main feeling over the years was surprise, not pride;
+- names the ice's clarity as the lucky break: nobody knew beforehand that blue light could
+  travel hundreds of meters through it;
+- credits his collaborators, the NSF, UW–Madison and its Physical Sciences Laboratory,
+  which designed and built the hot-water drill.
+- **Careful:** he calls an active galaxy "the first source we really identified." The
+  Academy is more cautious about NGC 1068. Pages keep the cautious wording and may quote
+  him only as his own view, with the date.
+
 **Earlier Nobel Prizes this project stands on** (each checked on its nobelprize.org summary page):
 
 | Year | Laureates | What it was for, in plain words | Where it shows up here |

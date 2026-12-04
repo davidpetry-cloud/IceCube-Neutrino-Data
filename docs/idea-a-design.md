@@ -1,6 +1,8 @@
 # Idea A: "Real sky or shuffled sky?" — design for David's OK
 
-**Status: proposed, 4 December 2026. Nothing is built yet.** David chose idea A on
+**Status: approved by David and built, 4 December 2026** (`site/real-or-shuffled.html`, made by `scripts/make_idea_a.py`). The page counts events in square patches 2° across, not 1° circles, so its numbers differ from the table below (NGC 1068: 336 against about 276; TXS 0506+056: 304 against about 294, reached by 276 of 1,000 shuffles). The conclusions are the same. The page's numbers are in `site/data/idea-a.json`.
+
+**Original status: proposed, 4 December 2026.** David chose idea A on
 4 December 2026. This page sets out what it teaches, what the data says, and how the page
 would work. It goes no further until he approves it.
 

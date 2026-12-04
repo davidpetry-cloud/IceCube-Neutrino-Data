@@ -1,0 +1,101 @@
+/* Page styles for site/real-or-shuffled.html, on top of theme/tokens.css and theme/base.css. */
+.skip { position: absolute; left: var(--s5); top: -100px; background: var(--card); color: var(--ink); padding: var(--s3) var(--s5); border-radius: var(--r-md); z-index: 2; }
+.skip:focus { top: var(--s5); }
+.frame__inner { max-width: 60rem; margin: 0 auto; }
+.frame__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4); margin-bottom: var(--s4); }
+.frame__bar .eyebrow { margin: 0; }
+.disclaimer { color: var(--frame-ink-soft); font-size: var(--fs-sm); margin: 0; }
+.btn--frame { background: transparent; color: var(--frame-ink); border-color: var(--frame-ink-soft); }
+.btn--frame[aria-pressed="true"] { background: var(--frame-bg-2); }
+.frame--foot { padding: var(--s7) var(--s6); margin-top: var(--s8); color: var(--frame-ink-soft); }
+.frame--foot p { font-size: var(--fs-sm); }
+.frame--foot p:last-child { margin-bottom: 0; }
+
+/* The lesson: one calm reading column; figures may be wider. */
+.lesson { max-width: 60rem; margin: var(--s6) auto 0; padding: 0 clamp(var(--s4), 4vw, var(--s6)); display: grid; gap: var(--s8); }
+.lesson > section { min-width: 0; }
+.note { font-size: var(--fs-sm); color: var(--ink-soft); }
+.goals { padding-left: 1.2em; margin: 0 0 var(--s5); }
+.goals li { margin-bottom: var(--s3); }
+.step ul, .step ol { padding-left: 1.4em; }
+.step li { margin-bottom: var(--s2); }
+
+/* Map legend */
+.legend { display: grid; gap: var(--s3); margin: var(--s5) 0 var(--s6); }
+.legend__bar { width: min(100%, 18rem); height: 16px; display: block; }
+.legend__text { margin: 0; }
+
+/* Step 1: four skies, each a dark window, two by two when there's room */
+.quiz__grid { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 40em) { .quiz__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.quiz__sky { background: var(--frame-bg); border-radius: var(--r-lg); padding: var(--s4) var(--s4) var(--s3); box-shadow: var(--lift); }
+.quiz__sky img { display: block; width: 100%; height: auto; }
+.quiz__sky figcaption { color: var(--frame-ink); font: 700 var(--fs-base) / 1.3 var(--font-text); margin: var(--s3) 0 0; text-align: center; }
+
+/* Choices: radios in a fieldset, each a 44px target */
+fieldset { border: 1.5px solid var(--edge); border-radius: var(--r-lg); background: var(--card); padding: var(--s4) var(--s5) var(--s5); margin: var(--s6) 0 var(--s5); min-width: 0; }
+legend { font: 700 var(--fs-md) / 1.3 var(--font-text); padding: 0 var(--s3); }
+.choice { display: flex; align-items: center; gap: var(--s4); min-height: 44px; padding: var(--s2) var(--s3); border-radius: var(--r-md); cursor: pointer; font-size: var(--fs-md); }
+.choice:hover { background: var(--card-sunk); }
+.choice input { width: 22px; height: 22px; margin: 0; accent-color: var(--cherenkov); flex: none; }
+.quiz__pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--s2) var(--s4); }
+.quiz__pick legend { grid-column: 1 / -1; }
+
+/* Reveals: native details, 44px summary with an arrow */
+.reveal { border: 1.5px solid var(--edge); border-radius: var(--r-lg); background: var(--card); }
+.reveal summary { min-height: 44px; display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s5); cursor: pointer; font-weight: 700; list-style: none; }
+.reveal summary::-webkit-details-marker { display: none; }
+.reveal summary::before { content: "▸"; color: var(--cherenkov-text); transition: transform var(--dur) var(--ease); }
+.reveal[open] summary::before { transform: rotate(90deg); }
+.reveal__body { padding: 0 var(--s5) var(--s3); }
+.limits { margin-top: var(--s6); }
+
+/* Step 2: the marked real sky */
+.marked { background: var(--frame-bg); border-radius: var(--r-lg); padding: var(--s4); box-shadow: var(--lift); margin: var(--s6) 0 0; }
+.marked__svg { display: block; width: 100%; height: auto; }
+.marked figcaption { color: var(--frame-ink-soft); }
+.mark circle { fill: none; stroke: var(--frame-ink); stroke-width: 3; }
+.mark--hot circle { stroke: var(--frame-gold); stroke-dasharray: 6 4; }
+.mark text { fill: var(--frame-ink); font-family: var(--font-data); font-weight: 700; paint-order: stroke; stroke: var(--frame-bg); stroke-width: 6px; }
+.key { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border: 2px solid var(--frame-ink); border-radius: 50%; font: 700 var(--fs-xs) / 1 var(--font-data); color: var(--frame-ink); margin-right: var(--s1); }
+
+/* Step 2: results appear for the place chosen (all show where :has() isn't supported) */
+.look__hint { color: var(--ink-soft); }
+.look__result { display: none; container-type: inline-size; background: var(--card); border: 1.5px solid var(--edge); border-radius: var(--r-lg); padding: var(--s5); margin-top: var(--s5); }
+.look:has(input[value="ngc1068"]:checked) #look-ngc1068,
+.look:has(input[value="txs0506"]:checked) #look-txs0506,
+.look:has(input[value="any"]:checked) #look-any { display: block; }
+@supports not selector(:has(*)) { .look__result { display: block; } .look__hint { display: none; } }
+.look__what { color: var(--ink-soft); }
+.look__result p:last-child { margin-bottom: 0; }
+
+/* Dot strips: drawn when there's room; the tally below always carries the same numbers */
+.strip { margin: var(--s5) 0; }
+.strip__svg { display: block; width: 100%; height: auto; }
+.strip__axis, .strip__tick { stroke: var(--edge); stroke-width: 1.5; fill: none; }
+.strip__label { fill: var(--ink-soft); font-family: var(--font-data); }
+.strip__dot { fill: var(--cherenkov); }
+.strip__real { stroke: var(--sodium); stroke-width: 4; }
+.strip__other { stroke: var(--aurora); stroke-width: 3; stroke-dasharray: 8 6; }
+.strip__note { fill: var(--ink); font-family: var(--font-text); }
+.strip__note--real { font-weight: 700; }
+@container (max-width: 24em) { .strip { display: none; } }
+
+dl.tally { display: grid; gap: var(--s2); margin: 0 0 var(--s5); }
+dl.tally div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s5); border-bottom: 1px solid var(--line); padding: var(--s2) 0; }
+dl.tally dt { color: var(--ink-soft); }
+dl.tally dd { margin: 0; font-weight: 700; }
+
+/* Step 3 */
+.ideas__grid { display: grid; gap: var(--s5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.idea { background: var(--card); border: 1.5px solid var(--edge); border-top: 6px solid var(--cherenkov); border-radius: var(--r-lg); padding: var(--s5); box-shadow: var(--lift); }
+.idea p { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal summary::before { transition: none; }
+}
+@media print {
+  .horizon, #theme-toggle, .skip { display: none; }
+  .look__result { display: block; }
+  .reveal__body { display: block; }
+}
