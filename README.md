@@ -24,7 +24,7 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 | Path | What it holds |
 |---|---|
 | `docs/plan.md` | What IceCube publishes and under what terms (checked 4 December 2026), three project ideas, and open questions |
-| `docs/theme.md` | The "Light under the ice" theme: colours, type, layout, contrast results |
+| `docs/theme.md` | The "Light Under The Ice" theme: colours, type, layout, contrast results |
 | `docs/data-art.md` | How the data art is made, and what it does and doesn't show |
 | `theme/` | Tokens, base styles, self-hosted OFL fonts (`theme/fonts/`), ornaments, the data art, and `specimen.html`, which shows both themes |
 | `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py`, `make_season_ribbon.py` |

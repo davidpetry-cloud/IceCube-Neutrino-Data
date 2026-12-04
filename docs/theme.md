@@ -1,4 +1,4 @@
-# Theme: "Light under the ice"
+# Theme: "Light Under The Ice"
 
 **Status: proposal for David, 4 December 2026.** Files: `theme/tokens.css` (every colour,
 size and space), `theme/base.css` (base styles and components), three ornament SVGs, and
@@ -121,7 +121,7 @@ GitHub (`ofl/bodonimoda`, `ofl/atkinsonhyperlegiblenext`, `ofl/atkinsonhyperlegi
 
 ## Choices for David
 
-1. **Theme name and mood:** keep "Light under the ice" (polar night, Cherenkov blue,
+1. **Theme name and mood:** "Light Under The Ice" (capitalized by David, 4 December 2026) (polar night, Cherenkov blue,
    aurora, sandstone)?
 2. **Display type:** Bodoni Moda (star-atlas engraving), or something warmer? The
    alternative is Bricolage Grotesque (OFL), which is more playful.
