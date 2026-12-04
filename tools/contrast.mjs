@@ -70,6 +70,9 @@ PAIRS.push(["frame-gold", "frame-bg", UI], ["frame-cherenkov", "frame-bg", UI], 
 PAIRS.push(["gold", "card", UI], ["bronze", "card", UI], ["ink-soft", "card", UI], ["cherenkov", "card-sunk", UI]);
 PAIRS.push(["ink", "card-sunk", TEXT], ["ink-soft", "card-sunk", TEXT], ["frame-ink", "frame-bg-2", TEXT],
   ["frame-ink-soft", "frame-bg", UI]);
+// One panel per step: "Keep this" and the Step 3 parts sit on --card-sunk inside a --card panel
+PAIRS.push(["aurora-text", "card-sunk", TEXT], ["cherenkov-text", "card-sunk", TEXT], ["link", "card-sunk", TEXT],
+  ["aurora", "card-sunk", UI], ["edge", "card-sunk", UI]);
 // --frame-line is a faint guide (equator, year ticks), never the only cue: 1.5:1 keeps it quiet but visible
 
 const frame = block(":root {");

@@ -151,3 +151,22 @@ the figure shows before and after side by side.
    unfolding (re-checked before each publish)? Or use a settled one, such as IC170922A and
    TXS 0506+056 in 2017?
 3. **Twelve cards and four picks:** is that the right size for a 15-minute lesson?
+
+## One Panel per Step (4 December 2026)
+
+David asked for steps a reader can take in as wholes, not small bits, for pattern recognition,
+learnability and enjoyment while scrolling. Every lesson page now repeats one shape:
+
+- each step is one panel (card surface, a cherenkov top line, lift);
+- a badge above the title: a small hexagon and "Step N";
+- the step's work, then a **Keep this** box (aurora edge, on `--card-sunk`) with its one idea;
+- one closing panel, "Take It With You" (aurora top line, badge "Your turn"), holding
+  "Use It This Week", "Try It From Memory" and "Next";
+- sources stay quiet, outside any panel.
+
+Grounding: Gestalt common region; Mayer's segmenting and signaling principles; Nielsen's
+learnability. New pages follow the same shape.
+
+On the Alert Desk, Step 3 tells IceCube-261123A in three parts (the alert; the search,
+25 to 30 November; the answer so far, 2 to 4 December), each with one "Is it evidence?"
+question, instead of six small dated steps.

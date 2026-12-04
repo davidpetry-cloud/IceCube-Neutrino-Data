@@ -41,7 +41,7 @@
   </section>
 
   <section class="step desk" aria-labelledby="h-desk">
-    <h2 class="flourish" id="h-desk">Step 1 · Your Shift at the Alert Desk</h2>
+    <h2 class="flourish" id="h-desk"><span class="step__num">Step 1</span> Your Shift at the Alert Desk</h2>
     <p>Here are twelve real alerts from IceCube's catalogue, IceCat-1. The telescopes have time for <strong>four</strong> follow-ups. Which four would you send them to?</p>
     <p>Each card shows the alert's chance of coming from space, as a number and as a filled hexagon. The small sky shows where it came from: north at the top, south at the bottom.</p>
     <p class="desk__count" id="desk-count">You've picked 0 of 4.</p>
@@ -187,10 +187,11 @@
         <p><strong>The surprise:</strong> the most energetic alert in the whole catalogue, IC171108A, carried about 20,000 TeV. Its chance of coming from space was only 18%. A bigger flash doesn't always mean a better bet.</p>
       </div>
     </details>
+    <p class="keep"><span class="keep__label">Keep this</span> Add up the chances to know how many of your four to expect from space. You still can't know which ones.</p>
   </section>
 
   <section class="step" aria-labelledby="h-all">
-    <h2 class="flourish" id="h-all">Step 2 · 348 Alerts, About 156 From Space</h2>
+    <h2 class="flourish" id="h-all"><span class="step__num">Step 2</span> 348 Alerts, About 156 From Space</h2>
     <p>Now all 348 alerts in IceCat-1, from May 2011 to October 2023. Each hexagon is one alert, filled to its own chance. They're sorted into five groups, from least likely to most likely.</p>
     <p>Add up every chance, and you get about <strong>156 alerts from space and 192 from our air</strong>. Nobody can say which ones are which.</p>
     <div class="bands">
@@ -239,54 +240,52 @@
     </div>
     <p>One reason: from the north, IceCube looks up through the Earth, which blocks the muons our air makes. Fewer look-alikes get through, so an alert from there is more likely to be real. (See <a href="neutrino-journey.html">A Neutrino's Journey</a>, Step 4.)</p>
     <p>The chance also rests on an assumption: how bright cosmic neutrinos are at each energy. IceCube assumes a particular pattern, written E<sup>−2.19</sup>. Change the assumption, and every chance changes with it.</p>
+    <p class="keep"><span class="keep__label">Keep this</span> Across all 348 alerts, about 156 came from space, but no one can say which. Where an alert came from changes its chance.</p>
   </section>
 
   <section class="step story" aria-labelledby="h-story">
-    <h2 class="flourish" id="h-story">Step 3 · Follow One Alert, Step by Step</h2>
-    <p>On 23 November 2026, IceCube sent alert <span class="data">IceCube-261123A</span>. Here is what happened next, as telescope teams reported it. At each step, decide whether it's evidence before you open the answer.</p>
+    <h2 class="flourish" id="h-story"><span class="step__num">Step 3</span> Follow One Alert</h2>
+    <p>On 23 November 2026, IceCube sent alert <span class="data">IceCube-261123A</span>. Here is what happened next, in three parts, as telescope teams reported it. After each part, decide whether it's evidence before you open the answer.</p>
     <p class="note">Checked on 4 December 2026, the day of the latest report. The story may have moved on. The reports are linked by number; this page tells them in its own words.</p>
-    <ol class="thread">
-      <li>
-        <h3>23 November · The Alert</h3>
+    <ol class="acts">
+      <li class="act">
+        <h3><span class="act__when">23 November</span> The Alert</h3>
         <p>A Bronze alert: IceCube called its chance of coming from space "moderate". Tracks like it come from our air about 1.2 times a year. Its likely direction is a patch of sky about 3° across, in the north. (<a href="https://gcn.nasa.gov/circulars/46345">Circular 46345</a>)</p>
-        <details class="reveal"><summary>Same day, a gamma-ray burst called GRB 261123A. Linked?</summary>
+        <p>The same day, a gamma-ray burst was named GRB 261123A.</p>
+        <details class="reveal"><summary>Same name, same day. Are the two linked?</summary>
           <div class="reveal__body"><p>No. The two share a name only because names are dates. The burst came from a part of the sky more than 30° away. (<a href="https://gcn.nasa.gov/circulars/46346">Circular 46346</a>)</p></div></details>
       </li>
-      <li>
-        <h3>25 November · More Neutrinos?</h3>
-        <p>IceCube searched for other tracks from the same direction, within about eight minutes either side. It found none. (<a href="https://gcn.nasa.gov/circulars/46367">Circular 46367</a>)</p>
-        <details class="reveal"><summary>Does finding none rule the alert out?</summary>
-          <div class="reveal__body"><p>No. Most sources would send one neutrino at most. Finding none simply adds no support.</p></div></details>
+      <li class="act">
+        <h3><span class="act__when">25 to 30 November</span> The Search</h3>
+        <ul class="act__events">
+          <li><strong>No more neutrinos.</strong> IceCube looked for other tracks from the same direction, within about eight minutes either side. It found none. (<a href="https://gcn.nasa.gov/circulars/46367">Circular 46367</a>)</li>
+          <li><strong>One new light.</strong> The Zwicky Transient Facility photographed most of the patch and found AT 2026ahvn. It had first appeared a month <em>before</em> the neutrino. If it were a certain kind of supernova, the team wrote, it would be a promising match. (<a href="https://gcn.nasa.gov/circulars/46370">Circular 46370</a>)</li>
+          <li><strong>A first look.</strong> A spectrum showed a supernova, but couldn't tell which kind. An X-ray telescope saw nothing from it. (<a href="https://gcn.nasa.gov/circulars/46386">Circular 46386</a>, <a href="https://gcn.nasa.gov/circulars/46392">Circular 46392</a>)</li>
+        </ul>
+        <details class="reveal"><summary>Is any of this evidence yet?</summary>
+          <div class="reveal__body">
+            <p>Not yet. Finding no more neutrinos doesn't rule the alert out: most sources would send one at most.</p>
+            <p>A patch 3° across holds many things that change. The new light is a candidate, but the question is whether it's the right <em>kind</em> of supernova. The first spectrum couldn't say.</p>
+          </div></details>
       </li>
-      <li>
-        <h3>25 November · One Candidate</h3>
-        <p>The Zwicky Transient Facility photographed most of the patch and found one new light: AT 2026ahvn. It had first appeared a month <em>before</em> the neutrino. If it turned out to be a certain kind of supernova, the team wrote, it would be a promising match. (<a href="https://gcn.nasa.gov/circulars/46370">Circular 46370</a>)</p>
-        <details class="reveal"><summary>A new light near the alert. Is that evidence?</summary>
-          <div class="reveal__body"><p>Not yet. A patch 3° across holds many things that change. The question is whether it's the right <em>kind</em> of thing. That needs a spectrum.</p></div></details>
-      </li>
-      <li>
-        <h3>27 and 30 November · First Checks</h3>
-        <p>A first spectrum showed a supernova, but couldn't tell which kind: possibly the ordinary kind, possibly a rarer, promising one. An X-ray telescope saw nothing from it. (<a href="https://gcn.nasa.gov/circulars/46386">Circular 46386</a>, <a href="https://gcn.nasa.gov/circulars/46392">Circular 46392</a>)</p>
-        <details class="reveal"><summary>Still a candidate?</summary>
-          <div class="reveal__body"><p>Yes, but a weaker one. The answer still hangs on what kind of supernova it is.</p></div></details>
-      </li>
-      <li>
-        <h3>2 December · The Answer</h3>
-        <p>A second spectrum settled it: a Type Ia supernova, an exploding white dwarf. The team wrote that it is "therefore unrelated to the neutrino." (<a href="https://gcn.nasa.gov/circulars/46398">Circular 46398</a>)</p>
-        <details class="reveal"><summary>So was the alert wrong?</summary>
-          <div class="reveal__body"><p>No. Only the candidate was ruled out. The neutrino may still be from space, or from our air. A Bronze alert was always more likely from our air than not.</p></div></details>
-      </li>
-      <li>
-        <h3>4 December · Still Open</h3>
-        <p>The Fermi telescope found no known gamma-ray source in the patch. But in 18 years of its data, it found a new, faint source of gamma rays, 0.85° from the neutrino's best direction, probably a known radio source. It wasn't seen in the day or the month before the alert. (<a href="https://gcn.nasa.gov/circulars/46402">Circular 46402</a>)</p>
-        <details class="reveal"><summary>A gamma-ray source inside the patch. Evidence?</summary>
-          <div class="reveal__body"><p>Possibly, but not yet. Ask the two questions again. Is it the right kind of thing? And would it be there anyway? It shone faintly for years and wasn't flaring when the neutrino came. Fermi will keep watching.</p></div></details>
+      <li class="act">
+        <h3><span class="act__when">2 to 4 December</span> The Answer, So Far</h3>
+        <ul class="act__events">
+          <li><strong>The candidate is ruled out.</strong> A second spectrum showed a Type Ia supernova, an exploding white dwarf. The team wrote that it is "therefore unrelated to the neutrino." (<a href="https://gcn.nasa.gov/circulars/46398">Circular 46398</a>)</li>
+          <li><strong>Then a gamma-ray source.</strong> Fermi found no known gamma-ray source in the patch. But in 18 years of its data, it found a new, faint one, 0.85° from the neutrino's best direction, probably a known radio source. It wasn't seen in the day or the month before the alert. (<a href="https://gcn.nasa.gov/circulars/46402">Circular 46402</a>)</li>
+        </ul>
+        <details class="reveal"><summary>So was the alert wrong? And is the gamma-ray source evidence?</summary>
+          <div class="reveal__body">
+            <p><strong>The alert wasn't wrong.</strong> Only the candidate was ruled out. The neutrino may still be from space, or from our air. A Bronze alert was always more likely from our air than not.</p>
+            <p><strong>The source is possible evidence, not yet real evidence.</strong> Is it the right kind of thing? Would it be there anyway? It shone faintly for years and wasn't flaring when the neutrino came. Fermi will keep watching.</p>
+          </div></details>
       </li>
     </ol>
+    <p class="keep"><span class="keep__label">Keep this</span> Something near an alert is evidence only if it's the right kind of thing, and wouldn't be there anyway.</p>
   </section>
 
   <section class="step ideas" aria-labelledby="h-ideas">
-    <h2 class="flourish" id="h-ideas">Step 4 · Three Ideas to Keep</h2>
+    <h2 class="flourish" id="h-ideas"><span class="step__num">Step 4</span> Three Ideas to Keep</h2>
     <div class="ideas__grid">
       <article class="idea">
         <h3>A Chance Describes a Kind of Event</h3>
@@ -314,40 +313,42 @@
     </details>
   </section>
 
-  <section class="step transfer" aria-labelledby="h-transfer">
-    <h2 class="flourish" id="h-transfer">Use It This Week</h2>
-    <p>Find one number this week that gives a chance. For example:</p>
-    <ul>
-      <li>a forecast's "60% chance of rain";</li>
-      <li>a medical test's result;</li>
-      <li>an AI tool that says it's "90% confident".</li>
-    </ul>
-    <p>Ask two questions:</p>
-    <ol>
-      <li><strong>60% of what?</strong> Of days like this one, of people like you, of answers like this one?</li>
-      <li><strong>Assuming what?</strong> What would have to be true for that number to hold?</li>
-    </ol>
-  </section>
-
-  <section class="step recall" aria-labelledby="h-recall">
-    <h2 class="flourish" id="h-recall">Try It From Memory</h2>
-    <p>Answer each question in your head, or out loud, before you open it. Don't scroll back up. Then try again in a few days: spacing it out helps it last.</p>
-    <details class="reveal">
-      <summary>An alert has a 40% chance of coming from space. What does the 40% describe?</summary>
-      <div class="reveal__body"><p>Alerts like this one: about 40 in 100 of them come from space. Not this one event.</p></div>
-    </details>
-    <details class="reveal">
-      <summary>Four alerts have chances of 50%, 50%, 25% and 75%. About how many came from space?</summary>
-      <div class="reveal__body"><p>About 2. Add the chances: 0.5 + 0.5 + 0.25 + 0.75 = 2.</p></div>
-    </details>
-    <details class="reveal">
-      <summary>Name two things an alert's chance depends on.</summary>
-      <div class="reveal__body"><p>Where in the sky it came from (higher in the north), and an assumption about how bright cosmic neutrinos are at each energy. Its energy matters too, but less than you'd think.</p></div>
-    </details>
-    <details class="reveal">
-      <summary>A telescope finds something new near an alert. What two questions do you ask?</summary>
-      <div class="reveal__body"><p>Is it the right kind of thing? And would it be there anyway?</p></div>
-    </details>
+  <section class="step takeaway" aria-labelledby="h-take">
+    <h2 class="flourish" id="h-take"><span class="step__num">Your turn</span> Take It With You</h2>
+    <div class="takeaway__part">
+      <h3 id="h-transfer">Use It This Week</h3>
+      <p>Find one number this week that gives a chance. For example:</p>
+      <ul>
+        <li>a forecast's "60% chance of rain";</li>
+        <li>a medical test's result;</li>
+        <li>an AI tool that says it's "90% confident".</li>
+      </ul>
+      <p>Ask two questions:</p>
+      <ol>
+        <li><strong>60% of what?</strong> Of days like this one, of people like you, of answers like this one?</li>
+        <li><strong>Assuming what?</strong> What would have to be true for that number to hold?</li>
+      </ol>
+    </div>
+    <div class="takeaway__part">
+      <h3 id="h-recall">Try It From Memory</h3>
+      <p>Answer each question in your head, or out loud, before you open it. Don't scroll back up. Then try again in a few days: spacing it out helps it last.</p>
+      <details class="reveal">
+        <summary>An alert has a 40% chance of coming from space. What does the 40% describe?</summary>
+        <div class="reveal__body"><p>Alerts like this one: about 40 in 100 of them come from space. Not this one event.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>Four alerts have chances of 50%, 50%, 25% and 75%. About how many came from space?</summary>
+        <div class="reveal__body"><p>About 2. Add the chances: 0.5 + 0.5 + 0.25 + 0.75 = 2.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>Name two things an alert's chance depends on.</summary>
+        <div class="reveal__body"><p>Where in the sky it came from (higher in the north), and an assumption about how bright cosmic neutrinos are at each energy. Its energy matters too, but less than you'd think.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>A telescope finds something new near an alert. What two questions do you ask?</summary>
+        <div class="reveal__body"><p>Is it the right kind of thing? And would it be there anyway?</p></div>
+      </details>
+    </div>
   </section>
 
   <section class="step credits" aria-labelledby="h-credits">
