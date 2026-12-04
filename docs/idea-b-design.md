@@ -1,0 +1,144 @@
+# Idea B: "The alert desk" — design for David's OK
+
+**Status: proposed, 4 December 2026. Nothing is built yet.** David chose idea B on
+4 December 2026, after idea A went live.
+
+## What the learner leaves with (objectives first)
+
+1. **Explain** what an alert's "chance it came from space" describes: alerts *like this
+   one*, not this one event.
+2. **Estimate** how many alerts in a group came from space, by adding up their chances.
+3. **Describe** two things the chance depends on: where in the sky the alert came from, and
+   an assumption about how bright cosmic neutrinos are at each energy.
+4. **Judge** whether something telescopes find near an alert is evidence, using a real
+   follow-up from November 2026.
+
+## What the sources say (checked 4 December 2026)
+
+**From the IceCat-1 paper** (IceCube Collaboration, *ApJS* 269, 25, 2023; arXiv:2304.01174,
+read in its own text):
+- **Signalness** is the expected share of signal among all events at that energy and
+  declination: N_signal / (N_signal + N_background), from simulations. It's a property of
+  the *kind* of alert, not a verdict on one event.
+- It "assigns a probability of being an astrophysical neutrino to each alert event, assuming
+  the same E^−2.19 astrophysical neutrino spectrum." So a different assumption gives a
+  different number.
+- **Gold** alerts are 50% astrophysical and **Bronze** 30%, on average.
+- **False alarm rate:** "the annual rate of background events in IceCube with a direction and
+  energy similar to the issued alert."
+
+**From the IceCat-1 table** (348 alerts, 14 May 2011 to 14 October 2023, CC0):
+
+| Fact | Value |
+|---|---|
+| Add up every alert's chance | about **156 from space, 192 from our air**. Nobody can say which ones |
+| Gold alerts | 126, average chance 59% |
+| Bronze alerts | 222, average chance 37% |
+| Alerts at 90% or more | 8 |
+| The most energetic alert (IC171108A, about 20,000 TeV) | an 18% chance |
+| Energy and chance | only loosely related (correlation 0.29) |
+| By sky (median chance) | south 26%, around the equator 40%, far north 49% |
+| Alerts at 40–60% | 125. About 61 of them are expected from space |
+
+**The follow-up story, IceCube-261123A** (GCN Circulars, read 4 December 2026):
+- **Circular 46345, 23 November 2026:** a Bronze track, "a moderate probability of being of
+  astrophysical origin". Its false alarm rate is 1.2 a year. The 90% region is about 3° across,
+  near RA 320°, Dec +25°. No known gamma-ray source is in it.
+- **Circular 46370:** ZTF covered 83% of the region and found one candidate, AT 2026ahvn. It
+  said a supernova of a certain kind would be "a promising neutrino counterpart".
+- **Circular 46386:** a first spectrum. It said "type I SN", but couldn't settle which kind.
+- **Circular 46398, 2 December 2026:** a second spectrum. A Type Ia supernova, "therefore
+  unrelated to the neutrino."
+- **Circular 46402, 4 December 2026 (today):** Fermi-LAT found a new gamma-ray excess
+  0.85° from the neutrino's best direction, near a known radio source. The circular doesn't
+  say whether it's linked. **The story is still open.**
+
+**How we use them:** the GCN pages state no license. So the page tells the story in its own
+words, with each circular linked and numbered. It copies no maps or text. A note says it was
+checked on 4 December 2026 and may have moved on.
+
+## How the page works (concrete → pictorial → abstract)
+
+**Concrete: "Your shift at the alert desk"**
+- Twelve real IceCat-1 alerts arrive as cards. Each card shows:
+  - the date;
+  - Gold or Bronze, with a shape and a word, never colour alone;
+  - the energy and the sky region;
+  - the chance it came from space, drawn as a hexagon filled to that level.
+
+  The twelve are chosen to cover a range of chances, in a mixed order with no pattern.
+- **The task:** the telescopes have time for four follow-ups. Pick the four to send.
+- **The tally:** adds up the chances of the four you picked: "you can expect about 2.6 of
+  these to be from space". The chance that *all four* are from space is also shown, and it's
+  small. It updates as you pick (a small script); without JavaScript, the numbers sit on each
+  card and the page explains how to add them.
+- **The surprise:** the most energetic card is one of the least likely.
+
+**Pictorial: "348 alerts, about 156 from space"**
+- All 348 alerts as small hexagons, each filled to its chance, sorted into five bands from
+  low to high.
+- Each band shows its count and its expected number from space: "125 alerts here; about 61
+  from space."
+- The filled parts are each alert's own chance, not a label. The caption says so: no alert
+  can be marked "real".
+- **A second view, by sky:** the same alerts split south, equator and north, with each part's
+  median chance, to show that where it came from matters.
+- Both views are drawn twice: as SVG, and as a table plus list for 320px.
+
+**Abstract: three ideas**
+- **A chance describes a kind of event.** "40%" means that about 40 in 100 alerts like this
+  come from space. It doesn't mean this one is 40% from space.
+- **Chances rest on assumptions.** This one assumes how bright cosmic neutrinos are at each
+  energy (E^−2.19). Change the assumption and the number changes.
+- **Finding something isn't proof.** A telescope will often find *something* in a region
+  3° across. Ask whether it's the right kind of thing, and whether it would be there anyway.
+  The 261123A story is the worked example, ending with today's open question.
+- **Use it this week:** a forecast's "60% chance of rain", a medical test's result, or an AI
+  tool's "90% confident". Ask: 60% of *what*, and assuming what?
+
+**Credits:** the IceCube Collaboration, the telescope teams named in the circulars, and the
+GCN at NASA. The no-endorsement line stays.
+
+## Motion that explains (David, 4 December 2026)
+
+David liked the drifting dashes on the shockwave, which show which way the neutrino travels,
+and asked for more motion like it. Every motion here means something, plays gently and
+only where it helps.
+- **When the device asks for reduced motion,** each one becomes a fade or a still picture.
+  The information is always there without the motion.
+
+| Where | Motion | What it shows |
+|---|---|---|
+| Each alert card | A dashed path drifts in from the edge to the card's patch of sky | Where the neutrino came from. Like the shockwave, dashes mean "no light of its own" |
+| Each card's hexagon | Fills once, like a glass, up to the alert's chance | The chance as a level, read at a glance |
+| Picking a card | A short dashed thread flows from the card to the tally | Picked chances being added together |
+| 348 alerts | The hexagons settle into their five bands, then into south, equator and north | Sorting by chance, then by where in the sky. A plain fade with reduced motion |
+| The 261123A story | A dashed thread runs from the alert to each follow-up, one step at a time, at the learner's pace | How a follow-up unfolds over days. Each step waits for a click, with no autoplay |
+
+**For idea A as well,** a small "how a shuffle works" figure: a dozen events slide sideways
+along their own band of sky to new places, then settle. Sliding sideways *is* the shuffle:
+each event keeps its height and changes only its place around the sky. With reduced motion,
+the figure shows before and after side by side.
+
+## Build plan (after OK)
+
+1. `scripts/make_idea_b.py` reads IceCat-1 and writes `site/data/idea-b.json` and the
+   generated blocks of `site/alert-desk.html`: the cards, the hexagon bands and the tables.
+2. One small script for the tally, which only adds numbers on the page and sends nothing.
+3. The same checks as idea A:
+   - contrast in both themes;
+   - 320px and 1440px;
+   - text at 200%;
+   - keyboard and focus;
+   - reduced motion;
+   - a readability check.
+4. A link from the front page and from the end of idea A.
+5. Show you before pushing. The site is public, so a push publishes it.
+
+## Questions for David
+
+1. **Objectives:** are these four right?
+2. **The live story:** keep IceCube-261123A as the worked example, even though it's still
+   unfolding (re-checked before each publish)? Or use a settled one, such as IC170922A and
+   TXS 0506+056 in 2017?
+3. **Twelve cards and four picks:** is that the right size for a 15-minute lesson?
