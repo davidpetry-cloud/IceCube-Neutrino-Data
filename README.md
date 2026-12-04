@@ -7,6 +7,11 @@ not a fact.**
 IceCube is a cubic kilometer of Antarctic ice watched by light sensors. Most of what it
 sees comes from cosmic rays hitting our own air; only a few events come from deep space.
 
+The Nobel Prize in Physics 2026 went to Francis Halzen, IceCube's principal investigator,
+for IceCube and the discovery of high-energy neutrinos from space. He credits the
+collaboration of about 450 scientists at 58 institutions in 14 countries. See
+`docs/plan.md` for the sources and the earlier neutrino prizes this work stands on.
+
 **Status: prototype, not yet a site.**
 - What exists: a plan, a theme with self-hosted fonts, and three pieces of data art.
 - This project is not affiliated with or endorsed by the IceCube Collaboration, the NSF or

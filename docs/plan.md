@@ -169,6 +169,75 @@ Harvard Dataverse records, read through Dataverse's public API, and from the rea
     sample could one day drive a "what the detector actually sees" viewer, with IceCube's
     OK.
 
+## The Nobel Prize in Physics 2026, and the people behind it (checked 4 December 2026)
+
+**IceCube's founder won this year's prize.** On 6 October 2026 the Royal Swedish Academy
+of Sciences gave the whole prize to **Francis Halzen** (University of Wisconsin–Madison),
+"for decisive contributions to the IceCube Neutrino Observatory and the discovery of
+high-energy neutrinos of astrophysical origin."
+([Summary](https://www.nobelprize.org/prizes/physics/2026/summary/),
+[press release](https://www.nobelprize.org/prizes/physics/2026/press-release/),
+[popular information](https://www.nobelprize.org/prizes/physics/2026/popular-information/).)
+
+**What the Academy credits him with** (from its popular information):
+- He had the idea of using the South Pole's ice to catch neutrinos. He and **John G.
+  Learned**, of the DUMAND ocean project off Hawaii, first presented it at a conference in
+  Poland in 1988.
+- Researchers from many institutions gathered around the idea. In 1992 a team first tried
+  lowering light sensors into the ice, after tests in Greenland's ice.
+- The first detector, **AMANDA**, was built until January 2000. It worked, but it was too
+  small for neutrinos from deep space. **IceCube** was finished in 2011, with 5,160
+  sensors on 86 strings.
+- The team reported the first evidence of neutrinos from deep space in 2013, and was
+  certain of it a couple of years later.
+- He has led AMANDA and then IceCube as principal investigator.
+
+**The contributors, in IceCube's own words.** IceCube's
+[news story](https://icecube.wisc.edu/news/awards/2026/10/francis-halzen-icecube-principal-investigator-wins-2026-physics-nobel-prize/)
+of 6 October 2026 puts the collaboration first:
+- Halzen called it the recognition "this great collaboration deserves."
+- The collaboration has about 450 scientists at 58 institutions in 14 countries. (The
+  Quick Facts page says 59 institutions, as of January 2025. Quote the newer figure, with
+  its date.)
+- **Erin O'Sullivan**, the collaboration's spokesperson, congratulated him on the prize.
+- **Funding:** IceCube is funded and run mainly through a U.S. National Science Foundation
+  award to UW–Madison. Agencies in 14 countries fund the research: Australia, Belgium,
+  Canada, Denmark, Germany, Italy, Japan, New Zealand, the Republic of Korea, Sweden,
+  Switzerland, Taiwan, the United Kingdom and the United States.
+- **Construction** also had large contributions from funders in Belgium, Germany, Korea,
+  Japan and Sweden, and from Michigan State University and UW–Madison.
+- **Winterovers:** two people every year keep the detector running through the polar
+  winter.
+- A page should credit the collaboration and its many contributors, not only the
+  laureate, as Halzen himself does. It should never name individual collaborators beyond
+  what IceCube itself publishes.
+
+**Earlier Nobel Prizes this project stands on** (each checked on its nobelprize.org summary page):
+
+| Year | Laureates | What it was for, in plain words | Where it shows up here |
+|---|---|---|---|
+| 1958 | Pavel Cherenkov, Il'ja Frank, Igor Tamm | Discovering and explaining the Cherenkov effect | The blue light IceCube sees; the 41° cone in the frieze |
+| 1988 | Leon Lederman, Melvin Schwartz, Jack Steinberger | Discovering the muon neutrino | The neutrinos that make IceCube's tracks |
+| 1995 | Frederick Reines (with Martin Perl, for the tau) | First detecting the neutrino | The particle itself |
+| 2002 | Raymond Davis Jr., Masatoshi Koshiba (with Riccardo Giacconi, for X-ray astronomy) | Detecting neutrinos from space (the Sun and a supernova) | The start of neutrino astronomy |
+| 2015 | Takaaki Kajita, Arthur B. McDonald | Showing neutrinos change type, so they have mass | Why IceCube sees all three kinds |
+| 2026 | Francis Halzen | IceCube, and the discovery of high-energy neutrinos from space | The data in every piece of art here |
+
+**How to use this, and what to keep out:**
+- **Where:** idea C (the explainer) gets a short "Who made this possible" part with the
+  table above. Ideas A and B get one line and a link.
+- **No implied endorsement.** Naming the prize is a fact, not an endorsement. The "not
+  affiliated with or endorsed by" line stays on every page.
+- **The art fits the prize:** the frieze already circles IC170922A, which led to TXS
+  0506+056. IceCube's story names that galaxy and NGC 1068 as sources with evidence, and
+  the Academy calls NGC 1068 "not robust enough" yet. Say "evidence," never "found."
+- **The Milky Way:** IceCube reported neutrinos from our galaxy in 2023. The sky art still
+  doesn't show them (see `docs/data-art.md`), and the caption should keep saying so.
+- **Pictures:** the Academy's illustrations (© Johan Jarnestad / The Royal Swedish Academy
+  of Sciences) are free for non-commercial use with credit. We'd still rather draw our own.
+  Don't use the laureate's portrait without the photographer's terms.
+- **Re-check before publishing:** the collaboration's size changes. Quote it with its date.
+
 ## Three ideas for a general audience
 
 Each idea follows the concrete → pictorial → abstract order from the course. Each also ends
