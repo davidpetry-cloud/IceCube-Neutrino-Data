@@ -59,3 +59,4 @@ Serve `theme/` over http to view `specimen.html` (CSS masks don't load from `fil
 | Code | MIT | [LICENSE](LICENSE) |
 | Words and drawings | CC BY 4.0 | [LICENSE-CONTENT.md](LICENSE-CONTENT.md) |
 | IceCube's data | CC0 1.0 | [NOTICE.md](NOTICE.md) |
+| Three photos in `site/photos/` | IceCube's gallery terms: noncommercial, with credit | [NOTICE.md](NOTICE.md) |

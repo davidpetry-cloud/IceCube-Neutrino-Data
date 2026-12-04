@@ -102,3 +102,11 @@ dl.tally dd { margin: 0; font-weight: 700; }
 
 /* Pages with header art get a little more room */
 .frame__inner--art { max-width: 72rem; }
+
+/* Photos from IceCube's gallery: shown whole-width in a calm grid, credit under each. */
+.photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--s6); margin-top: var(--s5); }
+.photo { margin: 0; background: var(--card); border: 1.5px solid var(--edge); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--lift); }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--card-sunk); }
+.photo figcaption { padding: var(--s4) var(--s5) var(--s5); font-size: var(--fs-sm); color: var(--ink); }
+.photo .credit { display: block; margin-top: var(--s3); color: var(--ink-soft); }
+.photos__terms { font-size: var(--fs-sm); color: var(--ink-soft); margin-top: var(--s5); }

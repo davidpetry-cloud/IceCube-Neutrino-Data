@@ -9,7 +9,8 @@
 This project is not affiliated with or endorsed by the IceCube Collaboration, the IceCube
 Neutrino Observatory, the National Science Foundation or the University of
 Wisconsin–Madison. "IceCube" is used only to name the source of the data. The project
-uses no IceCube logos, photographs or text.
+uses no IceCube logos or text. It shows three photographs from IceCube's gallery, under
+IceCube's own terms (below).
 
 ## Data (CC0 1.0, from the IceCube Collaboration, via Harvard Dataverse)
 
@@ -23,6 +24,29 @@ uses no IceCube logos, photographs or text.
 
 The exact versions and file checksums used are recorded in `data/raw/SOURCES.json` when
 `scripts/pull_data.py` runs.
+
+## Photographs (IceCube's gallery terms, not CC BY)
+
+Three photos on the front page come from IceCube's Detector gallery,
+https://icecube.wisc.edu/gallery/detector/, used under its terms,
+https://icecube.wisc.edu/press-guidelines/ (read 4 December 2026):
+- personal, educational, informational and nonprofit or noncommercial use only;
+- the credit from each photo's caption must go with it;
+- permission to use them doesn't mean IceCube endorses this site;
+- works using them, original or adapted, should be released under the same conditions.
+
+So these photos are **not** covered by this project's CC BY 4.0 license. Anyone reusing
+them follows IceCube's terms.
+
+| File in `site/photos/` | Gallery title | Credit |
+|---|---|---|
+| `lab-800.webp`, `lab-1600.webp` | The IceCube Lab under the stars – 2013 | Felipe Pedreros, IceCube/NSF |
+| `sensor-down-hole-800.webp`, `sensor-down-hole-1600.webp` | Inside an IceCube string | Mark Krasberg, IceCube/NSF |
+| `last-sensor-800.webp`, `last-sensor-1600.webp` | The last DOM | Robert Schwarz, NSF |
+
+What was changed: each was resized to 800 and 1600 pixels wide and saved as WebP, with the
+camera metadata dropped. The page shows them cropped to 3:2. Captions are written in this
+project's own words from the facts in IceCube's captions.
 
 ## Fonts (SIL Open Font License 1.1)
 
