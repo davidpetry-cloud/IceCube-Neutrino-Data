@@ -212,6 +212,26 @@ of 6 October 2026 puts the collaboration first:
   laureate, as Halzen himself does. It should never name individual collaborators beyond
   what IceCube itself publishes.
 
+**To listen: StarTalk, "Neutrinos on Ice with Francis Halzen"** (season 17, episode 70,
+24 November 2026), with Neil deGrasse Tyson and Chuck Nice.
+[Episode page](https://startalkmedia.com/show/neutrinos-on-ice-with-francis-halzen/),
+checked 4 December 2026.
+- **What the episode page lists:**
+  - why IceCube uses a cubic kilometer of ice;
+  - the blue Cherenkov flash;
+  - the first events that were too energetic to come from our air;
+  - active galaxies and the cosmic-ray mystery;
+  - the solar neutrino problem and the three flavors;
+  - dark matter;
+  - supernova warnings;
+  - how AI could help keep rare data.
+- **No transcript on the page,** and the audio wasn't listened to. Quote nothing from it
+  until someone has listened and noted the time.
+- **How to use it:** an "If you want to hear it from him" link on the explainer (idea C),
+  never as a source for a fact. Facts come from the papers, IceCube and nobelprize.org.
+- It's commercial media (© Curved Light Productions). Link to it; don't copy audio, images
+  or text.
+
 **Earlier Nobel Prizes this project stands on** (each checked on its nobelprize.org summary page):
 
 | Year | Laureates | What it was for, in plain words | Where it shows up here |
