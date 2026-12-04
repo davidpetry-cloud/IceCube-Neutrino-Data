@@ -24,11 +24,20 @@ uses no IceCube logos, photographs or text.
 The exact versions and file checksums used are recorded in `data/raw/SOURCES.json` when
 `scripts/pull_data.py` runs.
 
-## Fonts (planned, SIL Open Font License 1.1)
+## Fonts (SIL Open Font License 1.1)
 
-Bodoni Moda (Owen Earl), Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono
-(Braille Institute of America). They aren't included yet. Until they are, the pages fall
-back to fonts already on the reader's device.
+In `theme/fonts/`, each with its license text:
+- Bodoni Moda, copyright 2020 The Bodoni Moda Project Authors (`OFL-BodoniModa.txt`).
+- Atkinson Hyperlegible Next, copyright 2020–2024 The Atkinson Hyperlegible Next Project
+  Authors (`OFL-AtkinsonHyperlegibleNext.txt`).
+- Atkinson Hyperlegible Mono, copyright 2020–2024 The Atkinson Hyperlegible Mono Project
+  Authors (`OFL-AtkinsonHyperlegibleMono.txt`).
+
+Downloaded on 4 December 2026 from Google's font repository on GitHub (`ofl/bodonimoda`,
+`ofl/atkinsonhyperlegiblenext`, `ofl/atkinsonhyperlegiblemono`). They were subset to Latin
+and converted to WOFF2 with fontTools; the fonts' own names are kept, since no Reserved
+Font Name is declared. The OFL lets them be bundled and served with this site; they may
+not be sold on their own.
 
 ## Tools used to make the art (not included)
 

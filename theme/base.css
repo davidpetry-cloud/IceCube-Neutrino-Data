@@ -14,6 +14,8 @@ body {
 
 :where(p, li, dd, figcaption) { max-width: var(--measure); }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; font-optical-sizing: auto; margin: 0 0 var(--s4); }
+/* Alert names are data: in Bodoni "1" and "I" look alike, so they take the mono face. */
+h3.alert-name { font-family: var(--font-data); font-weight: 600; letter-spacing: 0.02em; }
 h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -0.01em; }
 h2 { font-size: var(--fs-xl); line-height: var(--lh-heading); }
 h3 { font-size: var(--fs-lg); line-height: var(--lh-heading); }

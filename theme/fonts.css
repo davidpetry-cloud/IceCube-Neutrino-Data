@@ -1,0 +1,8 @@
+/* Self-hosted fonts, SIL Open Font License 1.1 (texts in theme/fonts/OFL-*.txt).
+   Latin subsets (Basic Latin, Latin-1, Latin Extended-A, punctuation, arrows, minus, ≈ ≤ ≥),
+   variable, WOFF2. No third-party font requests. */
+@font-face{font-family:"Bodoni Moda";src:url("fonts/BodoniModa-latin.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("fonts/BodoniModa-Italic-latin.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("fonts/AtkinsonHyperlegibleNext-latin.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("fonts/AtkinsonHyperlegibleNext-Italic-latin.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Mono";src:url("fonts/AtkinsonHyperlegibleMono-latin.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}

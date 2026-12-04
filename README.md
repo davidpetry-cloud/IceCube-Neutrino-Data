@@ -8,7 +8,7 @@ IceCube is a cubic kilometer of Antarctic ice watched by light sensors. Most of 
 sees comes from cosmic rays hitting our own air; only a few events come from deep space.
 
 **Status: prototype, not yet a site.**
-- What exists: a plan, a theme and two pieces of data art.
+- What exists: a plan, a theme with self-hosted fonts, and three pieces of data art.
 - This project is not affiliated with or endorsed by the IceCube Collaboration, the NSF or
   UW–Madison.
 - The data is IceCube's, released as CC0.
@@ -20,7 +20,7 @@ sees comes from cosmic rays hitting our own air; only a few events come from dee
 | `docs/plan.md` | What IceCube publishes and under what terms (checked 4 December 2026), three project ideas, and open questions |
 | `docs/theme.md` | The "Light under the ice" theme: colours, type, layout, contrast results |
 | `docs/data-art.md` | How the data art is made, and what it does and doesn't show |
-| `theme/` | Tokens, base styles, ornaments, the data art, and `specimen.html`, which shows both themes |
+| `theme/` | Tokens, base styles, self-hosted OFL fonts (`theme/fonts/`), ornaments, the data art, and `specimen.html`, which shows both themes |
 | `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py`, `make_season_ribbon.py` |
 | `tools/contrast.mjs` | Contrast check for every colour pairing, in both themes |
 

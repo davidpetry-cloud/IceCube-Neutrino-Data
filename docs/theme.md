@@ -42,10 +42,17 @@ Your other science project uses Atkinson Next for reading too. Sharing the readi
 keeps your projects easy to read in the same way. The display face is what gives each
 project its character.
 
-**Fonts aren't downloaded yet; that needs your OK.** They're in Google's font repository
-on GitHub, `ofl/bodonimoda`, `ofl/atkinsonhyperlegiblenext` and
-`ofl/atkinsonhyperlegiblemono`, each with its OFL.txt. Until then the specimen falls back
-to Bodoni 72, Didot or Georgia for headings, and to system fonts for text.
+**Fonts are self-hosted (4 December 2026).** They came from Google's font repository on
+GitHub (`ofl/bodonimoda`, `ofl/atkinsonhyperlegiblenext`, `ofl/atkinsonhyperlegiblemono`).
+- They live in `theme/fonts/` with their OFL texts, and `theme/fonts.css` declares them.
+- Each is a variable WOFF2, subset to Latin: Bodoni Moda keeps weight 400–900 and optical
+  size 6–96; the Atkinsons keep weight 200–800. Italics are included for Bodoni and Next.
+- About 237 KB for all five files; a page downloads only the ones it uses.
+- `font-display: swap`, so text shows at once in a fallback and then changes face.
+- Every character on the specimen is in the subsets (checked with fontTools). Spanish is
+  covered too; Greek or Cyrillic would need a wider subset.
+- **Alert names are set in the mono font, not Bodoni.** In Bodoni, "1" and "I" look alike,
+  so "IC110610A" read as "ICII06I0A". Names like that are data, so they take the data font.
 
 **Scale:** the same as your course.
 - `html { font-size: 106.25% }`, so body text is 17px.
@@ -107,7 +114,6 @@ to Bodoni 72, Didot or Georgia for headings, and to system fonts for text.
 - Keyboard pass and visible focus in a real browser.
 - Text at 200%.
 - Windows rendering.
-- The real fonts (not downloaded).
 - Safari and Firefox (the cut corners fall back to round).
 - The masked ornaments need the page served over http. On `file://`, Chrome blocks CSS
   masks, so the tile and flourish don't show. They render when the page is served, as the
@@ -120,4 +126,4 @@ to Bodoni 72, Didot or Georgia for headings, and to system fonts for text.
 2. **Display type:** Bodoni Moda (star-atlas engraving), or something warmer? The
    alternative is Bricolage Grotesque (OFL), which is more playful.
 3. **Ornament:** is the string-grid tile right for your Zsolnay feel?
-4. **Fonts:** may I download the three OFL fonts and self-host them?
+4. **Fonts:** done; downloaded and self-hosted on 4 December 2026, with your OK.
