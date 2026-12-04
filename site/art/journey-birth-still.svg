@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">Where a neutrino starts</title>
+<desc id="d">A black hole sits in a glowing disk of gas. A cosmic ray, drawn as a solid amber line, curls out from near it and hits gas and light. From that collision, two things leave: a neutrino, drawn dashed, going straight on, and a gamma ray, drawn as a wavy blue line, going off at an angle.</desc>
+<style>
+.nu{fill:none;stroke:#E9EEF7;stroke-width:7;stroke-dasharray:22 16;stroke-linecap:round}
+.gam{fill:none;stroke:#499FE3;stroke-width:6;stroke-linecap:round}
+.cr{fill:none;stroke:#E0A24E;stroke-width:7;stroke-linecap:round}
+.mu{fill:none;stroke:#F5E6C8;stroke-width:7;stroke-linecap:round}
+.ghost{opacity:.38}
+.run{fill:none;stroke-linecap:round;stroke-dasharray:70 1070;stroke-dashoffset:70}
+.run.cr{stroke:#F5E6C8}
+.field{fill:none;stroke:#3E4E63;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+@keyframes flow{to{stroke-dashoffset:-76}}
+@keyframes run{0%{stroke-dashoffset:70;opacity:1}88%{opacity:1}100%{stroke-dashoffset:-1000;opacity:0}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.nu.flow{animation:flow 1.6s linear infinite}
+.run{animation:run 3.6s ease-in infinite}
+.d1{animation-delay:.6s}.d2{animation-delay:1.2s}
+.pulse{animation:pulse 3.2s ease-in-out infinite}
+@media all{.nu.flow,.run,.pulse{animation:none}.run{display:none}}
+</style>
+<defs>
+<filter id="blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter>
+<radialGradient id="disk"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000"/><stop offset=".55" stop-color="#F5E6C8"/><stop offset=".75" stop-color="#E0A24E" stop-opacity=".7"/><stop offset="1" stop-color="#E0A24E" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="560" fill="#0B1630"/>
+<ellipse cx="330" cy="300" rx="182.0" ry="98.0" fill="#E0A24E" opacity=".16" filter="url(#blur)"/>
+<ellipse class="pulse" cx="330" cy="300" rx="112.0" ry="38.5" fill="url(#disk)"/>
+<circle cx="330" cy="300" r="29.4" fill="#000" stroke="#F5E6C8" stroke-width="2" stroke-opacity=".5"/>
+<circle cx="600" cy="250" r="46" fill="#B9C5D6" opacity=".10" filter="url(#soft)"/>
+<circle cx="720" cy="340" r="54" fill="#B9C5D6" opacity=".10" filter="url(#soft)"/>
+<circle cx="660" cy="300" r="30" fill="#B9C5D6" opacity=".10" filter="url(#soft)"/>
+<path class="cr ghost" d="M330 300C420 420 520 440 600 380S660 310 690 300"/>
+<path class="run cr" d="M330 300C420 420 520 440 600 380S660 310 690 300" pathLength="1000"/>
+<circle class="pulse" cx="690" cy="300" r="20" fill="#F5E6C8" filter="url(#soft)"/>
+<circle cx="690" cy="300" r="8" fill="#F5E6C8"/>
+<path class="nu flow" d="M714 300L1170 300"/>
+<path class="gam ghost" d="M708.0 282.0L714.6 287.1L720.3 290.2L724.6 290.0L727.2 286.1L728.6 279.1L729.3 270.7L730.2 262.7L732.1 257.2L735.6 255.1L740.6 256.7L746.9 261.0L753.5 266.3L759.8 270.7L764.8 272.3L768.3 270.2L770.2 264.6L771.1 256.7L771.8 248.2L773.2 241.2L775.8 237.3L780.1 237.1L785.8 240.3L792.4 245.3L798.9 250.4L804.7 253.6L809.0 253.4L811.6 249.5L812.9 242.5L813.6 234.0L814.5 226.1L816.5 220.5L819.9 218.4L825.0 220.0L831.2 224.4L837.9 229.7L844.2 234.0L849.2 235.6L852.7 233.5L854.6 227.9L855.5 220.0L856.2 211.5L857.5 204.6L860.2 200.7L864.5 200.5L870.2 203.6L876.8 208.7L883.3 213.8L889.1 216.9L893.3 216.7L896.0 212.8L897.3 205.8L898.0 197.4L898.9 189.4L900.9 183.8L904.3 181.8L909.4 183.4L915.6 187.7L922.3 193.0L928.5 197.4L933.6 199.0L937.1 196.9L939.0 191.3L939.9 183.3L940.6 174.9L941.9 167.9L944.6 164.0L948.9 163.8L954.6 167.0L961.1 172.0L967.7 177.1L973.4 180.2L977.7 180.1L980.4 176.2L981.7 169.2L982.4 160.7L983.3 152.8L985.2 147.2L988.7 145.1L993.8 146.7L1000.0 151.0L1006.7 156.4L1012.9 160.7L1018.0 162.3L1021.4 160.2L1023.4 154.6L1024.3 146.7L1025.0 138.2L1026.3 131.3L1029.0 127.4L1033.2 127.2L1039.0 130.3L1045.5 135.4L1052.1 140.5L1057.8 143.6L1062.1 143.4L1064.8 139.5L1066.1 132.5L1066.8 124.1L1067.7 116.1L1069.6 110.5L1073.1 108.5L1078.1 110.1L1084.4 114.4L1091.1 119.7L1097.3 124.0L1102.4 125.6L1105.8 123.6L1107.8 118.0L1108.7 110.0L1109.3 101.6L1110.7 94.6L1113.3 90.7L1117.6 90.5L1123.3 93.6L1129.9 98.7L1136.5 103.8L1142.2 106.9L1146.5 106.8L1149.1 102.8L1150.5 95.9"/>
+<path class="run gam d1" d="M708.0 282.0L714.6 287.1L720.3 290.2L724.6 290.0L727.2 286.1L728.6 279.1L729.3 270.7L730.2 262.7L732.1 257.2L735.6 255.1L740.6 256.7L746.9 261.0L753.5 266.3L759.8 270.7L764.8 272.3L768.3 270.2L770.2 264.6L771.1 256.7L771.8 248.2L773.2 241.2L775.8 237.3L780.1 237.1L785.8 240.3L792.4 245.3L798.9 250.4L804.7 253.6L809.0 253.4L811.6 249.5L812.9 242.5L813.6 234.0L814.5 226.1L816.5 220.5L819.9 218.4L825.0 220.0L831.2 224.4L837.9 229.7L844.2 234.0L849.2 235.6L852.7 233.5L854.6 227.9L855.5 220.0L856.2 211.5L857.5 204.6L860.2 200.7L864.5 200.5L870.2 203.6L876.8 208.7L883.3 213.8L889.1 216.9L893.3 216.7L896.0 212.8L897.3 205.8L898.0 197.4L898.9 189.4L900.9 183.8L904.3 181.8L909.4 183.4L915.6 187.7L922.3 193.0L928.5 197.4L933.6 199.0L937.1 196.9L939.0 191.3L939.9 183.3L940.6 174.9L941.9 167.9L944.6 164.0L948.9 163.8L954.6 167.0L961.1 172.0L967.7 177.1L973.4 180.2L977.7 180.1L980.4 176.2L981.7 169.2L982.4 160.7L983.3 152.8L985.2 147.2L988.7 145.1L993.8 146.7L1000.0 151.0L1006.7 156.4L1012.9 160.7L1018.0 162.3L1021.4 160.2L1023.4 154.6L1024.3 146.7L1025.0 138.2L1026.3 131.3L1029.0 127.4L1033.2 127.2L1039.0 130.3L1045.5 135.4L1052.1 140.5L1057.8 143.6L1062.1 143.4L1064.8 139.5L1066.1 132.5L1066.8 124.1L1067.7 116.1L1069.6 110.5L1073.1 108.5L1078.1 110.1L1084.4 114.4L1091.1 119.7L1097.3 124.0L1102.4 125.6L1105.8 123.6L1107.8 118.0L1108.7 110.0L1109.3 101.6L1110.7 94.6L1113.3 90.7L1117.6 90.5L1123.3 93.6L1129.9 98.7L1136.5 103.8L1142.2 106.9L1146.5 106.8L1149.1 102.8L1150.5 95.9" pathLength="1000"/>
+</svg>

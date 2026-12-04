@@ -1,4 +1,4 @@
-"""A Neutrino's Journey: animated figures. Writes site/art/journey-{birth,travellers,earth,flavours,ice,ice-still}.svg.
+"""A Neutrino's Journey: animated figures. Writes site/art/journey-{birth,travellers,earth,flavours,ice}.svg, each with a -still twin.
 
 No words inside the drawings: the page gives each figure a key in HTML, so nothing shrinks
 past reading size on a phone. Every traveller has its own line shape as well as its own colour:
@@ -57,8 +57,14 @@ def svg(name, title, desc, body, h=H):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" role="img" aria-labelledby="t d">',
            f"<title id=\"t\">{title}</title>", f'<desc id="d">{desc}</desc>', STYLE, DEFS,
            f'<rect width="{W}" height="{h}" fill="{BG}"/>', *body, "</svg>"]
-    (OUT / f"journey-{name}.svg").write_text("\n".join(out))
-    print("wrote", f"site/art/journey-{name}.svg")
+    text = "\n".join(out)
+    (OUT / f"journey-{name}.svg").write_text(text)
+    # The still version, for the Pause button: the same drawing with its reduced-motion rules
+    # always on, so it shows exactly what a reader with reduced motion sees.
+    still = text.replace("@media (prefers-reduced-motion: reduce){", "@media all{")
+    assert still != text, f"{name}: no reduced-motion rules to make a still version from"
+    (OUT / f"journey-{name}-still.svg").write_text(still)
+    print("wrote", f"site/art/journey-{name}.svg and its still version")
 
 
 def wave(x0, y0, x1, y1, amp=14, period=46):
@@ -230,7 +236,7 @@ def flavours():
     svg("flavours", "On the way, it changes kind", desc, body)
 
 
-def ice(animate=True):
+def ice():
     """Into the ice, drawn to scale and set moving (David, 4 December 2026).
     The physics is make_shockwave.py's: n = 1.319 (phase index of ice at 400 nm, Price and
     Woschnagg 2001), light leaves at acos(1/n), about 41 degrees to the track; the front sits at
@@ -242,7 +248,7 @@ def ice(animate=True):
       - each sensor lights at the first moment any circle reaches it (computed, not placed).
     The muon's 200 m take about 0.67 microseconds; here they take 6 seconds, slowed about nine
     million times. Dust in real ice blurs and delays the light; the caption says so.
-    animate=False writes the last frame, still: for reduced motion and the Pause button."""
+    Its still version (the last frame) comes from svg(), like every figure's."""
     Hh = 640
     N = 1.319
     CHER, CONE = math.acos(1 / N), math.asin(1 / N)
@@ -353,21 +359,16 @@ def ice(animate=True):
                ".wv,.lit{transform-box:fill-box;transform-origin:center}")
 
     head = [f'<defs><marker id="ahead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="{AURORA}"/></marker></defs>']
-    if animate:
-        head.append("<style>" + "".join(css) +
-                    "@media (prefers-reduced-motion: reduce){.scene,.scene *,.grow,.head,.rays,.wv,.lit{animation:none}"
-                    ".nuhead,.flash{display:none}}</style>")
-    else:
-        body = [b for b in body if 'class="nuhead"' not in b and 'class="flash"' not in b]
-        head.append(f"<style>.head{{transform:translate({dxh:.1f}px,{dyh:.1f}px)}}.nu.flow{{animation:none}}</style>")
+    head.append("<style>" + "".join(css) +
+                "@media (prefers-reduced-motion: reduce){.scene,.scene *,.grow,.head,.rays,.wv,.lit{animation:none}"
+                ".nuhead,.flash{display:none}}</style>")
     desc = ("Drawn to scale. Three sensor strings stand upright, 125 metres apart, with a sensor every 17 metres. "
             "A neutrino, dashed, comes in from the lower left and strikes the ice. A muon, a solid pale line, runs "
             "from that point up to the right, faster than light can travel through ice. Circles of light spread "
             "from each point it passes, and pile up into a cone that trails behind it, like a sonic boom. Sensors "
             "light up, brightest near the track, as the cone reaches them; the string ahead of the muon stays dark. "
             "Arrows show the light leaving at about 41 degrees to the track.")
-    name = "ice" if animate else "ice-still"
-    svg(name, "Into the ice: a muon's cone of light", desc, head + body, h=Hh)
+    svg("ice", "Into the ice: a muon's cone of light", desc, head + body, h=Hh)
 
 
 if __name__ == "__main__":
@@ -377,4 +378,3 @@ if __name__ == "__main__":
     earth()
     flavours()
     ice()
-    ice(animate=False)

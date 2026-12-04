@@ -78,3 +78,11 @@ learnability and enjoyment while scrolling. Every lesson page now repeats one sh
 
 Grounding: Gestalt common region; Mayer's segmenting and signaling principles; Nielsen's
 learnability. New pages follow the same shape.
+
+## Pause (4 December 2026)
+
+Every moving figure on the page has a Pause button (`site/figure-pause.js`), because motion
+that runs longer than five seconds needs a way to stop it (WCAG 2.2.2). Pause swaps the
+picture for its `-still` twin, which `svg()` in `scripts/make_journey.py` writes from the same
+drawing with its reduced-motion rules always on; Play starts the motion again from the
+beginning. With reduced motion the figures are still already and the buttons stay hidden.

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="t d">
+<title id="t">Through the Earth</title>
+<desc id="d">A cut through the Earth, with IceCube marked as a small square at the South Pole, at the bottom. On the left, a neutrino from deep space, dashed, passes straight through the whole Earth into IceCube. On the right, a cosmic ray, solid amber, hits the air on the far side of the Earth. That makes muons, short solid lines that the ground stops within a short way, and a neutrino, dashed, that passes through the Earth into IceCube just like the one from deep space.</desc>
+<style>
+.nu{fill:none;stroke:#E9EEF7;stroke-width:7;stroke-dasharray:22 16;stroke-linecap:round}
+.gam{fill:none;stroke:#499FE3;stroke-width:6;stroke-linecap:round}
+.cr{fill:none;stroke:#E0A24E;stroke-width:7;stroke-linecap:round}
+.mu{fill:none;stroke:#F5E6C8;stroke-width:7;stroke-linecap:round}
+.ghost{opacity:.38}
+.run{fill:none;stroke-linecap:round;stroke-dasharray:70 1070;stroke-dashoffset:70}
+.run.cr{stroke:#F5E6C8}
+.field{fill:none;stroke:#3E4E63;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round}
+@keyframes flow{to{stroke-dashoffset:-76}}
+@keyframes run{0%{stroke-dashoffset:70;opacity:1}88%{opacity:1}100%{stroke-dashoffset:-1000;opacity:0}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.nu.flow{animation:flow 1.6s linear infinite}
+.run{animation:run 3.6s ease-in infinite}
+.d1{animation-delay:.6s}.d2{animation-delay:1.2s}
+.pulse{animation:pulse 3.2s ease-in-out infinite}
+@media all{.nu.flow,.run,.pulse{animation:none}.run{display:none}}
+</style>
+<defs>
+<filter id="blur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="soft" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="4"/></filter>
+<radialGradient id="disk"><stop offset="0" stop-color="#000"/><stop offset=".45" stop-color="#000"/><stop offset=".55" stop-color="#F5E6C8"/><stop offset=".75" stop-color="#E0A24E" stop-opacity=".7"/><stop offset="1" stop-color="#E0A24E" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="560" fill="#0B1630"/>
+<circle cx="600" cy="290" r="226" fill="none" stroke="#73DBB9" stroke-width="2" opacity=".5"/>
+<circle cx="600" cy="290" r="210" fill="#132B4D" stroke="#B9C5D6" stroke-width="2"/>
+<circle cx="600" cy="290" r="115.50000000000001" fill="#1B3A63"/>
+<circle cx="600" cy="290" r="52.5" fill="#24497A"/>
+<rect x="582" y="456" width="36" height="36" rx="4" fill="none" stroke="#F5E6C8" stroke-width="4"/>
+<path class="nu flow" d="M260 -10L588.5 457.6"/>
+<path class="cr ghost" d="M1010 -20L720 72"/>
+<path class="run cr d1" d="M1010 -20L720 72" pathLength="1000"/>
+<circle class="pulse" cx="720" cy="72" r="12" fill="#F5E6C8" filter="url(#soft)"/>
+<path class="mu" d="M720 72L712.9 129.6"/>
+<path d="M722.8 130.8L702.9 128.3" stroke="#F5E6C8" stroke-width="5" stroke-linecap="round"/>
+<path class="mu" d="M720 72L692.0 122.8"/>
+<path d="M700.8 127.6L683.3 118.0" stroke="#F5E6C8" stroke-width="5" stroke-linecap="round"/>
+<path class="mu" d="M720 72L675.2 108.8"/>
+<path d="M681.5 116.5L668.8 101.1" stroke="#F5E6C8" stroke-width="5" stroke-linecap="round"/>
+<path class="nu flow" d="M720 72L605.7 454.8"/>
+</svg>

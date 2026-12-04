@@ -45,9 +45,10 @@
     <h2 class="flourish" id="h-birth"><span class="step__num">Step 1</span> Where It Starts</h2>
     <p>Some galaxies have a giant black hole at their centre, feeding on gas. Near it, <dfn>cosmic rays</dfn> are sped up to enormous energies. Most are protons: the centres of hydrogen atoms.</p>
     <p>When a cosmic ray slams into gas or light, it makes short-lived particles called <dfn>pions</dfn>. They break up within a split second. Some become <strong>neutrinos</strong>. Others become <strong>gamma rays</strong>, the most energetic kind of light. So a neutrino is born with a gamma ray as a twin.</p>
-    <figure class="fig">
-      <img src="art/journey-birth.svg" width="1200" height="560" alt="A black hole sits in a glowing disk of gas. A cosmic ray, a solid amber line, curls out from near it and hits gas and light. From that collision, a neutrino, dashed, goes straight on, and a gamma ray, a wavy blue line, goes off at an angle.">
+    <figure class="fig fig--motion">
+      <img src="art/journey-birth.svg" data-still="art/journey-birth-still.svg" width="1200" height="560" alt="A black hole sits in a glowing disk of gas. A cosmic ray, a solid amber line, curls out from near it and hits gas and light. From that collision, a neutrino, dashed, goes straight on, and a gamma ray, a wavy blue line, goes off at an angle.">
       <figcaption>
+        <button type="button" class="btn btn--frame fig__pause" hidden>Pause</button>
         <ul class="linekey" aria-label="Key to the lines">
           <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--cr" d="M3 8H45"/></svg>Cosmic ray: solid line</li>
           <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--nu" d="M3 8H45"/></svg>Neutrino: dashed line</li>
@@ -62,9 +63,10 @@
   <section class="step" aria-labelledby="h-travel">
     <h2 class="flourish" id="h-travel"><span class="step__num">Step 2</span> Three Travellers Part Ways</h2>
     <p>All three set off toward us. Only one is sure to arrive pointing the right way.</p>
-    <figure class="fig">
-      <img src="art/journey-travellers.svg" width="1200" height="560" alt="Three paths leave a black hole on the left, heading for Earth on the right. The neutrino, dashed, goes in a straight line and arrives from the source's direction. The gamma ray, wavy, is stopped partway by a cloud of dust and gas, marked with a cross. The cosmic ray, solid amber, is bent this way and that by magnetic fields, drawn as faint dotted loops, and reaches Earth from the wrong side.">
+    <figure class="fig fig--motion">
+      <img src="art/journey-travellers.svg" data-still="art/journey-travellers-still.svg" width="1200" height="560" alt="Three paths leave a black hole on the left, heading for Earth on the right. The neutrino, dashed, goes in a straight line and arrives from the source's direction. The gamma ray, wavy, is stopped partway by a cloud of dust and gas, marked with a cross. The cosmic ray, solid amber, is bent this way and that by magnetic fields, drawn as faint dotted loops, and reaches Earth from the wrong side.">
       <figcaption>
+        <button type="button" class="btn btn--frame fig__pause" hidden>Pause</button>
         <ul class="linekey" aria-label="Key to the lines">
           <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--nu" d="M3 8H45"/></svg>Neutrino: straight to Earth</li>
           <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--gam" d="M3 8q5-8 10 0t10 0 10 0 10 0"/></svg>Gamma ray: can be stopped</li>
@@ -80,9 +82,10 @@
     <div class="aside">
       <h3>On the Way, It Changes Kind</h3>
       <p>Neutrinos come in three kinds, called <dfn>flavours</dfn>: electron, muon and tau. Over a long trip, each neutrino swaps from one to another. By the time they reach Earth, the three are about evenly mixed. In 2025, IceCube measured 30, 37 and 33 in every 100. The muon kind makes the long, straight tracks IceCube uses to find directions.</p>
-      <figure class="fig">
-        <img src="art/journey-flavours.svg" width="1200" height="560" alt="A neutrino travels along a dashed line from left to right, changing kind as it goes: a circle for the electron kind, a square for the muon kind, a triangle for the tau kind. A bar on the left shows the mix expected where it starts: about one third electron, two thirds muon and no tau. A bar on the right shows the mix measured on arrival: 30 electron, 37 muon and 33 tau in every 100.">
+      <figure class="fig fig--motion">
+        <img src="art/journey-flavours.svg" data-still="art/journey-flavours-still.svg" width="1200" height="560" alt="A neutrino travels along a dashed line from left to right, changing kind as it goes: a circle for the electron kind, a square for the muon kind, a triangle for the tau kind. A bar on the left shows the mix expected where it starts: about one third electron, two thirds muon and no tau. A bar on the right shows the mix measured on arrival: 30 electron, 37 muon and 33 tau in every 100.">
         <figcaption>
+          <button type="button" class="btn btn--frame fig__pause" hidden>Pause</button>
           <ul class="linekey" aria-label="Key to the shapes">
             <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw-shape sw-shape--e" cx="24" cy="8" r="7"/></svg>Electron kind: circle</li>
             <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><rect class="sw-shape sw-shape--m" x="17" y="1" width="14" height="14" rx="2"/></svg>Muon kind: square</li>
@@ -135,9 +138,10 @@
   <section class="step" aria-labelledby="h-earth">
     <h2 class="flourish" id="h-earth"><span class="step__num">Step 4</span> Through the Earth</h2>
     <p>When IceCube studies the northern sky, it looks down through the whole Earth. The rock stops the muons made in our air. Neutrinos pass straight through. So a track coming up from below is almost always made by a neutrino.</p>
-    <figure class="fig">
-      <img src="art/journey-earth.svg" width="1200" height="560" alt="A cut through the Earth, with IceCube marked as a small square at the South Pole, at the bottom. On the left, a neutrino from deep space, dashed, passes straight through the whole Earth into IceCube. On the right, a cosmic ray, solid amber, hits the air on the far side of the Earth. That makes muons, short solid lines that the ground stops within a short way, and a neutrino, dashed, that passes through the Earth into IceCube just like the one from deep space.">
+    <figure class="fig fig--motion">
+      <img src="art/journey-earth.svg" data-still="art/journey-earth-still.svg" width="1200" height="560" alt="A cut through the Earth, with IceCube marked as a small square at the South Pole, at the bottom. On the left, a neutrino from deep space, dashed, passes straight through the whole Earth into IceCube. On the right, a cosmic ray, solid amber, hits the air on the far side of the Earth. That makes muons, short solid lines that the ground stops within a short way, and a neutrino, dashed, that passes through the Earth into IceCube just like the one from deep space.">
       <figcaption>
+        <button type="button" class="btn btn--frame fig__pause" hidden>Pause</button>
         <ul class="linekey" aria-label="Key to the lines">
           <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--nu" d="M3 8H45"/></svg>Neutrino: passes through</li>
           <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--cr" d="M3 8H45"/></svg>Cosmic ray: hits the air</li>
