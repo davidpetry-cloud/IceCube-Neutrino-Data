@@ -295,5 +295,6 @@ dl.tally dd { margin: 0; font-weight: 700; }
 @media (prefers-reduced-motion: reduce) { .fig__pause { display: none; } }
 
 /* What the chance means: said once, where the cards first show it */
-.define { padding: var(--s4) var(--s5); background: var(--card-sunk); border-left: 4px solid var(--cherenkov); border-radius: 0 var(--r-md) var(--r-md) 0; }
+.define { margin-bottom: var(--s5); padding: var(--s4) var(--s5); background: var(--card-sunk); border-left: 4px solid var(--cherenkov); border-radius: 0 var(--r-md) var(--r-md) 0; }
 .define dfn { font-style: normal; font-weight: 700; }
+.define p:last-child { margin-bottom: 0; }

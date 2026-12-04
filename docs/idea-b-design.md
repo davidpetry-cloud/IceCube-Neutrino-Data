@@ -181,3 +181,10 @@ neutrinos are the old ones, and air-made ones arrive milliseconds after they're 
 still can't be traced to a source). David chose **"made in deep space"**, against "made in
 our air". Step 1 says once, in plain words, what the two mean. IceCube's own term is
 *signalness*; the physics terms are astrophysical and atmospheric.
+
+David also asked (4 December 2026) that the page say why these neutrinos are worth observing,
+and that they can be traced back. Step 1's box now has three parts: what the chance means;
+why those few matter (a neutrino goes straight, so one made in deep space points back to where
+it was made, and can lead telescopes to where the most energetic cosmic rays are made, open
+since cosmic rays were found in 1912); and why the rush (the direction is a patch of sky, so
+telescopes must look while a source is still bright). "Try It From Memory" asks it back.
