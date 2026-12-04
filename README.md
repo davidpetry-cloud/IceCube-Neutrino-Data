@@ -1,0 +1,52 @@
+# IceCube Neutrino Data (a learning prototype)
+
+A learning project by David Petry (started 4 December 2026). It uses the IceCube
+Neutrino Observatory's public data to teach one habit: **a detection is a probability,
+not a fact.**
+
+IceCube is a cubic kilometer of Antarctic ice watched by light sensors. Most of what it
+sees comes from cosmic rays hitting our own air; only a few events come from deep space.
+
+**Status: prototype, not yet a site.**
+- What exists: a plan, a theme and two pieces of data art.
+- This project is not affiliated with or endorsed by the IceCube Collaboration, the NSF or
+  UW–Madison.
+- The data is IceCube's, released as CC0.
+
+## What's here
+
+| Path | What it holds |
+|---|---|
+| `docs/plan.md` | What IceCube publishes and under what terms (checked 4 December 2026), three project ideas, and open questions |
+| `docs/theme.md` | The "Light under the ice" theme: colours, type, layout, contrast results |
+| `docs/data-art.md` | How the data art is made, and what it does and doesn't show |
+| `theme/` | Tokens, base styles, ornaments, the data art, and `specimen.html`, which shows both themes |
+| `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py` |
+| `tools/contrast.mjs` | Contrast check for every colour pairing, in both themes |
+
+## The data art
+
+- **The sky of IceTracks-DR2:** all 1,643,355 track events from 2008 to 2022, each drawn
+  as wide as its uncertainty.
+- **The alert frieze:** all 348 IceCat-1 alerts as cones of light. Each is filled up to its
+  chance of coming from space.
+
+## Run it
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python -I scripts/pull_data.py        # about 213 MB into data/raw/ (not in git)
+.venv/bin/python -I scripts/make_sky_art.py
+.venv/bin/python -I scripts/make_alert_frieze.py
+node tools/contrast.mjs
+```
+
+Serve `theme/` over http to view `specimen.html` (CSS masks don't load from `file://`).
+
+## Licenses
+
+| What | License | Where |
+|---|---|---|
+| Code | MIT | [LICENSE](LICENSE) |
+| Words and drawings | CC BY 4.0 | [LICENSE-CONTENT.md](LICENSE-CONTENT.md) |
+| IceCube's data | CC0 1.0 | [NOTICE.md](NOTICE.md) |
