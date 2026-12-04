@@ -11,6 +11,17 @@ body {
   font: var(--fs-base) / var(--lh-body) var(--font-text);
   font-optical-sizing: auto;
 }
+/* The page background: dust layers in deep ice (theme/strata.svg), faint horizontal bands that
+   can't be mistaken for data marks. Fixed behind the content, so it reads as depth; every
+   figure sits on its own card or window above it. Text on it is checked against --paper-band. */
+body { isolation: isolate; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--paper-band);
+  -webkit-mask: url("strata.svg") center / 100% 100% no-repeat;
+          mask: url("strata.svg") center / 100% 100% no-repeat;
+}
+@media print { body::before { display: none; } }
 
 :where(p, li, dd, figcaption) { max-width: var(--measure); }
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; font-optical-sizing: auto; margin: 0 0 var(--s4); }

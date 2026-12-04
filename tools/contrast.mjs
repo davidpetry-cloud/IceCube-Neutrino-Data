@@ -50,7 +50,7 @@ const ratio = (a, b) => {
 // [foreground, background, minimum]. A new pairing goes here, and must pass, before it's used.
 const TEXT = 4.5, UI = 3;
 const PAIRS = [];
-for (const bg of ["paper", "card"]) {
+for (const bg of ["paper", "paper-band", "card"]) { // paper-band: the darkest point of the strata background
   for (const fg of ["ink", "ink-soft", "link", "cherenkov-text", "aurora-text", "gold-text", "bronze-text", "sodium-text"])
     PAIRS.push([fg, bg, TEXT]);
   for (const fg of ["edge", "btn-edge", "focus", "cherenkov", "aurora", "gold", "bronze"]) PAIRS.push([fg, bg, UI]);

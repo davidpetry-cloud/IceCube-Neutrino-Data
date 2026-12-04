@@ -127,3 +127,18 @@ GitHub (`ofl/bodonimoda`, `ofl/atkinsonhyperlegiblenext`, `ofl/atkinsonhyperlegi
    alternative is Bricolage Grotesque (OFL), which is more playful.
 3. **Ornament:** is the string-grid tile right for your Zsolnay feel?
 4. **Fonts:** done; downloaded and self-hosted on 4 December 2026, with your OK.
+
+## Page background: ice strata (4 December 2026)
+
+David asked for a background that doesn't confuse the data or the icons' shapes.
+- **What it is:** the dust layers of deep Antarctic ice, drawn as long, soft, gently wavy
+  horizontal bands (`theme/strata.svg`, made by `scripts/make_strata.py`, no randomness).
+- **What it avoids:** dots (events, sensors), circles (wavefronts), cones (alerts), hexagons
+  (the odds icons) and lattice lines (the string grid). Nothing in it has an edge, a point or
+  a closed shape.
+- **How it's drawn:** a fixed layer behind the content, filled with `--paper-band` through
+  the SVG as a mask. Every figure sits on its own card or dark window above it, so data never
+  appears over the bands.
+- **Contrast:** `--paper-band` is the darkest point of a band (light) or the brightest
+  (dark). Every text and UI token is checked on it in `tools/contrast.mjs`, and all pass.
+- **Print:** hidden.

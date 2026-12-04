@@ -12,6 +12,7 @@
   color-scheme: light;
   --paper:        oklch(0.912 0.025 80);   /* #EBE1CF sandstone page */
   --card:         oklch(0.937 0.023 80);    /* one gentle step lighter */
+  --paper-band:   oklch(0.893 0.028 78);  /* the darkest point of the ice-strata background */
   --card-sunk:    oklch(0.88 0.028 78);   /* wells: tables, code, figure grounds */
   --ink:          oklch(0.25 0.035 262);  /* night-blue ink, not brown */
   --ink-soft:     oklch(0.40 0.03 262);
@@ -46,6 +47,7 @@
   color-scheme: dark;
   --paper:        oklch(0.17 0.035 262);  /* polar night, not grey */
   --card:         oklch(0.22 0.04 260);
+  --paper-band:   oklch(0.196 0.04 255);  /* strata glow faintly, like lamplit ice */
   --card-sunk:    oklch(0.14 0.03 262);
   --ink:          oklch(0.93 0.015 245);
   --ink-soft:     oklch(0.80 0.02 245);
