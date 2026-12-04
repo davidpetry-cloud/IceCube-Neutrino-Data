@@ -16,3 +16,13 @@
 .sw-cherenkov { background: var(--cherenkov); } .sw-aurora { background: var(--aurora); } .sw-sodium { background: var(--sodium); }
 .sw-gold { background: var(--gold); } .sw-bronze { background: var(--bronze); }
 .sw-e1 { background: var(--e1); } .sw-e3 { background: var(--e3); } .sw-e5 { background: var(--e5); }
+
+/* Header with data art: beside the text on wide screens, below it on narrow ones,
+   never behind text, so text contrast never depends on where a spark lands. */
+.frame__inner--art { display: grid; gap: var(--s6); align-items: center; }
+@media (min-width: 60em) {
+  .frame__inner--art { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+}
+.sky-art { margin: 0; }
+.sky-art img { display: block; width: 100%; height: auto; background: radial-gradient(ellipse closest-side, var(--frame-bg) 97%, transparent 99%); } /* the sky as a dark window over the tile */
+.sky-art figcaption { color: var(--frame-ink-soft); font-size: var(--fs-sm); max-width: 60ch; margin-top: var(--s3); }

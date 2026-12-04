@@ -1,0 +1,12 @@
+{
+  "events": 1643355,
+  "seasons": 14,
+  "first": "2008-04-06",
+  "last": "2022-05-23",
+  "north_fraction": 0.629,
+  "median_angerr_deg": 0.58,
+  "share_angerr_under_1deg": 0.722,
+  "sparks": 3000,
+  "spark_rule": "most energetic ~0.18% within each of 18 equal-area declination strips",
+  "source": "IceCube Collaboration, IceTracks-DR2 (doi:10.7910/DVN/MMIIZA), CC0 1.0"
+}
