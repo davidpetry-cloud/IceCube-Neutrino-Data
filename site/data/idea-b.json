@@ -75,6 +75,12 @@
       "expected_from_space": 26.7
     }
   ],
+  "through_earth": {
+    "count": 274,
+    "median_km": 2866,
+    "max_km": 12685,
+    "expected_from_deep_space": 126.2
+  },
   "cards": [
     {
       "name": "IC190124A",

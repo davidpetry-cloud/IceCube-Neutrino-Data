@@ -188,3 +188,11 @@ why those few matter (a neutrino goes straight, so one made in deep space points
 it was made, and can lead telescopes to where the most energetic cosmic rays are made, open
 since cosmic rays were found in 1912); and why the rush (the direction is a patch of sky, so
 telescopes must look while a source is still bright). "Try It From Memory" asks it back.
+
+David then added (4 December 2026): "they travel through the earth to get to the detector,
+that means something." A fourth part, "Through the whole Earth": 274 of 348 alerts came from
+north of the sky's equator, so up through the Earth at the South Pole; half crossed more than
+2,900 km of rock, the longest about 12,700 km (chord 2R sin Dec, computed in
+make_idea_b.py, `through_earth` in idea-b.json). Crossing the Earth shows the track was made
+by a neutrino and that its path stayed straight; it doesn't show where the neutrino was made,
+since air-made neutrinos from the far side come through too.

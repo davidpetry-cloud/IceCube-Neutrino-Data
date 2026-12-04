@@ -174,6 +174,12 @@ def main():
         stats["regions"].append({"key": key, "label": label, "count": len(inside), "median_chance": round(statistics.median(a["signal"] for a in inside), 3),
                                  "expected_from_space": round(sum(a["signal"] for a in inside), 1)})
     cards = pick_cards(alerts)
+    # Through the Earth: at the South Pole, an alert from north of the sky's equator (Dec > 0)
+    # came up from below. Its path through the rock is a chord, 2 R sin(Dec), with R = 6,371 km.
+    up = [a for a in alerts if a["dec"] > 0]
+    chords = [2 * 6371 * math.sin(math.radians(a["dec"])) for a in up]
+    stats["through_earth"] = {"count": len(up), "median_km": round(statistics.median(chords)), "max_km": round(max(chords)),
+                              "expected_from_deep_space": round(sum(a["signal"] for a in up), 1)}
     stats["cards"] = [{k: c[k] for k in ("name", "date", "gold", "energy", "dec", "signal")} for c in cards]
     JSON_OUT.parent.mkdir(exist_ok=True)
     JSON_OUT.write_text(json.dumps(stats, indent=2) + "\n")
@@ -203,7 +209,7 @@ def main():
     </div>""")
     page = replace_block(page, "sky", "\n".join(rows))
     PAGE.write_text(page)
-    print(json.dumps({k: stats[k] for k in ("alerts", "expected_from_space", "gold", "bronze", "at_least_90", "most_energetic", "corr_log_energy_chance", "bands", "regions")}, indent=1))
+    print(json.dumps({k: stats[k] for k in ("alerts", "expected_from_space", "gold", "bronze", "at_least_90", "most_energetic", "corr_log_energy_chance", "bands", "regions", "through_earth")}, indent=1))
     print("cards:", [(c["name"], c["signal"], "G" if c["gold"] else "B") for c in cards])
 
 
