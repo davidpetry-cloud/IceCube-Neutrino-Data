@@ -2,8 +2,6 @@
 .skip { position: absolute; left: var(--s5); top: -100px; background: var(--card); color: var(--ink); padding: var(--s3) var(--s5); border-radius: var(--r-md); z-index: 2; }
 .skip:focus { top: var(--s5); }
 .frame__inner { max-width: 60rem; margin: 0 auto; }
-.frame__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4); margin-bottom: var(--s4); }
-.frame__bar .eyebrow { margin: 0; }
 .disclaimer { color: var(--frame-ink-soft); font-size: var(--fs-sm); margin: 0; }
 .btn--frame { background: transparent; color: var(--frame-ink); border-color: var(--frame-ink-soft); }
 .btn--frame[aria-pressed="true"] { background: var(--frame-bg-2); }

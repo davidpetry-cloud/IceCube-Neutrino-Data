@@ -27,7 +27,8 @@ body::before {
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; font-optical-sizing: auto; margin: 0 0 var(--s4); }
 /* Alert names are data: in Bodoni "1" and "I" look alike, so they take the mono face. */
 h3.alert-name { font-family: var(--font-data); font-weight: 600; letter-spacing: 0.02em; }
-h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: -0.01em; }
+/* Bodoni's thin joins need air at display size: letters a touch apart, words further (David, 4 December 2026). */
+h1 { font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: 0.01em; word-spacing: 0.1em; }
 h2 { font-size: var(--fs-xl); line-height: var(--lh-heading); }
 h3 { font-size: var(--fs-lg); line-height: var(--lh-heading); }
 p { margin: 0 0 var(--s5); }
@@ -66,6 +67,10 @@ dfn { font-style: normal; font-weight: 700; color: var(--cherenkov-text); }
   font-size: var(--fs-sm); letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--frame-accent); margin: 0 0 var(--s4);
 }
+.frame__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4); margin-bottom: var(--s6); }
+.frame__bar .eyebrow { margin: 0; }
+.frame h1 { margin-bottom: var(--s5); }
+.frame .lede { margin-bottom: var(--s5); }
 .frame .lede { color: var(--frame-ink-soft); font-size: var(--fs-md); }
 .horizon { display: block; width: 100%; height: 40px; margin-top: -1px; }
 .horizon .ice { fill: var(--frame-bg); }
