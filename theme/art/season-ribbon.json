@@ -1,0 +1,138 @@
+{
+  "seasons": [
+    {
+      "season": "IC40",
+      "strings": 40,
+      "first": "2008-04-06",
+      "last": "2009-05-20",
+      "events": 36900,
+      "live_days": 376.4,
+      "per_day": 98
+    },
+    {
+      "season": "IC59",
+      "strings": 59,
+      "first": "2009-05-20",
+      "last": "2010-05-31",
+      "events": 107011,
+      "live_days": 353.6,
+      "per_day": 303
+    },
+    {
+      "season": "IC79",
+      "strings": 79,
+      "first": "2010-06-01",
+      "last": "2011-05-13",
+      "events": 101956,
+      "live_days": 312.8,
+      "per_day": 326
+    },
+    {
+      "season": "IC86-2011",
+      "strings": 86,
+      "first": "2011-05-13",
+      "last": "2012-05-15",
+      "events": 118774,
+      "live_days": 339.0,
+      "per_day": 350
+    },
+    {
+      "season": "IC86-2012",
+      "strings": 86,
+      "first": "2012-04-26",
+      "last": "2013-05-02",
+      "events": 116669,
+      "live_days": 327.1,
+      "per_day": 357
+    },
+    {
+      "season": "IC86-2013",
+      "strings": 86,
+      "first": "2013-04-18",
+      "last": "2014-05-06",
+      "events": 126535,
+      "live_days": 356.2,
+      "per_day": 355
+    },
+    {
+      "season": "IC86-2014",
+      "strings": 86,
+      "first": "2014-04-10",
+      "last": "2015-05-18",
+      "events": 129520,
+      "live_days": 364.9,
+      "per_day": 355
+    },
+    {
+      "season": "IC86-2015",
+      "strings": 86,
+      "first": "2015-04-24",
+      "last": "2016-05-20",
+      "events": 130389,
+      "live_days": 365.3,
+      "per_day": 357
+    },
+    {
+      "season": "IC86-2016",
+      "strings": 86,
+      "first": "2016-05-20",
+      "last": "2017-05-18",
+      "events": 126260,
+      "live_days": 357.2,
+      "per_day": 354
+    },
+    {
+      "season": "IC86-2017",
+      "strings": 86,
+      "first": "2017-05-18",
+      "last": "2018-07-10",
+      "events": 147460,
+      "live_days": 410.9,
+      "per_day": 359
+    },
+    {
+      "season": "IC86-2018",
+      "strings": 86,
+      "first": "2018-06-19",
+      "last": "2019-07-17",
+      "events": 131516,
+      "live_days": 368.8,
+      "per_day": 357
+    },
+    {
+      "season": "IC86-2019",
+      "strings": 86,
+      "first": "2019-06-28",
+      "last": "2020-05-29",
+      "events": 112830,
+      "live_days": 313.3,
+      "per_day": 360
+    },
+    {
+      "season": "IC86-2020",
+      "strings": 86,
+      "first": "2020-05-08",
+      "last": "2021-05-27",
+      "events": 129840,
+      "live_days": 361.3,
+      "per_day": 359
+    },
+    {
+      "season": "IC86-2021",
+      "strings": 86,
+      "first": "2021-05-03",
+      "last": "2022-05-23",
+      "events": 127695,
+      "live_days": 356.6,
+      "per_day": 358
+    }
+  ],
+  "events": 1643355,
+  "columns": 1600,
+  "days_per_column": 3.23,
+  "log10_E_range": [
+    2.0,
+    7.0
+  ],
+  "source": "IceCube Collaboration, IceTracks-DR2 (doi:10.7910/DVN/MMIIZA), CC0 1.0"
+}

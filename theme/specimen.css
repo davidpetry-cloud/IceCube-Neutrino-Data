@@ -56,3 +56,16 @@
 .frieze__numbers .data, .frieze__numbers .ref-list { --line: var(--frame-line); color: var(--frame-ink); }
 .frieze__numbers table.data th { color: var(--frame-ink-soft); }
 .frame--band + .frame--foot { margin-top: 0; padding-top: 0; }
+
+/* The season ribbon, in the same dark band */
+.ribbon { max-width: 76rem; margin: var(--s8) auto 0; container-type: inline-size; }
+.ribbon__art--tall { display: none; max-width: 26rem; }
+@container (max-width: 44rem) {
+  .ribbon__art--wide { display: none; }
+  .ribbon__art--tall { display: block; }
+}
+.ribbon__svg { display: block; width: 100%; height: auto; }
+.ribbon__mark { stroke: var(--frame-accent); stroke-width: 1.5; fill: none; }
+.ribbon__tick { stroke: var(--frame-line); stroke-width: 1.5; fill: none; }
+.ribbon__label { fill: var(--frame-accent); font-family: var(--font-data); }
+.ribbon__year { fill: var(--frame-ink-soft); font-family: var(--font-data); }

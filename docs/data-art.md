@@ -126,6 +126,53 @@ same shape, because light leaves a muon at about 41° in ice.
   the only cue.
 - The numbers are saved in `theme/art/alert-frieze.json`.
 
+## Third piece: the season ribbon (4 December 2026)
+
+**What it is:** fourteen years of IceCube as one woven ribbon, below the frieze. Made by
+`scripts/make_season_ribbon.py`, which writes the images to `theme/art/` and the labelled
+SVG into `theme/specimen.html` between the `ribbon` markers.
+
+**How it's drawn:**
+
+| What you see | What it means |
+|---|---|
+| Along the ribbon | Time, 6 April 2008 to 23 May 2022, in 1,600 columns of about 3.2 days each |
+| The ribbon's width | How many strings were running: 40, 59, 79, then all 86 from May 2011. The ribbon widens as the detector was built |
+| Across the ribbon | Muon energy, from 10² to 10⁷ GeV, on a log scale |
+| Brightness | Events per day of detector running, in that column and energy band |
+
+- **Columns with no good running time are dark,** so a gap shows as a gap, not as quiet
+  sky.
+- **Running time is measured exactly.** It comes from the good-run lists, with each run
+  split across the columns it spans.
+
+**What it shows (from the data):**
+- **The detector grew:**
+  - 98 events a day with 40 strings (2008);
+  - 303 with 59;
+  - 326 with 79;
+  - about 355 to 360 a day once all 86 were running.
+- **The selection changed.** The first two seasons kept fewer, more energetic events.
+  Their median muon energy is about 10^4.9 GeV, against about 10^3.1 GeV from 2010 on. So
+  their weave sits higher and splits in two.
+- **What we looked for and left out:**
+  - The atmospheric muon rate is known to rise and fall with the Antarctic seasons. In
+    this selection there's no clean yearly wave. There's a December dip of about 8% in
+    both halves of the sky, which we can't explain. The caption claims neither.
+  - Most IC86 seasons overlap the next by 14 to 26 days in the published dates. They
+    share no runs. The ribbon simply adds each event at its own time, so nothing is
+    counted twice.
+
+**Accessibility and layout:**
+- The ribbon is drawn twice: wide for wide screens, and tall (time running down) for
+  phones. A container query swaps them.
+- Each SVG has a title and a description.
+- "The numbers behind the ribbon" gives a table and a list by season: strings, dates,
+  events, days running and events per day.
+- Labels reach at least 12.8px on screen.
+- Checked at 1440px and 320px.
+
 ## Next pieces (from the plan)
 
-- **The season ribbon:** 14 bands showing the detector growing from 40 strings to 86.
+- Data-art ideas still open: the detector as tilework (all 5,160 sensors from above), for
+  the explainer page.

@@ -21,7 +21,7 @@ sees comes from cosmic rays hitting our own air; only a few events come from dee
 | `docs/theme.md` | The "Light under the ice" theme: colours, type, layout, contrast results |
 | `docs/data-art.md` | How the data art is made, and what it does and doesn't show |
 | `theme/` | Tokens, base styles, ornaments, the data art, and `specimen.html`, which shows both themes |
-| `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py` |
+| `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py`, `make_season_ribbon.py` |
 | `tools/contrast.mjs` | Contrast check for every colour pairing, in both themes |
 
 ## The data art
@@ -30,6 +30,8 @@ sees comes from cosmic rays hitting our own air; only a few events come from dee
   as wide as its uncertainty.
 - **The alert frieze:** all 348 IceCat-1 alerts as cones of light. Each is filled up to its
   chance of coming from space.
+- **The season ribbon:** fourteen years as one woven ribbon. It widens as the detector grew
+  from 40 strings to 86.
 
 ## Run it
 
@@ -38,6 +40,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -I scripts/pull_data.py        # about 213 MB into data/raw/ (not in git)
 .venv/bin/python -I scripts/make_sky_art.py
 .venv/bin/python -I scripts/make_alert_frieze.py
+.venv/bin/python -I scripts/make_season_ribbon.py
 node tools/contrast.mjs
 ```
 
