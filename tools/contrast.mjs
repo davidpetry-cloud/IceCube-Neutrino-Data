@@ -73,6 +73,10 @@ PAIRS.push(["ink", "card-sunk", TEXT], ["ink-soft", "card-sunk", TEXT], ["frame-
 // One panel per step: "Keep this" and the Step 3 parts sit on --card-sunk inside a --card panel
 PAIRS.push(["aurora-text", "card-sunk", TEXT], ["cherenkov-text", "card-sunk", TEXT], ["link", "card-sunk", TEXT],
   ["aurora", "card-sunk", UI], ["edge", "card-sunk", UI]);
+// Catching a ghost: sensors, strings, bubbles and ticks on the ice column (--frame-bg-2); depth notes on the figure window;
+// the events strip (tracks in --ink, cascades as --cherenkov rings) and the feedback edges on cards
+PAIRS.push(["frame-cherenkov", "frame-bg-2", UI], ["frame-ink-soft", "frame-bg-2", UI], ["frame-accent", "frame-bg-2", UI],
+  ["frame-accent", "frame-bg", TEXT], ["ink", "card", UI]);
 // --frame-line is a faint guide (equator, year ticks), never the only cue: 1.5:1 keeps it quiet but visible
 
 const frame = block(":root {");

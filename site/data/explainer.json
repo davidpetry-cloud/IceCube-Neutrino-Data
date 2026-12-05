@@ -1,0 +1,50 @@
+{
+ "source": "IceCube HESE 12-year release, doi:10.7910/DVN/PZNO2T (CC0 1.0), data.tab",
+ "events": 164,
+ "first": "2010-06-04",
+ "last": "2022-08-01",
+ "shapes": {
+  "track": {
+   "events": 55,
+   "r50_median": 0.93,
+   "r50_min": 0.3,
+   "r50_max": 10.8,
+   "r90_median": 1.7,
+   "under_2deg": 41,
+   "ten_deg_or_more": 1,
+   "area50_median_sqdeg": 2.7
+  },
+  "cascade": {
+   "events": 109,
+   "r50_median": 10.24,
+   "r50_min": 2.34,
+   "r50_max": 45.6,
+   "r90_median": 18.6,
+   "under_2deg": 0,
+   "ten_deg_or_more": 55,
+   "area50_median_sqdeg": 328.4
+  }
+ },
+ "picks": {
+  "track": {
+   "id": 130,
+   "date": "2019-01-04",
+   "shape": "track",
+   "ra": 358.8,
+   "dec": -26.76,
+   "tev": 38.24,
+   "r50": 0.93,
+   "r90": 1.7
+  },
+  "cascade": {
+   "id": 176,
+   "date": "2022-07-28",
+   "shape": "cascade",
+   "ra": 209.18,
+   "dec": -36.9,
+   "tev": 54.08,
+   "r50": 10.24,
+   "r90": 18.44
+  }
+ }
+}

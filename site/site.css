@@ -153,6 +153,7 @@ dl.tally dd { margin: 0; font-weight: 700; }
 
 .sources { font-size: var(--fs-sm); }
 .sources li { margin-bottom: var(--s3); }
+.sources a { overflow-wrap: anywhere; }
 
 @media (prefers-reduced-motion: reduce) { .ruler::before { animation: none; } }
 @media print { .pick__result { display: block; } .ruler::before { animation: none; } }
@@ -301,3 +302,67 @@ dl.tally dd { margin: 0; font-weight: 700; }
 .why { list-style: none; padding: 0; margin: var(--s4) 0 var(--s6); display: grid; gap: var(--s4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .why li { max-width: none; margin: 0; padding: var(--s4) var(--s5); background: var(--card-sunk); border-radius: var(--r-lg); border-top: 3px solid var(--cherenkov); }
 .why strong { display: block; margin-bottom: var(--s2); color: var(--ink); font-size: var(--fs-md); }
+
+/* ---------- Catching a Ghost Under the Ice (site/ghost-under-the-ice.html) ---------- */
+/* Keys: every mark has its own shape as well as its colour */
+.sw-shape--aurora { fill: var(--frame-accent); }
+.sw-shape--lamp { fill: var(--frame-ink); }
+.sw-bubble { fill: none; stroke: var(--frame-ink-soft); stroke-width: 2; }
+.sw-hex { fill: none; stroke: var(--frame-accent); stroke-width: 2.5; }
+.sw--soft { stroke: var(--frame-ink-soft); }
+.sw--path { stroke: var(--frame-ink); stroke-dasharray: 2 6; }
+.sw-ring { fill: none; stroke: var(--frame-cherenkov); stroke-width: 2.5; stroke-dasharray: 4 3; }
+
+/* Step 2: the ice to scale, with what each depth means beside it (below it on a phone) */
+.depth { display: grid; gap: var(--s5) var(--s6); grid-template-columns: minmax(0, 18rem); justify-content: center; }
+@media (min-width: 48em) { .depth { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); align-items: start; } }
+.depth__svg { display: block; width: 100%; height: auto; }
+.depth__ice { fill: var(--frame-bg-2); }
+.depth__rock { fill: var(--frame-line); }
+.depth__dust { stroke: var(--frame-ink-soft); stroke-width: 1.5; }
+.depth__hatch { stroke: var(--frame-ink-soft); stroke-width: 2; }
+.depth__surface { stroke: var(--frame-ink); stroke-width: 3; }
+.depth__bubble { fill: none; stroke: var(--frame-ink-soft); stroke-width: 1.5; }
+.depth__string { stroke: var(--frame-ink-soft); stroke-width: 1.5; }
+.depth__dom { fill: var(--frame-cherenkov); }
+.depth__tick, .depth__bracket { fill: none; stroke: var(--frame-ink-soft); stroke-width: 2; }
+.depth__num { fill: var(--frame-ink); font: 600 20px var(--font-data); }
+.fig .depth__key { margin: 0; color: var(--frame-ink); font-size: var(--fs-base); }
+.depth__head { font-weight: 700; margin: 0 0 var(--s4); }
+.depth__list { list-style: none; padding: 0; margin: 0 0 var(--s5); display: grid; gap: var(--s3); }
+.depth__list li { margin: 0; padding-left: var(--s4); border-left: 3px solid var(--frame-line); max-width: none; }
+.depth__list .data { display: block; font-weight: 700; color: var(--frame-accent); }
+
+/* Step 4: name the shape; the answer shows for the choice made (all browsers with :has()) */
+.name-it__fig { max-width: 20rem; margin: var(--s3) auto var(--s5); }
+.name-it__pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--s2) var(--s4); }
+.name-it__fb { display: none; margin: var(--s4) 0 0; padding: var(--s3) var(--s4); background: var(--card-sunk); border-left: 4px solid var(--edge); border-radius: 0 var(--r-md) var(--r-md) 0; max-width: none; }
+.name-it:has(input[value="cascade"]:checked) .name-it__fb--yes { display: block; border-left-color: var(--aurora); }
+.name-it:has(input[value="track"]:checked) .name-it__fb--no,
+.name-it:has(input[value="double"]:checked) .name-it__fb--no { display: block; border-left-color: var(--edge); }
+@supports not selector(:has(*)) { .name-it__fb--yes { display: block; } }
+
+/* Step 5: send the telescope */
+.look--send .choice { align-items: flex-start; }
+.look--send .choice input { margin-top: 0.2em; }
+.look--send:has(input[value="track"]:checked) #send-track,
+.look--send:has(input[value="cascade"]:checked) #send-cascade { display: block; }
+.look--send:has(input:checked) .look__hint { display: none; }
+.strip-wrap { container-type: inline-size; }
+.strip-wrap .strip__dot { fill: var(--ink); }
+.strip__ring { fill: none; stroke: var(--cherenkov); stroke-width: 2.5; }
+@container (max-width: 30em) { .strip-wrap .strip { display: none; } }
+
+/* All 164 events: a table, stacked into short cards when it's narrow, so nothing scrolls sideways */
+.table-wrap { container-type: inline-size; }
+.events { border-collapse: collapse; width: 100%; font-size: var(--fs-sm); }
+.events caption { text-align: left; font-weight: 700; margin-bottom: var(--s3); }
+.events th, .events td { padding: var(--s2) var(--s3); border-bottom: 1px solid var(--line); text-align: left; }
+.events .num { text-align: right; font-family: var(--font-data); }
+@container (max-width: 34em) {
+  .events thead { display: none; }
+  .events tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s4); padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  .events td, .events .num { border: 0; padding: var(--s1) 0; text-align: left; }
+  .events td::before { content: attr(data-label) ": "; color: var(--ink-soft); font-family: var(--font-text); }
+}
+@media print { .look--send .look__result, .name-it__fb { display: block; } }
