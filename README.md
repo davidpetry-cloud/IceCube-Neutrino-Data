@@ -14,7 +14,7 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 
 **Status: public prototype.**
 - **Live (prototype):** https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/
-- What exists: a plan, a theme with self-hosted fonts, three pieces of data art, a drawing of the Cherenkov shockwave, the first lesson, "Real Sky or Shuffled Sky?", "A Neutrino's Journey", an animated explainer of where cosmic neutrinos start and how they reach the ice (with a to-scale moving picture of the muon's cone of light), and "The Alert Desk", a lesson on what an alert's chance of being made in deep space means, why those neutrinos matter, and one real alert followed in three parts. Every lesson step is one panel ending in a "Keep this" line, and every moving figure has a Pause button
+- What exists: a plan, a theme with self-hosted fonts, three pieces of data art, a drawing of the Cherenkov shockwave, the front door, "Catching a Ghost Under the Ice" (what a neutrino is, why ice, the grid of strings, and why tracks point when cascades don't, shown with IceCube's 164 high-energy starting events), the first lesson, "Real Sky or Shuffled Sky?", "A Neutrino's Journey", an animated explainer of where cosmic neutrinos start and how they reach the ice (with a to-scale moving picture of the muon's cone of light), and "The Alert Desk", a lesson on what an alert's chance of being made in deep space means, why those neutrinos matter, and one real alert followed in three parts. Every lesson step is one panel ending in a "Keep this" line, and every moving figure has a Pause button
 - This project is not affiliated with or endorsed by the IceCube Collaboration, the NSF or
   UW–Madison.
 - The data is IceCube's, released as CC0.
@@ -26,9 +26,10 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 | `docs/plan.md` | What IceCube publishes and under what terms (checked 4 December 2026), three project ideas, and open questions |
 | `docs/theme.md` | The "Light Under The Ice" theme: colours, type, layout, contrast results |
 | `docs/data-art.md` | How the data art is made, and what it does and doesn't show |
+| `docs/explainer-design.md`, `docs/journey-design.md`, `docs/idea-a-design.md`, `docs/idea-b-design.md` | Each lesson's design: objectives, steps, figures, checked sources and limits |
 | `theme/` | Tokens, base styles, self-hosted OFL fonts (`theme/fonts/`), ornaments, the data art, and `specimen.html`, which shows both themes |
-| `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py`, `make_season_ribbon.py`, `make_shockwave.py`, and one script per lesson: `make_idea_a.py`, `make_journey.py`, `make_idea_b.py` |
-| `site/` | The three lessons, their figures (`site/art/`, each moving figure with a `-still` twin), `figure-pause.js` and `alert-desk.js` |
+| `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py`, `make_season_ribbon.py`, `make_shockwave.py`, and one script per lesson: `make_explainer.py`, `make_idea_a.py`, `make_journey.py`, `make_idea_b.py` |
+| `site/` | The four lessons, their figures (`site/art/`, each moving figure with a `-still` twin), `figure-pause.js` and `alert-desk.js` |
 | `tools/contrast.mjs` | Contrast check for every colour pairing, in both themes |
 
 ## The data art
@@ -48,6 +49,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -I scripts/make_sky_art.py
 .venv/bin/python -I scripts/make_alert_frieze.py
 .venv/bin/python -I scripts/make_season_ribbon.py
+.venv/bin/python -I scripts/make_explainer.py   # needs data/raw/HESE-12/data.tab (doi:10.7910/DVN/PZNO2T, CC0)
 node tools/contrast.mjs
 ```
 
@@ -59,5 +61,5 @@ Serve `theme/` over http to view `specimen.html` (CSS masks don't load from `fil
 |---|---|---|
 | Code | MIT | [LICENSE](LICENSE) |
 | Words and drawings | CC BY 4.0 | [LICENSE-CONTENT.md](LICENSE-CONTENT.md) |
-| IceCube's data | CC0 1.0 | [NOTICE.md](NOTICE.md) |
+| IceCube's data (IceTracks-DR2, IceCat-1, HESE 12-year) | CC0 1.0 | [NOTICE.md](NOTICE.md) |
 | Three photos in `site/photos/` | IceCube's gallery terms: noncommercial, with credit | [NOTICE.md](NOTICE.md) |

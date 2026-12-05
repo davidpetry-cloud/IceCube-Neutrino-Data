@@ -21,6 +21,16 @@ IceCube's own terms (below).
 - **IceCat-1:** IceCube Collaboration (R. Abbasi et al.), *IceCat-1: The IceCube Event
   Catalog of Alert Tracks*, ApJS 269, 25 (2023), arXiv:2304.01174.
   - Data: https://doi.org/10.7910/DVN/SCRUCD (version 4.0).
+- **HESE 12-year release:** IceCube Collaboration, *IceCube HESE 12-year data release*,
+  with directions from T. Yuan and D. Chirkin, ICRC2023 (PoS 1030), arXiv:2307.13878.
+  - Data: https://doi.org/10.7910/DVN/PZNO2T (version 2), file `data.tab` only, saved by
+    hand into `data/raw/HESE-12/` on 5 December 2026. The record is CC0 1.0. The release
+    also ships an LGPL-3 `LICENSE` file, most likely for its fitting script, which this
+    project doesn't use.
+- **FB8 code (MIT):** the order and meaning of each HESE event's eight direction numbers
+  were read from https://github.com/tianluyuan/sphere (MIT, (c) 2019 Tianlu Yuan and
+  2021 Eric Daniël Fraenkel). `scripts/make_explainer.py` reimplements the density in its
+  own code; no code from that package is copied here.
 
 The exact versions and file checksums used are recorded in `data/raw/SOURCES.json` when
 `scripts/pull_data.py` runs.
