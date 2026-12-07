@@ -4,6 +4,14 @@
 - Code: MIT License ([LICENSE](LICENSE)).
 - Words and drawings: CC BY 4.0 ([LICENSE-CONTENT.md](LICENSE-CONTENT.md)).
 
+## Thanks
+
+**The spark.** This project began with an episode-sized nudge from **Neil deGrasse Tyson**
+and **Chuck Nice** (known around here as Chuck NiceCube) on *StarTalk*. They make the
+universe so much fun to talk about that I went looking for ghost particles under the
+South Pole. Thank you both for the inspiration. *StarTalk* isn't affiliated with or
+endorsing this project: the curiosity is theirs, the mistakes are mine.
+
 ## Not affiliated
 
 This project is not affiliated with or endorsed by the IceCube Collaboration, the IceCube
