@@ -1,5 +1,8 @@
 // Pause and play a moving figure: swaps its picture for the last frame, drawn still, and back.
 // Moving content that lasts more than five seconds needs a way to stop it (WCAG 2.2.2).
+// Each button's name says which picture it stops ("Pause the black-hole picture"), so a
+// screen reader doesn't read out a row of identical "Pause" buttons (WCAG 2.4.6). The name
+// starts with the visible word, so speech control still finds it (WCAG 2.5.3).
 // It stores nothing. With reduced motion, the figure is already still and the button stays hidden.
 document.addEventListener("DOMContentLoaded", () => {
   for (const fig of document.querySelectorAll(".fig--motion")) {
@@ -8,13 +11,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!img || !button) continue;
     const moving = img.getAttribute("src");
     const still = img.dataset.still;
+    const what = button.dataset.what;
+    const name = () => { if (what) button.setAttribute("aria-label", `${button.textContent} ${what}`); };
     let plays = 0;
     button.hidden = false;
+    name();
     button.addEventListener("click", () => {
       const paused = button.textContent === "Play";
       // a fresh address each time, so the animation starts again from the beginning
       img.src = paused ? `${moving}#play${++plays}` : still;
       button.textContent = paused ? "Pause" : "Play";
+      name();
     });
   }
 });
