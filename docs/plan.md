@@ -357,17 +357,13 @@ in the same habit: **one event is a probability, not a fact.**
    headers: real data, made by hand, labeled "made from IceCube's public events." It stays
    out of the reading areas.
 
-**What the connectors in this session could add:**
+**Outside tools (design apps, image generators, calculators):** fine for drafts, layouts,
+mood boards and checking facts, never for the published site itself, which stays
+self-hosted. Generated images are for mood boards only: never anything that looks like data
+or a real photo of the detector, which could mislead (and real photos need IceCube's
+permission).
 
-| Tool | Use it for | Don't use it for |
-|---|---|---|
-| Figma | Laying out screens and the theme, and handing designs to code | — |
-| Canva or Adobe Express | Posters, social cards, a printable classroom handout | The site itself (keep it self-hosted) |
-| Adobe Firefly or other generated images | Mood boards only | Anything that looks like data or a real photo of the detector. It could mislead, and real photos would need IceCube's permission |
-| Wolfram Alpha | Checking coordinates, unit conversions and astronomy facts while writing | — |
-| The `algorithmic-art` skill | Building the data-art frames from the real event file | — |
-
-**No connector is needed for the best look.** That comes from hand-built SVG and a theme of
+**No outside tool is needed for the best look.** That comes from hand-built SVG and a theme of
 our own. That theme is in `docs/theme.md`.
 
 ## Questions for David
