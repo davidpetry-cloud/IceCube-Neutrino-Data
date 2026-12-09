@@ -14,6 +14,7 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 
 **Status: public prototype.**
 - **Live (prototype):** https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/
+- **En español:** https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/es/ (every page, in neutral Latin American Spanish)
 - What exists: a plan, a theme with self-hosted fonts, three pieces of data art, a drawing of the Cherenkov shockwave, the front door, "Catching a Ghost Under the Ice" (what a neutrino is, why ice, the grid of strings, and why tracks point when cascades don't, shown with IceCube's 164 high-energy starting events), the first lesson, "Real Sky or Shuffled Sky?", "A Neutrino's Journey", an animated explainer of where cosmic neutrinos start and how they reach the ice (with a to-scale moving picture of the muon's cone of light), and "The Alert Desk", a lesson on what an alert's chance of being made in deep space means, why those neutrinos matter, and one real alert followed in three parts. Every lesson step is one panel ending in a "Keep this" line, and every moving figure has a Pause button
 - This project is not affiliated with or endorsed by the IceCube Collaboration, the NSF or
   UW–Madison.
@@ -30,7 +31,8 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 | `theme/` | Tokens, base styles, self-hosted OFL fonts (`theme/fonts/`), ornaments, the data art, and `specimen.html`, which shows both themes |
 | `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py`, `make_season_ribbon.py`, `make_shockwave.py`, and one script per lesson: `make_explainer.py`, `make_idea_a.py`, `make_journey.py`, `make_idea_b.py` |
 | `site/for-teachers.html`, `site/student-handout.html` | The teacher pack: a two-period plan for ages 15 to 18 with standards, timings and answer keys, and a printable student handout |
-| `site/` | The four lessons, their figures (`site/art/`, each moving figure with a `-still` twin), `figure-pause.js` and `alert-desk.js` |
+| `site/` | The four lessons, their figures (`site/art/`, each moving figure with a `-still` twin), `figure-pause.js`, `choice-announce.js` and `alert-desk.js` (each reads its words from the page's `lang`, in English or Spanish) |
+| `es/` | The Spanish site: the front door (`es/index.html`) and the six pages of `site/` (`es/site/`), in Spanish. The theme specimen stays in English. They share the English pages' styles, scripts, fonts and art. The generator scripts write their blocks in both languages |
 | `tools/contrast.mjs` | Contrast check for every colour pairing, in both themes |
 
 ## The data art
@@ -55,6 +57,9 @@ node tools/contrast.mjs
 ```
 
 Serve `theme/` over http to view `specimen.html` (CSS masks don't load from `file://`).
+
+The generator scripts fill both `site/…` and `es/site/…`, so a rebuild keeps the Spanish. When you change
+an English sentence in a page or script, change its Spanish twin too.
 
 ## Licenses
 

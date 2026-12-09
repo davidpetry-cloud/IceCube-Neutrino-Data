@@ -3,7 +3,8 @@
 Reads data/raw/IceTracks-DR2/events/*.csv (run scripts/pull_data.py first). Writes:
   - site/art/score-*.webp: the real sky and three shuffled skies, drawn the same way;
   - site/data/idea-a.json: every number the page quotes, with the seed;
-  - the generated blocks in site/real-or-shuffled.html, between the quiz and look markers.
+  - the generated blocks in site/real-or-shuffled.html, between the quiz and look markers,
+    and the same blocks in Spanish in es/site/real-or-shuffled.html (write_blocks_es).
 
 The method, in plain words:
   - A "patch" is a piece of sky 2 degrees tall and 2 degrees wide (box: +-1 deg in declination,
@@ -31,6 +32,7 @@ CACHE = ROOT / "data" / "raw" / "events-cache.npz"      # gitignored with the ra
 SITE = ROOT / "site"
 ART = SITE / "art"
 PAGE = SITE / "real-or-shuffled.html"
+PAGE_ES = ROOT / "es" / "site" / "real-or-shuffled.html"
 SEED = 20261204
 N_NAMED = 1000          # shuffles for the named places
 N_ANY = 100             # shuffles for "anywhere" (each needs a whole-sky map)
@@ -45,9 +47,11 @@ NRA = int(round(360 / S))
 
 PLACES = [
     {"key": "ngc1068", "name": "NGC 1068", "ra": 40.67, "dec": -0.01,
-     "what": "a nearby active galaxy. IceCube reported evidence of neutrinos from it in 2022"},
+     "what": "a nearby active galaxy. IceCube reported evidence of neutrinos from it in 2022",
+     "what_es": "una galaxia activa cercana. En 2022, IceCube informó evidencia de neutrinos que vienen de ella"},
     {"key": "txs0506", "name": "TXS 0506+056", "ra": 77.36, "dec": 5.69,
-     "what": "a distant active galaxy. An IceCube alert in 2017 pointed telescopes to it"},
+     "what": "a distant active galaxy. An IceCube alert in 2017 pointed telescopes to it",
+     "what_es": "una galaxia activa lejana. En 2017, una alerta de IceCube dirigió los telescopios hacia ella"},
 ]
 
 # The map's colour ramp, from the frame's night to lamplight (sRGB of theme tokens)
@@ -152,7 +156,7 @@ def draw(score, name, px):
         png.unlink()
 
 
-def strip_svg(values, real, ident, title, desc, lo, hi, step, ticks, real_label, extra=None):
+def strip_svg(values, real, ident, title, desc, lo, hi, step, ticks, real_label, extra=None, tick=lambda t: f"{t:g}"):
     """A dot strip: one dot per shuffled sky, stacked by value; the real sky as a line."""
     width, font, r = 640, 22, 3.4
     left, right = 24, width - 24
@@ -173,7 +177,7 @@ def strip_svg(values, real, ident, title, desc, lo, hi, step, ticks, real_label,
          f'<path class="strip__axis" d="M{left} {base:.1f}H{right}"/>']
     for t in ticks:
         p.append(f'<path class="strip__tick" d="M{X(t):.1f} {base:.1f}v8"/>')
-        p.append(f'<text class="strip__label" x="{X(t):.1f}" y="{base + 8 + font:.1f}" font-size="{font}" text-anchor="middle">{t:g}</text>')
+        p.append(f'<text class="strip__label" x="{X(t):.1f}" y="{base + 8 + font:.1f}" font-size="{font}" text-anchor="middle">{tick(t)}</text>')
     for x, n in dots:
         p.append(f'<circle class="strip__dot" cx="{x:.1f}" cy="{base - r - 2 - n * gap:.1f}" r="{r}"/>')
     if extra:
@@ -191,6 +195,16 @@ def strip_svg(values, real, ident, title, desc, lo, hi, step, ticks, real_label,
 
 def fmt(n):
     return f"{n:,}"
+
+
+def fmt_es(n):
+    """Spanish style: a period between thousands (1.643.355)."""
+    return f"{n:,}".replace(",", ".")
+
+
+def dec_es(x, d=1):
+    """Spanish style: a decimal comma (4,8)."""
+    return f"{x:.{d}f}".replace(".", ",")
 
 
 def main():
@@ -395,6 +409,161 @@ def write_blocks(st):
         if k != 1:
             raise SystemExit(f"{name} markers not found exactly once in {PAGE.name}")
     PAGE.write_text(page)
+    write_blocks_es(st)
+
+
+def write_blocks_es(st):
+    """The same two blocks in Spanish, for es/site/real-or-shuffled.html. Keep this in step with
+    write_blocks above: same structure and numbers, Spanish words and number style, and picture
+    paths that reach back up to site/art/."""
+    art = "../../site/art"
+    slots = []
+    order = iter(range(1, QUIZ_SEEDS + 1))
+    for k in range(QUIZ_SEEDS + 1):
+        slots.append("real" if k == REAL_SLOT else f"shuffled-{next(order)}")
+    alt = ("Un mapa de todo el cielo con los eventos de IceTracks-DR2. Cada zona tiene un color según cuántos "
+           "eventos tiene, frente al promedio de su franja de cielo: más oscuro tiene menos, más brillante tiene más.")
+    cards = []
+    for k, name in enumerate(slots):
+        L = "ABCD"[k]
+        cards.append(f'''      <figure class="quiz__sky">
+        <picture><source media="(min-width: 60em)" srcset="{art}/score-{name}-1600.webp"><img src="{art}/score-{name}-800.webp" width="800" height="400" alt="Cielo {L}. {alt}"></picture>
+        <figcaption>Cielo {L}</figcaption>
+      </figure>''')
+    radios = "\n".join(
+        f'        <label class="choice"><input type="radio" name="quiz" value="{L}"> El cielo {L} es el real</label>' for L in "ABCD")
+    real = st["real_slot"]
+    rest = [L for L in "ABCD" if L != real]
+    others = ", ".join(rest[:-1]) + " y " + rest[-1]
+    quiz = f'''<!-- quiz:start (generated by scripts/make_idea_a.py; edit the script, not this block) -->
+    <div class="quiz__grid">
+{chr(10).join(cards)}
+    </div>
+    <fieldset class="quiz__pick">
+      <legend>¿Cuál es el cielo real?</legend>
+{radios}
+    </fieldset>
+    <details class="reveal">
+      <summary>Mostrar la respuesta</summary>
+      <div class="reveal__body">
+        <p><strong>El cielo {real} es el cielo real.</strong> Los cielos {others} son los mismos {fmt_es(st["events"])} eventos, cada uno movido al azar a un lugar nuevo alrededor del cielo.</p>
+        <p>Si acertaste, fue suerte: una probabilidad entre cuatro. Nadie puede distinguirlos a simple vista. Todo cielo tiene zonas brillantes, y en los cielos {others} cada una de ellas es puro azar.</p>
+      </div>
+    </details>
+<!-- quiz:end -->'''
+
+    ngc, txs = st["named"]
+    an = st["anywhere"]
+    hot = st["hot"]
+    what_es = {pl["key"]: pl["what_es"] for pl in PLACES}
+    N = fmt_es(N_NAMED)
+
+    def named_block(pl):
+        lo = 10 * np.floor(min(pl["min"], pl["real"]) / 10) - 10
+        hi = 10 * np.ceil(max(pl["max"], pl["real"]) / 10) + 10
+        span = hi - lo
+        tstep = 20 if span <= 160 else 40
+        ticks = list(np.arange(np.ceil(lo / tstep) * tstep, hi + 1, tstep))
+        title = f"{pl['name']}: el conteo real frente a {N} cielos barajados"
+        desc = (f"Cada punto es el conteo de un cielo barajado en la zona alrededor de {pl['name']}. Van de "
+                f"{pl['min']} a {pl['max']}, unos {pl['mean']:.0f} en promedio. El cielo real tiene {pl['real']}. "
+                f"{pl['at_or_above']} de {N} cielos barajados lo alcanzan.")
+        svg = strip_svg(pl["shuffled"], pl["real"], f"s-{pl['key']}", title, desc, lo, hi, 1, ticks,
+                        f"Cielo real: {pl['real']}")
+        if pl["at_or_above"] == 0:
+            verdict = (f"<strong>Ninguno de los {N} cielos barajados alcanzó el conteo real.</strong> "
+                       f"El azar por sí solo produjo aquí un conteo así de alto menos de 1 vez en {N}.")
+        else:
+            verdict = (f"<strong>{pl['at_or_above']} de los {N} cielos barajados alcanzaron el conteo real,</strong> "
+                       f"más o menos 1 de cada {max(1, round(N_NAMED / pl['at_or_above']))}. Aquí, el azar produce un conteo así con bastante frecuencia.")
+        return f'''      <div class="look__result" id="look-{pl['key']}">
+        <h3>{pl['name']}</h3>
+        <p class="look__what">{pl['name']} es {what_es[pl['key']]}.</p>
+        <figure class="strip">
+{svg}
+          <figcaption>Cada punto es un cielo barajado: cuántos eventos puso en la zona alrededor de {pl['name']}. La línea es el cielo real.</figcaption>
+        </figure>
+        <dl class="tally">
+          <div><dt>Cielo real</dt><dd class="num">{pl['real']} eventos</dd></div>
+          <div><dt>Cielos barajados, promedio</dt><dd class="num">{pl['mean']:.0f} eventos</dd></div>
+          <div><dt>Cielos barajados, del más bajo al más alto</dt><dd class="num">de {pl['min']} a {pl['max']}</dd></div>
+          <div><dt>Cielos barajados que igualan o superan el conteo real</dt><dd class="num">{pl['at_or_above']} de {N}</dd></div>
+        </dl>
+        <p>{verdict}</p>
+      </div>'''
+
+    lo, hi = 3.0, 6.0
+    any_title = f"La zona más brillante del cielo real frente a la zona más brillante de {an['n']} cielos barajados"
+    any_desc = (f"Cada punto es la zona más brillante de un cielo barajado, con puntuaciones de {dec_es(an['min'])} a {dec_es(an['max'])}. "
+                f"La zona más brillante del cielo real puntúa {dec_es(an['real'])}, en medio del montón: "
+                f"{an['at_or_above_real']} de {an['n']} cielos barajados tienen una más brillante. "
+                f"La zona de NGC 1068 puntúa {dec_es(ngc['score'])}, y todos los cielos barajados tienen una zona más brillante que esa.")
+    any_svg = strip_svg(an["shuffled"], an["real"], "s-any", any_title, any_desc, lo, hi, 0.05,
+                        [3, 3.5, 4, 4.5, 5, 5.5, 6], f"Cielo real: {dec_es(an['real'])}",
+                        extra=(ngc["score"], f"NGC 1068: {dec_es(ngc['score'])}"),
+                        tick=lambda t: f"{t:g}".replace(".", ","))
+    share = an["at_or_above_real"] / an["n"]
+    if share >= 0.2:
+        any_verdict = (f"<strong>La zona más brillante del cielo real no tiene nada de especial.</strong> {an['at_or_above_real']} de los "
+                       f"{an['n']} cielos barajados tienen una al menos igual de brillante, aunque en ellos no hay nada allá afuera.")
+    else:
+        any_verdict = (f"<strong>La zona más brillante del cielo real supera lo que logra la mayoría de los cielos barajados.</strong> "
+                       f"Solo {an['at_or_above_real']} de {an['n']} la alcanzan. Aun así, no se conoce ninguna fuente allí.")
+    if an["at_or_above_ngc"] == an["n"]:
+        any_verdict += (" Y todos los cielos barajados tienen una zona más brillante que la de NGC 1068. "
+                        "Buscando en todas partes, nunca habrías elegido NGC 1068.")
+    else:
+        any_verdict += (f" {an['at_or_above_ngc']} de {an['n']} cielos barajados tienen una zona más brillante que la de NGC 1068.")
+    hx, hy = hammer_xy(np.array([hot["ra"], ngc["ra"], txs["ra"]]), np.array([hot["dec"], ngc["dec"], txs["dec"]]), 800)
+    marks = [("hot", "3", hx[0], hy[0]), ("ngc", "1", hx[1], hy[1]), ("txs", "2", hx[2], hy[2])]
+    mark_svg = "\n".join(
+        f'<g class="mark mark--{k}"><circle cx="{x:.1f}" cy="{y:.1f}" r="13"/>'
+        f'<text x="{x:.1f}" y="{y - 26:.1f}" font-size="40" text-anchor="middle">{t}</text></g>' for k, t, x, y in marks)
+    look = f'''<!-- look:start (generated by scripts/make_idea_a.py; edit the script, not this block) -->
+    <figure class="marked">
+      <svg class="marked__svg" viewBox="0 0 800 400" role="img" aria-labelledby="m-t m-d" focusable="false">
+        <title id="m-t">El cielo real, con tres lugares marcados</title>
+        <desc id="m-d">El mismo mapa que el cielo {st['real_slot']}. La marca 1 es NGC 1068, justo debajo de la línea del medio, a la izquierda del centro. La marca 2 es TXS 0506+056, un poco por encima de la línea del medio y más a la izquierda. La marca 3 es la zona más brillante del cielo real, alto en el cielo del norte, donde no se conoce ninguna fuente.</desc>
+        <image href="{art}/score-real-800.webp" width="800" height="400"/>
+{mark_svg}
+      </svg>
+      <figcaption>El cielo real (cielo {st['real_slot']}). <span class="key">1</span> NGC 1068. <span class="key">2</span> TXS 0506+056. <span class="key">3</span> La zona más brillante de todo el mapa, a declinación +{hot['dec']:.0f}°, donde no se conoce ninguna fuente.</figcaption>
+    </figure>
+
+    <fieldset class="look__pick" data-announce="look-">
+      <legend>Elige dónde mirar, antes de ver los números</legend>
+      <label class="choice"><input type="radio" name="look" value="ngc1068"> 1 · NGC 1068, nombrada de antemano</label>
+      <label class="choice"><input type="radio" name="look" value="txs0506"> 2 · TXS 0506+056, nombrada de antemano</label>
+      <label class="choice"><input type="radio" name="look" value="any"> 3 · En cualquier parte: muéstrame la zona más brillante</label>
+    </fieldset>
+    <p class="look__hint">Tu resultado aparece abajo. Puedes probar las tres.</p>
+
+    <div class="look__results">
+{named_block(ngc)}
+{named_block(txs)}
+      <div class="look__result" id="look-any">
+        <h3>En cualquier parte del cielo</h3>
+        <p class="look__what">Buscar en todas partes significa revisar unas {fmt_es(st['patches_about'])} zonas y quedarse con la más brillante. Su puntuación dice cuánto supera el promedio de su franja, medido en pasos del vaivén habitual del azar.</p>
+        <figure class="strip">
+{any_svg}
+          <figcaption>Cada punto es la zona más brillante de un cielo barajado. La línea continua es la zona más brillante del cielo real; la línea discontinua es la zona de NGC 1068.</figcaption>
+        </figure>
+        <dl class="tally">
+          <div><dt>Zona más brillante del cielo real</dt><dd class="num">puntuación {dec_es(an['real'])}</dd></div>
+          <div><dt>Zonas más brillantes de los cielos barajados</dt><dd class="num">de {dec_es(an['min'])} a {dec_es(an['max'])}</dd></div>
+          <div><dt>Cielos barajados con una zona más brillante que la del cielo real</dt><dd class="num">{an['at_or_above_real']} de {an['n']}</dd></div>
+          <div><dt>Cielos barajados con una zona más brillante que la de NGC 1068 ({dec_es(ngc['score'])})</dt><dd class="num">{an['at_or_above_ngc']} de {an['n']}</dd></div>
+        </dl>
+        <p>{any_verdict}</p>
+      </div>
+    </div>
+<!-- look:end -->'''
+    page = PAGE_ES.read_text()
+    for name, block in (("quiz", quiz), ("look", look)):
+        page, k = re.subn(rf"<!-- {name}:start.*?<!-- {name}:end -->", lambda _: block, page, flags=re.S)
+        if k != 1:
+            raise SystemExit(f"{name} markers not found exactly once in {PAGE_ES.name}")
+    PAGE_ES.write_text(page)
 
 
 if __name__ == "__main__":
