@@ -30,8 +30,9 @@
       const n = picked.length;
       count.textContent = `You've picked ${n} of ${LIMIT}.`;
       if (n === 0) {
-        sum.textContent = "—";
-        all.textContent = "—";
+        // words, not a dash: a screen reader may read "—" aloud as "em dash"
+        sum.textContent = "None yet";
+        all.textContent = "None yet";
         say.textContent = `Pick ${LIMIT} alerts to see your total.`;
         return;
       }
