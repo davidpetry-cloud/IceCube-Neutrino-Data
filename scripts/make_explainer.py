@@ -491,7 +491,7 @@ def strip_block(ev):
 def table_block(ev):
     rows = []
     for e in sorted(ev, key=lambda e: e["date"]):
-        rows.append(f'<tr><td data-label="Event">{e["id"]}</td><td data-label="Date">{e["date"]}</td>'
+        rows.append(f'<tr><th scope="row" data-label="Event">{e["id"]}</th><td data-label="Date">{e["date"]}</td>'
                     f'<td data-label="Shape">{"Track" if e["shape"] == "track" else "Cascade"}</td>'
                     f'<td class="num" data-label="Half-chance radius">{e["r50"]:.1f}°</td>'
                     f'<td class="num" data-label="Nine-in-ten radius">{e["r90"]:.1f}°</td>'

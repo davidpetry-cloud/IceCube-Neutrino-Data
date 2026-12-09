@@ -361,7 +361,7 @@ def write_blocks(st):
       <figcaption>The real sky (Sky {st['real_slot']}). <span class="key">1</span> NGC 1068. <span class="key">2</span> TXS 0506+056. <span class="key">3</span> The brightest patch on the whole map, at Dec +{hot['dec']:.0f}°, where no source is known.</figcaption>
     </figure>
 
-    <fieldset class="look__pick">
+    <fieldset class="look__pick" data-announce="look-">
       <legend>Choose where to look, before you see the numbers</legend>
       <label class="choice"><input type="radio" name="look" value="ngc1068"> 1 · NGC 1068, named in advance</label>
       <label class="choice"><input type="radio" name="look" value="txs0506"> 2 · TXS 0506+056, named in advance</label>
