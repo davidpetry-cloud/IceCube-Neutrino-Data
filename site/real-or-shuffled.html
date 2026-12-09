@@ -7,6 +7,7 @@
 <title>Real Sky or Shuffled Sky? · IceCube's public data (prototype)</title>
 <meta name="description" content="Four maps of IceCube's 1.6 million neutrino events. One is real. Can you tell? A short lesson on chance, background and where you choose to look.">
 <script src="theme.js"></script>
+<script src="choice-announce.js" defer></script>
 <link rel="stylesheet" href="../theme/fonts.css">
 <link rel="stylesheet" href="../theme/tokens.css">
 <link rel="stylesheet" href="../theme/base.css">
@@ -101,7 +102,7 @@
       <figcaption>The real sky (Sky C). <span class="key">1</span> NGC 1068. <span class="key">2</span> TXS 0506+056. <span class="key">3</span> The brightest patch on the whole map, at Dec +41°, where no source is known.</figcaption>
     </figure>
 
-    <fieldset class="look__pick">
+    <fieldset class="look__pick" data-announce="look-">
       <legend>Choose where to look, before you see the numbers</legend>
       <label class="choice"><input type="radio" name="look" value="ngc1068"> 1 · NGC 1068, named in advance</label>
       <label class="choice"><input type="radio" name="look" value="txs0506"> 2 · TXS 0506+056, named in advance</label>
