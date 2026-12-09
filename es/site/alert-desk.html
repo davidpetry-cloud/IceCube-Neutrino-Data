@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Saltar a la lección</a>
-<header class="frame">
+<header class="frame" id="top">
   <div class="frame__inner">
     <div class="frame__bar">
       <p class="eyebrow">Prototipo · Datos públicos de IceCube</p>
@@ -27,6 +27,7 @@
         <button class="btn btn--frame" id="theme-toggle" type="button" aria-pressed="false" hidden>Tema oscuro</button>
       </div>
     </div>
+    <nav class="crumbs" aria-label="Ruta de navegación"><a href="../index.html">Inicio</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Lección 4 de 4</span></nav>
     <h1>La mesa de alertas</h1>
     <p class="lede">Cuando IceCube atrapa un neutrino que podría venir del espacio profundo, avisa a telescopios de todo el mundo en cuestión de minutos. Cada alerta trae una probabilidad de que el neutrino se haya originado en el espacio profundo. Esos son los que vale la pena perseguir, porque apuntan de vuelta a donde nacieron. ¿Qué te dice de verdad esa probabilidad?</p>
     <p class="disclaimer">Sin afiliación ni respaldo de la Colaboración IceCube, la NSF ni la Universidad de Wisconsin–Madison. Datos: IceCat-1, publicados por IceCube como CC0.</p>
@@ -193,7 +194,7 @@
         <div><dt>Probabilidad de que las cuatro se hayan originado en el espacio profundo</dt><dd id="tally-all">Ninguna todavía</dd></div>
       </dl>
       <p id="tally-say" aria-live="polite">Elige cuatro alertas para ver tu total.</p>
-      <button class="btn" type="button" id="desk-reset">Empezar de nuevo</button>
+      <button class="btn btn--quiet" type="button" id="desk-reset">Empezar de nuevo</button>
     </div>
     <p class="nojs" id="desk-nojs">Para ver tu total, suma las probabilidades de tus cuatro tarjetas. Esa suma es cuántas de ellas puedes esperar que se hayan originado en el espacio profundo.</p>
     <details class="reveal">
@@ -384,6 +385,14 @@
     </ul>
   </section>
 </main>
+<nav class="pager" aria-label="Lecciones">
+  <p class="pager__where">Lección 4 de 4</p>
+  <ul class="pager__list">
+    <li class="pager__prev"><a href="real-or-shuffled.html" rel="prev"><span class="pager__dir"><span aria-hidden="true">← </span>Lección anterior</span> <span class="pager__title">¿Cielo real o cielo barajado?</span></a></li>
+    <li class="pager__done"><p>Esas son las cuatro lecciones. ¡Buena atrapada!</p></li>
+  </ul>
+  <ul class="pager__more"><li><a href="#top">Volver arriba<span aria-hidden="true"> ↑</span></a></li><li><a href="../index.html">Todas las lecciones</a></li><li><a href="for-teachers.html">Para docentes</a></li></ul>
+</nav>
 <footer class="frame frame--foot">
   <div class="frame__inner">
     <p><strong>Datos:</strong> Colaboración IceCube, IceCat-1, alertas de 2011 a 2023 (<a href="https://doi.org/10.7910/DVN/SCRUCD">doi:10.7910/DVN/SCRUCD</a>), CC0 1.0. Las tarjetas, sumas y grupos los hizo este proyecto a partir de ellos, no IceCube. Los números están en <a href="../../site/data/idea-b.json">idea-b.json</a>.</p>

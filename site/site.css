@@ -391,3 +391,29 @@ dl.tally dd { margin: 0; font-weight: 700; }
 @media print {
   .frame :is(p, h1, a, strong, em, cite, .eyebrow, .lede, .disclaimer) { color: #000; }
 }
+
+/* Way-finding: a Home breadcrumb in the header, and a Previous / Next lesson bar with
+   Back to top at the end of each page. Plain links: they work without JavaScript. */
+.frame .crumbs { margin: 0 0 var(--s3); font-size: var(--fs-sm); color: var(--frame-ink-soft); }
+.crumbs a { display: inline-block; padding: var(--s2) 0; }
+.crumbs__sep { margin: 0 var(--s2); }
+.pager { max-width: 60rem; margin: var(--s8) auto 0; padding: 0 clamp(var(--s4), 4vw, var(--s6)); }
+.pager__where { margin: 0 0 var(--s3); font-size: var(--fs-sm); font-weight: 700; color: var(--ink-soft); }
+.pager__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+@media (min-width: 40em) { .pager__list { grid-template-columns: 1fr 1fr; } .pager__next, .pager__done { grid-column: 2; } .pager__next a, .pager__done { text-align: right; } }
+.pager__list a, .pager__done {
+  display: flex; flex-direction: column; gap: var(--s1); height: 100%; box-sizing: border-box;
+  padding: var(--s4) var(--s5); background: var(--card); border: 1.5px solid var(--edge);
+  border-radius: var(--r-lg); box-shadow: var(--lift); text-decoration: none;
+}
+.pager__list a:hover { box-shadow: var(--lift-hi); border-color: var(--cherenkov); }
+.pager__next a { border-top: 6px solid var(--cherenkov); }
+.pager__done { background: transparent; border-style: dashed; box-shadow: none; }
+.pager__prev a { border-top: 6px solid var(--edge); }
+.pager__done p { margin: auto 0; color: var(--ink); }
+.pager__dir { font-size: var(--fs-sm); color: var(--ink-soft); }
+.pager__title { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-lg); line-height: 1.2; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.pager__list a:hover .pager__title { text-decoration-thickness: 2px; }
+.pager__more { list-style: none; margin: var(--s5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
+.pager__more a { display: inline-block; padding: var(--s2) 0; }
+@media print { .crumbs, .pager { display: none; } }
