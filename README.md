@@ -29,6 +29,7 @@ collaboration of about 450 scientists at 58 institutions in 14 countries. See
 | `docs/explainer-design.md`, `docs/journey-design.md`, `docs/idea-a-design.md`, `docs/idea-b-design.md` | Each lesson's design: objectives, steps, figures, checked sources and limits |
 | `theme/` | Tokens, base styles, self-hosted OFL fonts (`theme/fonts/`), ornaments, the data art, and `specimen.html`, which shows both themes |
 | `scripts/` | `pull_data.py` (downloads the CC0 data, checks checksums), `make_sky_art.py`, `make_alert_frieze.py`, `make_season_ribbon.py`, `make_shockwave.py`, and one script per lesson: `make_explainer.py`, `make_idea_a.py`, `make_journey.py`, `make_idea_b.py` |
+| `site/for-teachers.html`, `site/student-handout.html` | The teacher pack: a two-period plan for ages 15 to 18 with standards, timings and answer keys, and a printable student handout |
 | `site/` | The four lessons, their figures (`site/art/`, each moving figure with a `-still` twin), `figure-pause.js` and `alert-desk.js` |
 | `tools/contrast.mjs` | Contrast check for every colour pairing, in both themes |
 
