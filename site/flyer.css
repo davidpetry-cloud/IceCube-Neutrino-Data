@@ -51,24 +51,25 @@ body.flyer-page { margin: 0; background: var(--paper); color: var(--ink); }
 .sheet .lessons li strong { display: block; }
 .sheet .mins { font-family: var(--font-data); font-size: 9.5pt; color: var(--ink-soft); white-space: nowrap; }
 
-.sheet__get {
-  display: grid; grid-template-columns: 1.2in 1fr; gap: 0.25in; align-items: center;
-  padding: 0.15in 0.2in; border: 2px solid var(--cherenkov); border-radius: 10px;
-}
-.sheet__qr { display: block; width: 1.2in; height: 1.2in; }
+.sheet__get { padding: 0.13in 0.22in; border: 2px solid var(--cherenkov); border-radius: 10px; }
 .sheet__get p { margin: 0; }
 .sheet__cta { font-family: var(--font-display); font-weight: 600; font-size: 16pt; line-height: 1.15; }
-.sheet__url { margin-top: 0.06in !important; font-family: var(--font-data); font-size: 9.5pt; overflow-wrap: anywhere; }
-.sheet__by { margin-top: 0.08in !important; }
+.sheet__steps { margin: 0.08in 0 0 !important; }
+.sheet__steps li { margin-bottom: 0.02in; }
+.sheet__url { display: inline-block; margin-top: 0.03in; font-family: var(--font-data); font-size: 13pt; font-weight: 700; color: var(--ink); }
+/* The address only ever breaks after "github.io/", never at a hyphen someone might type. */
+.sheet__url .nb { white-space: nowrap; }
+.sheet__safe { margin-top: 0.06in !important; font-weight: 700; }
 
 .sheet__fine { margin: 0; font-size: 8pt; line-height: 1.35; color: var(--ink-soft); }
 
 /* Narrow screens: the sheet reflows instead of scrolling sideways (print keeps Letter). */
 @media screen and (max-width: 8.6in) {
   .sheet { width: auto; min-height: 0; margin: 0 var(--s3) var(--s6); padding: var(--s5) var(--s4); }
-  .sheet__top, .sheet__cols, .sheet__get { grid-template-columns: 1fr; }
+  .sheet__top, .sheet__cols { grid-template-columns: 1fr; }
   .sheet__top img { max-width: 20rem; margin: 0 auto; }
   .sheet h1 { font-size: 2.4rem; }
+  .sheet .sheet__url { font-size: 0.82rem; }
 }
 
 @media print {
