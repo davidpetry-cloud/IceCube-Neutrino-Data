@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the lesson</a>
-<header class="frame">
+<header class="frame" id="top">
   <div class="frame__inner">
     <div class="frame__bar">
       <p class="eyebrow">Prototype · IceCube's public data</p>
@@ -27,6 +27,7 @@
         <button class="btn btn--frame" id="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button>
       </div>
     </div>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="crumbs__sep" aria-hidden="true">/</span><span aria-current="page">Lesson 4 of 4</span></nav>
     <h1>The Alert Desk</h1>
     <p class="lede">When IceCube catches a neutrino that might be from deep space, it alerts telescopes around the world within minutes. Each alert comes with a chance the neutrino was made in deep space. Those are the ones worth chasing, because they point back to where they were made. What does that chance really tell you?</p>
     <p class="disclaimer">Not affiliated with or endorsed by the IceCube Collaboration, the NSF or the University of Wisconsin–Madison. Data: IceCat-1, released by IceCube as CC0.</p>
@@ -193,7 +194,7 @@
         <div><dt>Chance all four were made in deep space</dt><dd id="tally-all">None yet</dd></div>
       </dl>
       <p id="tally-say" aria-live="polite">Pick four alerts to see your total.</p>
-      <button class="btn" type="button" id="desk-reset">Start again</button>
+      <button class="btn btn--quiet" type="button" id="desk-reset">Start again</button>
     </div>
     <p class="nojs" id="desk-nojs">To see your total, add up the chances on your four cards. That sum is how many of them you can expect were made in deep space.</p>
     <details class="reveal">
@@ -384,6 +385,14 @@
     </ul>
   </section>
 </main>
+<nav class="pager" aria-label="Lessons">
+  <p class="pager__where">Lesson 4 of 4</p>
+  <ul class="pager__list">
+    <li class="pager__prev"><a href="real-or-shuffled.html" rel="prev"><span class="pager__dir"><span aria-hidden="true">← </span>Previous lesson</span> <span class="pager__title">Real Sky or Shuffled Sky?</span></a></li>
+    <li class="pager__done"><p>That's all four lessons. Nicely caught.</p></li>
+  </ul>
+  <ul class="pager__more"><li><a href="#top">Back to top<span aria-hidden="true"> ↑</span></a></li><li><a href="../index.html">All lessons</a></li><li><a href="for-teachers.html">For Teachers</a></li></ul>
+</nav>
 <footer class="frame frame--foot">
   <div class="frame__inner">
     <p><strong>Data:</strong> IceCube Collaboration, IceCat-1, alerts from 2011 to 2023 (<a href="https://doi.org/10.7910/DVN/SCRUCD">doi:10.7910/DVN/SCRUCD</a>), CC0 1.0. The cards, sums and groups were made from it by this project, not by IceCube. The numbers are in <a href="data/idea-b.json">idea-b.json</a>.</p>
