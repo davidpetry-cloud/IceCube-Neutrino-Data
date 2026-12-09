@@ -67,7 +67,7 @@ Harvard Dataverse records, read through Dataverse's public API, and from the rea
 - **How to download:** each file by its Dataverse file id, at
   `https://dataverse.harvard.edu/api/access/datafile/<id>?format=original`. For example,
   the IC86-2021 events are id 13597931. No account is needed.
-- **Contacts:** analysis@icecube.wisc.edu and data@icecube.wisc.edu. The Dataverse record
+- **Contacts:** analysis@icecube.wisc.edu (named on the IceTracks-DR2 page). The Dataverse record
   also names the five scientists who compiled the release.
 
 ### 2. The 10-year sample (2008 to 2018), in NASA's HEASARC archive
@@ -157,8 +157,9 @@ Harvard Dataverse records, read through Dataverse's public API, and from the rea
 
 - **[Featured releases](https://icecube.wisc.edu/science/data):** lists IceTracks-DR2 as the
   one featured release, then about 40 older releases back to 2008. The site's data policy
-  says data are released only after IceCube's own analyses are published. Questions go to
-  data@icecube.wisc.edu. The page has no license text. Licenses sit on each Dataverse record.
+  says data are released only after IceCube's own analyses are published. The page still lists
+  data@icecube.wisc.edu, but it rejected our email (see "Contacting
+  IceCube" below). The page has no license text. Licenses sit on each Dataverse record.
 - **[IceCube Public Data Project](https://icecube.umd.edu/PublicData)** (University of
   Maryland, last updated 17 October 2024):
   - It describes an "open data format" for low-level detector data (light hits on each
@@ -385,7 +386,24 @@ our own. That theme is in `docs/theme.md`.
 6. **Hosting:** GitHub Pages like Two Forecasts, starting from a private repository?
 7. **Languages:** English only at first, or Spanish from the start like Two Forecasts?
 
-### Questions to send to data@icecube.wisc.edu (if you agree)
+### Contacting IceCube (checked 9 December 2026)
+
+data@icecube.wisc.edu is still listed on IceCube's data pages, but it is a members-only group:
+an email to it on 9 December 2026 bounced with "the group you tried to contact (data) may not
+exist, or you may not have permission to post". Don't use it. Use these instead, from IceCube's
+own pages:
+
+| Address | Purpose | Source |
+|---|---|---|
+| analysis@icecube.wisc.edu | Data-release questions (IceTracks-DR2) | IceTracks-DR2 release page |
+| learn@icecube.wisc.edu | Education and outreach | icecube.wisc.edu/contact-us |
+| contact-us@icecube.wisc.edu | General questions; try this if another address bounces | icecube.wisc.edu/contact-us |
+| press@icecube.wisc.edu | Images and graphics | IceCube Press Guide |
+| roc@icecube.wisc.edu | Realtime alerts and GCN | gcn.nasa.gov/missions/icecube |
+
+Any of these could also be a members-only group, so watch for a bounce.
+
+### Questions to send to analysis@icecube.wisc.edu, Cc learn@icecube.wisc.edu (if you agree)
 
 1. **GCN material.** Are the public alert sky maps at roc-2.icecube.wisc.edu, and the GCN
    notices, free to reuse and redistribute in a teaching site? No license is stated, unlike
