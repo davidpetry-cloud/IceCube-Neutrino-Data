@@ -1,0 +1,79 @@
+/* Teacher-pack flyer: one US Letter page. On screen the sheet sits on the sandstone page
+   with a small toolbar; on paper only the sheet prints, on white, edge to edge. */
+
+@page { size: letter; margin: 0; }
+
+body.flyer-page { margin: 0; background: var(--paper); color: var(--ink); }
+
+.flyer-bar {
+  max-width: 8.5in; margin: 0 auto; padding: var(--s4) var(--s3);
+  display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); align-items: center;
+  font-family: var(--font-text);
+}
+.flyer-bar p { margin: 0; flex: 1 1 16rem; }
+
+.sheet {
+  box-sizing: border-box; width: 8.5in; min-height: 11in; margin: 0 auto var(--s6);
+  padding: 0.5in 0.55in 0.4in; background: #fff; color: var(--ink);
+  box-shadow: var(--lift-hi);
+  display: flex; flex-direction: column; gap: 0.2in;
+  font-family: var(--font-text); font-size: 10.5pt; line-height: 1.38;
+}
+
+.sheet__top { display: grid; grid-template-columns: 1fr 2.6in; gap: 0.25in; align-items: center; }
+.sheet__eyebrow {
+  margin: 0 0 0.08in; font-size: 9.5pt; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--cherenkov-text);
+}
+.sheet h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 600;
+  font-size: 36pt; line-height: 1.02; color: var(--ink);
+}
+.sheet__lede { margin: 0.1in 0 0; font-size: 12pt; line-height: 1.35; }
+.sheet__nobel {
+  margin: 0.1in 0 0; padding-left: 0.12in; border-left: 3px solid var(--gold);
+  font-style: italic; color: var(--ink-soft);
+}
+/* The sky art is drawn for the polar-night frame, so it sits on a small night panel. */
+.sheet__top figure { margin: 0; }
+.sheet__sky { display: block; width: 100%; height: auto; padding: 0.1in; box-sizing: border-box; background: var(--frame-bg); border-radius: 10px; }
+.sheet__sky-cap { margin: 0.04in 0 0; font-size: 8pt; line-height: 1.3; color: var(--ink-soft); text-align: center; }
+
+.sheet__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.3in; flex: 1; }
+.sheet h2 {
+  margin: 0 0 0.07in; padding-bottom: 0.03in; border-bottom: 2px solid var(--cherenkov);
+  font-family: var(--font-display); font-weight: 600; font-size: 15pt; line-height: 1.15;
+}
+.sheet section + section { margin-top: 0.16in; }
+.sheet ul, .sheet ol { margin: 0; padding-left: 1.15em; }
+.sheet li { margin-bottom: 0.05in; }
+.sheet li::marker { color: var(--cherenkov-text); font-weight: 700; }
+.sheet .lessons li strong { display: block; }
+.sheet .mins { font-family: var(--font-data); font-size: 9.5pt; color: var(--ink-soft); white-space: nowrap; }
+
+.sheet__get {
+  display: grid; grid-template-columns: 1.2in 1fr; gap: 0.25in; align-items: center;
+  padding: 0.15in 0.2in; border: 2px solid var(--cherenkov); border-radius: 10px;
+}
+.sheet__qr { display: block; width: 1.2in; height: 1.2in; }
+.sheet__get p { margin: 0; }
+.sheet__cta { font-family: var(--font-display); font-weight: 600; font-size: 16pt; line-height: 1.15; }
+.sheet__url { margin-top: 0.06in !important; font-family: var(--font-data); font-size: 9.5pt; overflow-wrap: anywhere; }
+.sheet__by { margin-top: 0.08in !important; }
+
+.sheet__fine { margin: 0; font-size: 8pt; line-height: 1.35; color: var(--ink-soft); }
+
+/* Narrow screens: the sheet reflows instead of scrolling sideways (print keeps Letter). */
+@media screen and (max-width: 8.6in) {
+  .sheet { width: auto; min-height: 0; margin: 0 var(--s3) var(--s6); padding: var(--s5) var(--s4); }
+  .sheet__top, .sheet__cols, .sheet__get { grid-template-columns: 1fr; }
+  .sheet__top img { max-width: 20rem; margin: 0 auto; }
+  .sheet h1 { font-size: 2.4rem; }
+}
+
+@media print {
+  body.flyer-page { background: #fff; }
+  .flyer-bar { display: none; }
+  .sheet { width: 8.5in; height: 11in; min-height: 0; margin: 0; box-shadow: none; overflow: hidden; }
+  .sheet, .sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
