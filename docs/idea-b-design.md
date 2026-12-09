@@ -192,7 +192,7 @@ telescopes must look while a source is still bright). "Try It From Memory" asks 
 David then added (4 December 2026): "they travel through the earth to get to the detector,
 that means something." A fourth part, "Through the whole Earth": 274 of 348 alerts came from
 north of the sky's equator, so up through the Earth at the South Pole; half crossed more than
-2,900 km of rock, the longest about 12,700 km (chord 2R sin Dec, computed in
+2,800 km of rock (the middle value is 2,866 km), the longest about 12,700 km (chord 2R sin Dec, computed in
 make_idea_b.py, `through_earth` in idea-b.json). Crossing the Earth shows the track was made
 by a neutrino and that its path stayed straight; it doesn't show where the neutrino was made,
 since air-made neutrinos from the far side come through too.
