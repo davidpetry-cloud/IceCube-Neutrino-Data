@@ -48,7 +48,7 @@ NRA = int(round(360 / S))
 PLACES = [
     {"key": "ngc1068", "name": "NGC 1068", "ra": 40.67, "dec": -0.01,
      "what": "a nearby active galaxy. IceCube reported evidence of neutrinos from it in 2022",
-     "what_es": "una galaxia activa cercana. En 2022, IceCube informó evidencia de neutrinos que vienen de ella"},
+     "what_es": "una galaxia activa cercana. En 2022, IceCube presentó evidencia de neutrinos que vienen de ella"},
     {"key": "txs0506", "name": "TXS 0506+056", "ra": 77.36, "dec": 5.69,
      "what": "a distant active galaxy. An IceCube alert in 2017 pointed telescopes to it",
      "what_es": "una galaxia activa lejana. En 2017, una alerta de IceCube dirigió los telescopios hacia ella"},
@@ -523,7 +523,7 @@ def write_blocks_es(st):
     <figure class="marked">
       <svg class="marked__svg" viewBox="0 0 800 400" role="img" aria-labelledby="m-t m-d" focusable="false">
         <title id="m-t">El cielo real, con tres lugares marcados</title>
-        <desc id="m-d">El mismo mapa que el cielo {st['real_slot']}. La marca 1 es NGC 1068, justo debajo de la línea del medio, a la izquierda del centro. La marca 2 es TXS 0506+056, un poco por encima de la línea del medio y más a la izquierda. La marca 3 es la zona más brillante del cielo real, alto en el cielo del norte, donde no se conoce ninguna fuente.</desc>
+        <desc id="m-d">El mismo mapa que el cielo {st['real_slot']}. La marca 1 es NGC 1068, justo debajo de la línea del medio, a la izquierda del centro. La marca 2 es TXS 0506+056, un poco por encima de la línea del medio y más a la izquierda. La marca 3 es la zona más brillante del cielo real, en lo alto del cielo del norte, donde no se conoce ninguna fuente.</desc>
         <image href="{art}/score-real-800.webp" width="800" height="400"/>
 {mark_svg}
       </svg>
