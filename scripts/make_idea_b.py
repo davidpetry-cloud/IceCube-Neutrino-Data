@@ -4,7 +4,8 @@ Reads data/raw/IceCat-1/IceCube_Gold_Bronze_Tracks.csv (run scripts/pull_data.py
 Writes:
   - site/data/idea-b.json: every number the page quotes;
   - the blocks between <!-- cards:start/end -->, <!-- bands:start/end --> and
-    <!-- sky:start/end --> in site/alert-desk.html.
+    <!-- sky:start/end --> in site/alert-desk.html, and the same blocks in Spanish in
+    es/site/alert-desk.html (write_page_es).
 
 The chance on each card is IceCat-1's SIGNAL ("signalness"): the share of alerts with this
 energy and direction expected to be astrophysical, assuming an E^-2.19 spectrum. It describes
@@ -28,12 +29,18 @@ import statistics
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "raw" / "IceCat-1" / "IceCube_Gold_Bronze_Tracks.csv"
 PAGE = ROOT / "site" / "alert-desk.html"
+PAGE_ES = ROOT / "es" / "site" / "alert-desk.html"
 JSON_OUT = ROOT / "site" / "data" / "idea-b.json"
 SEED = 20261204
 MUST = ["IC170922A", "IC171108A"]     # TXS 0506+056's alert; the most energetic alert
 BANDS = [(0, 0.2), (0.2, 0.4), (0.4, 0.6), (0.6, 0.8), (0.8, 1.0001)]
 REGIONS = [("south", "The southern sky", -91, -5), ("equator", "Around the equator", -5, 30), ("north", "The far northern sky", 30, 91)]
 MONTHS = "January February March April May June July August September October November December".split()
+# Spanish: region names (as a label, and after "de"), and month names
+REGIONS_ES = {"south": ("El cielo del sur", "del cielo del sur"), "equator": ("Alrededor del ecuador", "de alrededor del ecuador"),
+              "north": ("El extremo norte del cielo", "del extremo norte del cielo")}
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+NBSP = "\u00a0"    # Spanish writes "74 %"; a space that never breaks keeps the number with its sign
 
 
 def load():
@@ -61,6 +68,22 @@ def pct(x):
 
 def fmt_energy(e):
     return f"{e:,.0f} TeV"
+
+
+def pct_es(x):
+    """As pct, in Spanish style: decimal comma, and a space before the sign (74 %, 99,7 %)."""
+    return (f"{100 * x:.1f}".replace(".", ",") if x > 0.99 else f"{round(100 * x)}") + NBSP + "%"
+
+
+def num_es(x):
+    """Spanish style: a period between thousands, a comma for decimals (20.000; 156,3)."""
+    text = f"{int(x):,}" if float(x).is_integer() else f"{x:,g}"
+    return text.replace(",", "\0").replace(".", ",").replace("\0", ".")
+
+
+def date_es(d):
+    y, m, day = (int(x) for x in d.split("-"))
+    return f"{day} de {MESES[m - 1]} de {y}"
 
 
 def pick_cards(alerts):
@@ -91,11 +114,8 @@ def hexagon(cx, cy, r):
     return "M" + "L".join(f"{x:.2f} {y:.2f}" for x, y in pts) + "Z"
 
 
-def card_html(a, i):
-    key, label = region(a["dec"])
-    kind = ('<span class="badge badge--gold"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1L11 6L6 11L1 6Z"/></svg>Gold</span>'
-            if a["gold"] else
-            '<span class="badge badge--bronze"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="4"/></svg>Bronze</span>')
+def card_figs(a, i):
+    """The card's two small pictures, the same in both languages."""
     hid = f"hx{i}"
     # the chance as a level: a hexagon filled from the bottom
     hx = hexagon(40, 40, 36)
@@ -110,14 +130,42 @@ def card_html(a, i):
            f'<rect class="minisky__band" x="1" y="1" width="118" height="98" rx="6"/>'
            f'<path class="minisky__eq" d="M6 50H114"/>'
            f'<path class="minisky__nu" d="M6 {y:.1f}H82"/><circle class="minisky__dot" cx="88" cy="{y:.1f}" r="6"/></svg>')
+    return fill + sky
+
+
+def badge(gold, word):
+    return (f'<span class="badge badge--gold"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M6 1L11 6L6 11L1 6Z"/></svg>{word}</span>'
+            if gold else
+            f'<span class="badge badge--bronze"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="4"/></svg>{word}</span>')
+
+
+def card_html(a, i):
+    key, label = region(a["dec"])
+    kind = badge(a["gold"], "Gold" if a["gold"] else "Bronze")
     return f"""      <li class="alert-card" data-signal="{a['signal']}" data-name="{a['name']}">
         <label class="alert-card__pick"><input type="checkbox" name="send" value="{a['name']}" aria-describedby="ct-{a['name']} c-{a['name']}"> <span class="sr">Send telescopes to </span>{a['name']}</label>
         <p class="alert-card__meta">{a['date_text']} {kind}</p>
-        <div class="alert-card__figs">{fill}{sky}</div>
+        <div class="alert-card__figs">{card_figs(a, i)}</div>
         <dl class="alert-card__facts">
           <div><dt id="ct-{a['name']}">Chance it was made in deep space</dt><dd class="alert-card__chance" id="c-{a['name']}">{pct(a['signal'])}</dd></div>
           <div><dt>Energy</dt><dd>{fmt_energy(a['energy'])}</dd></div>
           <div><dt>Sky</dt><dd>{label}, {a['dec']:+.0f}°</dd></div>
+        </dl>
+      </li>"""
+
+
+def card_html_es(a, i):
+    """card_html in Spanish. Keep the two in step."""
+    key, _ = region(a["dec"])
+    kind = badge(a["gold"], "Oro" if a["gold"] else "Bronce")
+    return f"""      <li class="alert-card" data-signal="{a['signal']}" data-name="{a['name']}">
+        <label class="alert-card__pick"><input type="checkbox" name="send" value="{a['name']}" aria-describedby="ct-{a['name']} c-{a['name']}"> <span class="sr">Enviar los telescopios a </span>{a['name']}</label>
+        <p class="alert-card__meta">{date_es(a['date'])} {kind}</p>
+        <div class="alert-card__figs">{card_figs(a, i)}</div>
+        <dl class="alert-card__facts">
+          <div><dt id="ct-{a['name']}">Probabilidad de origen en el espacio profundo</dt><dd class="alert-card__chance" id="c-{a['name']}">{pct_es(a['signal'])}</dd></div>
+          <div><dt>Energía</dt><dd>{num_es(round(a['energy']))} TeV</dd></div>
+          <div><dt>Cielo</dt><dd>{REGIONS_ES[key][0]}, {a['dec']:+.0f}°</dd></div>
         </dl>
       </li>"""
 
@@ -192,6 +240,13 @@ def main():
     JSON_OUT.parent.mkdir(exist_ok=True)
     JSON_OUT.write_text(json.dumps(stats, indent=2) + "\n")
 
+    write_page(alerts, stats, cards)
+    write_page_es(alerts, stats, cards)
+    print(json.dumps({k: stats[k] for k in ("alerts", "expected_from_space", "gold", "bronze", "at_least_90", "most_energetic", "corr_log_energy_chance", "bands", "regions", "through_earth", "energy_bands", "energy_median_tev")}, indent=1))
+    print("cards:", [(c["name"], c["signal"], "G" if c["gold"] else "B") for c in cards])
+
+
+def write_page(alerts, stats, cards):
     page = PAGE.read_text()
     page = replace_block(page, "cards", "\n".join(card_html(c, i) for i, c in enumerate(cards)))
     rows = []
@@ -218,8 +273,38 @@ def main():
     </div>""")
     page = replace_block(page, "sky", "\n".join(rows))
     PAGE.write_text(page)
-    print(json.dumps({k: stats[k] for k in ("alerts", "expected_from_space", "gold", "bronze", "at_least_90", "most_energetic", "corr_log_energy_chance", "bands", "regions", "through_earth", "energy_bands", "energy_median_tev")}, indent=1))
-    print("cards:", [(c["name"], c["signal"], "G" if c["gold"] else "B") for c in cards])
+
+
+def write_page_es(alerts, stats, cards):
+    """write_page in Spanish, for es/site/alert-desk.html. Keep the two in step: same pictures
+    and numbers, Spanish words and number style."""
+    page = PAGE_ES.read_text()
+    page = replace_block(page, "cards", "\n".join(card_html_es(c, i) for i, c in enumerate(cards)))
+    rows = []
+    for b, (lo, hi) in zip(stats["bands"], BANDS):
+        inside = [a for a in alerts if lo <= a["signal"] < hi]
+        span = f"{round(lo * 100)}–{round(min(hi, 1) * 100)}{NBSP}%"
+        title = f"Alertas con una probabilidad de {span}"
+        desc = (f"{b['count']} hexágonos, uno por cada alerta con una probabilidad de {span} de haberse originado en el espacio "
+                f"profundo, cada uno lleno hasta su propia probabilidad. En total, se espera que unas {num_es(b['expected_from_space'])} "
+                f"de ellas se hayan originado en el espacio profundo.")
+        rows.append(f"""    <div class="band">
+      <p class="band__label"><strong>{span}</strong> <span>{b['count']} alertas · unas {num_es(b['expected_from_space'])} del espacio profundo</span></p>
+      {band_svg(inside, f"b{round(lo * 10)}", title, desc)}
+    </div>""")
+    page = replace_block(page, "bands", "\n".join(rows))
+    rows = []
+    for rg in stats["regions"]:
+        inside = [a for a in alerts if region(a["dec"])[0] == rg["key"]]
+        label, of = REGIONS_ES[rg["key"]]
+        desc = (f"{rg['count']} hexágonos, uno por cada alerta {of}, ordenados por probabilidad y cada uno lleno hasta ella. "
+                f"La alerta del medio tiene una probabilidad de {pct_es(rg['median_chance'])}.")
+        rows.append(f"""    <div class="band">
+      <p class="band__label"><strong>{label}</strong> <span>{rg['count']} alertas · probabilidad mediana {pct_es(rg['median_chance'])}</span></p>
+      {band_svg(inside, f"s{rg['key']}", label, desc)}
+    </div>""")
+    page = replace_block(page, "sky", "\n".join(rows))
+    PAGE_ES.write_text(page)
 
 
 if __name__ == "__main__":

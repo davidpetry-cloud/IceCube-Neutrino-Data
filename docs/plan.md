@@ -385,6 +385,15 @@ our own. That theme is in `docs/theme.md`.
    project isn't affiliated with or endorsed by IceCube, the NSF or UW–Madison.
 6. **Hosting:** GitHub Pages like Two Forecasts, starting from a private repository?
 7. **Languages:** English only at first, or Spanish from the start like Two Forecasts?
+   **Decided (9 December 2026):** English and Spanish, everything in one release. Spanish is
+   neutral Latin American ("tú" for the reader), with a decimal comma (0,74), a period
+   between thousands (1.350 m), and "74 %" with a space that never breaks. The Spanish pages
+   live under `es/` with the same layout, styles, scripts and art; every page links to its
+   twin and names it with `hreflang`. The shared scripts read their words from the page's
+   `lang`, and `make_idea_a.py`, `make_idea_b.py` and `make_explainer.py` write the generated
+   blocks in both languages. The drawings in `site/art/` have no words on them, so both
+   languages share them; each page describes them in its own language with `alt`. The theme
+   specimen (`theme/specimen.html`) stays in English; the Spanish front door says so.
 
 ### Contacting IceCube (checked 9 December 2026)
 

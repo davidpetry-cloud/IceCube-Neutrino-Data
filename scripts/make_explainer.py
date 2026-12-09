@@ -7,7 +7,8 @@ Writes:
   site/art/explainer-mystery.svg one more event to name (still)
   site/art/explainer-sky.svg     164 real events, each as its 50% region on the sky (moving, with a still twin)
   site/data/explainer.json       the numbers the page quotes
-and fills the page's generated blocks: depth (inline SVG with words), strip, events table, numbers.
+and fills the page's generated blocks: depth (inline SVG with words), strip, events table, numbers,
+in site/ghost-under-the-ice.html and, in Spanish, in es/site/ghost-under-the-ice.html.
 
 Data: IceCube HESE 12-year release, doi:10.7910/DVN/PZNO2T (CC0 1.0), data/raw/HESE-12/data.tab,
 which git ignores. Each event carries an FB8 direction map, columns f0..f7 = theta, phi, psi,
@@ -32,6 +33,7 @@ import statistics
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "art"
 PAGE = ROOT / "site" / "ghost-under-the-ice.html"
+PAGE_ES = ROOT / "es" / "site" / "ghost-under-the-ice.html"
 DATA = ROOT / "data" / "raw" / "HESE-12" / "data.tab"
 JSON_OUT = ROOT / "site" / "data" / "explainer.json"
 
@@ -101,16 +103,19 @@ def passing():
 
 # ---------------------------------------------------------------- step 2: depth, to scale (inline)
 
-def depth_block():
+def depth_block(lang="en"):
     """Inline SVG, to scale (0.28 px per metre), narrow so its depth numbers stay readable on a
     phone: shown at most 18rem wide, at 320px wide it still draws 20-unit text at about 14.5px.
     Only the numbers are inside; what each depth means is in the HTML list beside it."""
     W, H, top, k = 320, 900, 30, 0.28
     Y = lambda m: top + m * k
     x0, x1 = 140, 312
+    title = ('El hielo bajo el Polo Sur, a escala, desde la superficie hasta la roca, a unos 3 km de profundidad. '
+             'La lista de al lado dice qué hay a cada profundidad.' if lang == "es" else
+             'The ice under the South Pole, to scale, from the surface to rock about 3 km down. '
+             'The list beside it says what is at each depth.')
     s = [f'<svg class="depth__svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="depth-t">',
-         '<title id="depth-t">The ice under the South Pole, to scale, from the surface to rock about 3 km down. '
-         'The list beside it says what is at each depth.</title>',
+         f'<title id="depth-t">{title}</title>',
          '<defs><pattern id="dust" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
          '<path d="M0 0V12" class="depth__hatch"/></pattern></defs>']
     s.append(f'<rect class="depth__ice" x="{x0}" y="{Y(0)}" width="{x1 - x0}" height="{Y(2950) - Y(0)}"/>')
@@ -136,6 +141,8 @@ def depth_block():
     for m, label, dy in ((0, "0 m", 7), (828, "828", 7), (1350, "1,350", -2), (1450, "1,450", 16),
                          (2000, "2,000", -2), (2100, "2,100", 16), (2450, "2,450", 7), (2950, "~3 km", 7)):
         s.append(f'<path class="depth__tick" d="M{x0 - 10} {Y(m):.1f}H{x0}"/>')
+        if lang == "es":
+            label = label.replace(",", ".")          # Spanish: a period between thousands
         s.append(f'<text class="depth__num" x="{x0 - 14}" y="{Y(m) + dy:.1f}" text-anchor="end">{label}</text>')
     s.append("</svg>")
     return "\n".join(s)
@@ -465,13 +472,13 @@ def sky(ev):
     write_svg("sky", "164 real events: where each one could have come from", desc, body, W, H, "".join(css))
 
 
-def strip_block(ev):
+def strip_block(ev, lang="en"):
     W, H = 1000, 250
     x0, x1 = 160, 960
     lo, hi = math.log10(0.2), math.log10(60)
     X = lambda r: x0 + (math.log10(r) - lo) / (hi - lo) * (x1 - x0)
     s = [f'<svg class="strip__svg" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">']
-    rows = (("track", "Tracks", 70), ("cascade", "Cascades", 150))
+    rows = (("track", "Trazas" if lang == "es" else "Tracks", 70), ("cascade", "Cascadas" if lang == "es" else "Cascades", 150))
     for shape, label, y in rows:
         s.append(f'<text class="strip__label" x="{x0 - 20}" y="{y + 8}" text-anchor="end" font-size="26">{label}</text>')
         s.append(f'<path class="strip__axis" d="M{x0} {y}H{x1}"/>')
@@ -483,6 +490,8 @@ def strip_block(ev):
                 s.append(f'<circle class="strip__ring" cx="{X(e["r50"]):.1f}" cy="{y + jitter}" r="6"/>')
     for r, lab in ((0.3, "0.3°"), (1, "1°"), (3, "3°"), (10, "10°"), (30, "30°")):
         s.append(f'<path class="strip__tick" d="M{X(r):.1f} 190V204"/>')
+        if lang == "es":
+            lab = lab.replace(".", ",")              # Spanish: a decimal comma
         s.append(f'<text class="strip__label" x="{X(r):.1f}" y="234" text-anchor="middle" font-size="24">{lab}</text>')
     s.append("</svg>")
     return "\n".join(s)
@@ -497,6 +506,33 @@ def table_block(ev):
                     f'<td class="num" data-label="Nine-in-ten radius">{e["r90"]:.1f}°</td>'
                     f'<td class="num" data-label="Energy seen (TeV)">{e["tev"]:,.0f}</td></tr>')
     return "\n".join(rows)
+
+
+def table_block_es(ev):
+    """table_block in Spanish: Spanish labels, decimal comma, a period between thousands."""
+    comma = lambda x: f"{x:.1f}".replace(".", ",")
+    thousands = lambda x: f"{x:,.0f}".replace(",", ".")
+    rows = []
+    for e in sorted(ev, key=lambda e: e["date"]):
+        rows.append(f'<tr><th scope="row" data-label="Evento">{e["id"]}</th><td data-label="Fecha">{e["date"]}</td>'
+                    f'<td data-label="Forma">{"Traza" if e["shape"] == "track" else "Cascada"}</td>'
+                    f'<td class="num" data-label="Radio de media probabilidad">{comma(e["r50"])}°</td>'
+                    f'<td class="num" data-label="Radio de nueve en diez">{comma(e["r90"])}°</td>'
+                    f'<td class="num" data-label="Energía observada (TeV)">{thousands(e["tev"])}</td></tr>')
+    return "\n".join(rows)
+
+
+def fill_pages(ev):
+    """Write the generated blocks into the English page and its Spanish twin."""
+    for page, lang in ((PAGE, "en"), (PAGE_ES, "es")):
+        if not page.exists():
+            continue
+        t = page.read_text()
+        t = replace_block(t, "depth", depth_block(lang))
+        t = replace_block(t, "strip", strip_block(ev, lang))
+        t = replace_block(t, "events", table_block_es(ev) if lang == "es" else table_block(ev))
+        page.write_text(t)
+        print("filled", page.relative_to(ROOT))
 
 
 def replace_block(text, name, block):
@@ -535,13 +571,7 @@ def main():
     JSON_OUT.write_text(json.dumps(stats, indent=1) + "\n")
     print(json.dumps(stats, indent=1))
 
-    if PAGE.exists():
-        t = PAGE.read_text()
-        t = replace_block(t, "depth", depth_block())
-        t = replace_block(t, "strip", strip_block(ev))
-        t = replace_block(t, "events", table_block(ev))
-        PAGE.write_text(t)
-        print("filled site/ghost-under-the-ice.html")
+    fill_pages(ev)
 
 
 if __name__ == "__main__":

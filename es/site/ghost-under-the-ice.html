@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+<title>Atrapar un fantasma bajo el hielo · Datos públicos de IceCube (prototipo)</title>
+<meta name="description" content="Qué es un neutrino, por qué IceCube está en un kilómetro cúbico de hielo antártico, cómo se ordenan sus sensores y por qué las trazas apuntan de vuelta al cielo cuando las cascadas no, con 164 eventos reales.">
+<link rel="alternate" hreflang="en" href="https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/site/ghost-under-the-ice.html">
+<link rel="alternate" hreflang="es" href="https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/es/site/ghost-under-the-ice.html">
+<link rel="alternate" hreflang="x-default" href="https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/site/ghost-under-the-ice.html">
+<script src="../../site/theme.js"></script>
+<script src="../../site/figure-pause.js" defer></script>
+<script src="../../site/choice-announce.js" defer></script>
+<link rel="stylesheet" href="../../theme/fonts.css">
+<link rel="stylesheet" href="../../theme/tokens.css">
+<link rel="stylesheet" href="../../theme/base.css">
+<link rel="stylesheet" href="../../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar a la lección</a>
+<header class="frame">
+  <div class="frame__inner">
+    <div class="frame__bar">
+      <p class="eyebrow">Prototipo · Datos públicos de IceCube</p>
+      <div class="frame__tools">
+        <a class="btn btn--frame lang-switch" href="../../site/ghost-under-the-ice.html" hreflang="en" lang="en">English</a>
+        <button class="btn btn--frame" id="theme-toggle" type="button" aria-pressed="false" hidden>Tema oscuro</button>
+      </div>
+    </div>
+    <h1>Atrapar un fantasma bajo el hielo</h1>
+    <p class="lede">Los neutrinos te atraviesan por billones y casi nunca se detienen. Para atrapar unos pocos, los científicos convirtieron un kilómetro cúbico de hielo antártico en un detector. Así es como funciona, y por qué algunas capturas apuntan de vuelta al cielo y otras no pueden.</p>
+    <p class="disclaimer">Sin afiliación ni respaldo de la Colaboración IceCube, la NSF ni la Universidad de Wisconsin–Madison. Los dibujos son de este proyecto; los eventos reales del paso 5 son datos públicos de IceCube.</p>
+  </div>
+</header>
+<svg class="horizon" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ice" d="M0 0H1200V10Q600 46 0 10Z"/><path class="glow" d="M0 10Q600 46 1200 10"/></svg>
+
+<main id="main" class="lesson">
+  <section class="intro" aria-labelledby="h-goal">
+    <h2 class="flourish" id="h-goal">Lo que podrás hacer</h2>
+    <ul class="goals">
+      <li>Describir qué es un neutrino y por qué un detector de neutrinos tiene que ser enorme.</li>
+      <li>Explicar por qué IceCube está en lo profundo del hielo antártico.</li>
+      <li>Leer la disposición del detector: cadenas en una cuadrícula, sensores a lo largo de cada cadena.</li>
+      <li>Distinguir una traza de una cascada, y decir para qué sirve cada una.</li>
+      <li>Juzgar, con 164 eventos reales, a qué tipo de evento vale la pena apuntar un telescopio.</li>
+    </ul>
+    <p class="note">Unos 12 minutos. Nada aquí necesita una cuenta, y la página no envía nada a ninguna parte.</p>
+    <p class="note"><strong>¿Primera vez aquí?</strong> Este es el lugar para empezar. Las otras lecciones se apoyan en esta: <a href="neutrino-journey.html">El viaje de un neutrino</a>, <a href="real-or-shuffled.html">¿Cielo real o cielo barajado?</a> y <a href="alert-desk.html">La mesa de alertas</a>.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-pass">
+    <h2 class="flourish" id="h-pass"><span class="step__num">Paso 1</span> Una partícula que te atraviesa</h2>
+    <p>Un <dfn>neutrino</dfn> es una partícula diminuta, sin carga eléctrica y casi sin masa. Solo siente la fuerza débil (y la gravedad), así que se cuela a través de casi cualquier cosa. Hay tres tipos.</p>
+    <figure class="fig fig--motion">
+      <img src="../../site/art/explainer-pass.svg" data-still="../../site/art/explainer-pass-still.svg" width="1200" height="460" alt="La silueta de la cabeza y los hombros de una persona. Los neutrinos, dibujados como líneas discontinuas, la atraviesan en línea recta sin detenerse. Un pequeño destello verde en el pecho marca el raro neutrino que sí se detiene.">
+      <figcaption>
+        <button type="button" class="btn btn--frame fig__pause" data-what="los neutrinos que atraviesan a una persona" hidden>Pausar</button>
+        <ul class="linekey" aria-label="Clave del dibujo">
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--nu" d="M3 8H45"/></svg>Neutrino: línea discontinua</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw-shape sw-shape--aurora" cx="24" cy="8" r="6"/></svg>Uno que se detiene: un destello</li>
+        </ul>
+        No está a escala: pasan muchísimos más de los que cualquier dibujo podría mostrar.
+      </figcaption>
+    </figure>
+    <dl class="tally">
+      <div><dt>Neutrinos que atraviesan tu cuerpo cada segundo</dt><dd>unos 100 billones</dd></div>
+      <div><dt>Cuánto esperarías para que uno se detenga en un detector de tu tamaño</dt><dd>unos 100 años</dd></div>
+    </dl>
+    <p>Así que el truco es el tamaño. Si haces el detector lo bastante grande, unos pocos se detendrán dentro. IceCube vigila más o menos un kilómetro cúbico de hielo, unos mil millones de toneladas.</p>
+    <p class="keep"><span class="keep__label">Para recordar</span> Los neutrinos casi nunca se detienen, así que la única manera de atraparlos es vigilar una cantidad enorme de materia.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-ice">
+    <h2 class="flourish" id="h-ice"><span class="step__num">Paso 2</span> Por qué un kilómetro cúbico de hielo</h2>
+    <p>Un detector necesita ver la tenue luz azul que deja el choque de un neutrino. El hielo profundo bajo el Polo Sur es ideal por tres razones:</p>
+    <ul>
+      <li><strong>Es transparente.</strong> El peso de arriba exprime las burbujas de aire. Por debajo de unos 1.350 m ya no quedan, y la luz azul puede viajar muy lejos.</li>
+      <li><strong>Es oscuro.</strong> Bajo un kilómetro o más de hielo no entra la luz del sol.</li>
+      <li><strong>Es un escudo.</strong> El hielo de arriba frena a la mayoría de las demás partículas que llueven del cielo, aunque algunos muones todavía lo atraviesan.</li>
+    </ul>
+    <figure class="fig depth">
+      <div class="depth__draw">
+<!-- depth:start (written by scripts/make_explainer.py) -->
+<svg class="depth__svg" viewBox="0 0 320 900" role="img" aria-labelledby="depth-t">
+<title id="depth-t">El hielo bajo el Polo Sur, a escala, desde la superficie hasta la roca, a unos 3 km de profundidad. La lista de al lado dice qué hay a cada profundidad.</title>
+<defs><pattern id="dust" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" class="depth__hatch"/></pattern></defs>
+<rect class="depth__ice" x="140" y="30.0" width="172" height="826.0000000000001"/>
+<rect class="depth__rock" x="140" y="856.0000000000001" width="172" height="43.999999999999886"/>
+<rect class="depth__dust" x="140" y="590.0" width="172" height="28.0" fill="url(#dust)"/>
+<path class="depth__surface" d="M140 30.0H312"/>
+<circle class="depth__bubble" cx="154" cy="37.0" r="5.6"/>
+<circle class="depth__bubble" cx="201" cy="46.0" r="5.5"/>
+<circle class="depth__bubble" cx="248" cy="54.9" r="5.4"/>
+<circle class="depth__bubble" cx="295" cy="63.9" r="5.3"/>
+<circle class="depth__bubble" cx="198" cy="72.8" r="5.2"/>
+<circle class="depth__bubble" cx="245" cy="81.8" r="5.1"/>
+<circle class="depth__bubble" cx="292" cy="90.8" r="5.0"/>
+<circle class="depth__bubble" cx="195" cy="99.7" r="4.9"/>
+<circle class="depth__bubble" cx="242" cy="108.7" r="4.8"/>
+<circle class="depth__bubble" cx="289" cy="117.6" r="4.7"/>
+<circle class="depth__bubble" cx="192" cy="126.6" r="4.6"/>
+<circle class="depth__bubble" cx="239" cy="135.6" r="4.5"/>
+<circle class="depth__bubble" cx="286" cy="144.5" r="4.4"/>
+<circle class="depth__bubble" cx="189" cy="153.5" r="4.3"/>
+<circle class="depth__bubble" cx="236" cy="162.4" r="4.2"/>
+<circle class="depth__bubble" cx="283" cy="171.4" r="4.1"/>
+<circle class="depth__bubble" cx="186" cy="180.4" r="4.0"/>
+<circle class="depth__bubble" cx="233" cy="189.3" r="3.9"/>
+<circle class="depth__bubble" cx="280" cy="198.3" r="3.8"/>
+<circle class="depth__bubble" cx="183" cy="207.2" r="3.7"/>
+<circle class="depth__bubble" cx="230" cy="216.2" r="3.6"/>
+<circle class="depth__bubble" cx="277" cy="225.2" r="3.5"/>
+<circle class="depth__bubble" cx="180" cy="234.1" r="3.4"/>
+<circle class="depth__bubble" cx="227" cy="243.1" r="3.3"/>
+<circle class="depth__bubble" cx="274" cy="252.0" r="3.2"/>
+<circle class="depth__bubble" cx="177" cy="261.0" r="3.0"/>
+<circle class="depth__bubble" cx="224" cy="270.0" r="2.9"/>
+<circle class="depth__bubble" cx="271" cy="278.9" r="2.8"/>
+<circle class="depth__bubble" cx="174" cy="287.9" r="2.7"/>
+<circle class="depth__bubble" cx="221" cy="296.8" r="2.6"/>
+<circle class="depth__bubble" cx="268" cy="305.8" r="2.5"/>
+<circle class="depth__bubble" cx="171" cy="314.8" r="2.3"/>
+<circle class="depth__bubble" cx="218" cy="323.7" r="2.2"/>
+<circle class="depth__bubble" cx="265" cy="332.7" r="2.1"/>
+<circle class="depth__bubble" cx="168" cy="341.6" r="1.9"/>
+<circle class="depth__bubble" cx="215" cy="350.6" r="1.8"/>
+<circle class="depth__bubble" cx="262" cy="359.6" r="1.7"/>
+<circle class="depth__bubble" cx="165" cy="368.5" r="1.5"/>
+<circle class="depth__bubble" cx="212" cy="377.5" r="1.4"/>
+<circle class="depth__bubble" cx="259" cy="386.4" r="1.2"/>
+<path class="depth__string" d="M205 30.0V721.0000000000001"/>
+<circle class="depth__dom" cx="205" cy="436.0" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="440.8" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="445.5" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="450.3" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="455.0" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="459.8" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="464.6" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="469.3" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="474.1" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="478.8" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="483.6" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="488.4" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="493.1" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="497.9" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="502.6" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="507.4" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="512.2" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="516.9" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="521.7" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="526.4" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="531.2" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="536.0" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="540.7" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="545.5" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="550.2" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="555.0" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="559.8" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="564.5" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="569.3" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="574.0" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="578.8" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="583.6" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="588.3" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="593.1" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="597.8" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="602.6" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="607.4" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="612.1" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="616.9" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="621.6" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="626.4" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="631.2" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="635.9" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="640.7" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="645.4" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="650.2" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="655.0" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="659.7" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="664.5" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="669.2" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="674.0" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="678.8" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="683.5" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="688.3" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="693.0" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="697.8" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="702.6" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="707.3" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="712.1" r="2.4"/>
+<circle class="depth__dom" cx="205" cy="716.8" r="2.4"/>
+<path class="depth__string" d="M265 30.0V721.0000000000001"/>
+<circle class="depth__dom" cx="265" cy="562.0" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="564.8" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="567.6" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="570.4" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="573.2" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="576.0" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="578.8" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="581.6" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="584.4" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="587.2" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="618.0" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="620.0" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="621.9" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="623.9" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="625.8" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="627.8" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="629.8" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="631.7" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="633.7" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="635.6" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="637.6" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="639.6" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="641.5" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="643.5" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="645.4" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="647.4" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="649.4" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="651.3" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="653.3" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="655.2" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="657.2" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="659.2" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="661.1" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="663.1" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="665.0" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="667.0" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="669.0" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="670.9" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="672.9" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="674.8" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="676.8" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="678.8" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="680.7" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="682.7" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="684.6" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="686.6" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="688.6" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="690.5" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="692.5" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="694.4" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="696.4" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="698.4" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="700.3" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="702.3" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="704.2" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="706.2" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="708.2" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="710.1" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="712.1" r="2.4"/>
+<circle class="depth__dom" cx="265" cy="714.0" r="2.4"/>
+<path class="depth__bracket" d="M156 32.0h-8V261.84000000000003h8"/>
+<path class="depth__tick" d="M130 30.0H140"/>
+<text class="depth__num" x="126" y="37.0" text-anchor="end">0 m</text>
+<path class="depth__tick" d="M130 261.8H140"/>
+<text class="depth__num" x="126" y="268.8" text-anchor="end">828</text>
+<path class="depth__tick" d="M130 408.0H140"/>
+<text class="depth__num" x="126" y="406.0" text-anchor="end">1.350</text>
+<path class="depth__tick" d="M130 436.0H140"/>
+<text class="depth__num" x="126" y="452.0" text-anchor="end">1.450</text>
+<path class="depth__tick" d="M130 590.0H140"/>
+<text class="depth__num" x="126" y="588.0" text-anchor="end">2.000</text>
+<path class="depth__tick" d="M130 618.0H140"/>
+<text class="depth__num" x="126" y="634.0" text-anchor="end">2.100</text>
+<path class="depth__tick" d="M130 716.0H140"/>
+<text class="depth__num" x="126" y="723.0" text-anchor="end">2.450</text>
+<path class="depth__tick" d="M130 856.0H140"/>
+<text class="depth__num" x="126" y="863.0" text-anchor="end">~3 km</text>
+</svg>
+<!-- depth:end -->
+      </div>
+      <figcaption class="depth__key">
+        <p class="depth__head">Hacia abajo, a escala</p>
+        <ul class="depth__list">
+          <li><span class="data">0 m</span> La superficie. Aquí están el Laboratorio IceCube y los tanques de IceTop.</li>
+          <li><span class="data">0–828 m</span> El corchete: la altura del edificio más alto del mundo.</li>
+          <li><span class="data">hasta 1.350 m</span> Burbujas de aire, cada vez más pequeñas por la presión, hasta que desaparecen.</li>
+          <li><span class="data">1.450 m</span> Los primeros sensores. A la izquierda: una cadena estándar, 60 sensores separados 17 m.</li>
+          <li><span class="data">2.000–2.100 m</span> La capa de polvo (rayada), donde el hielo es más turbio.</li>
+          <li><span class="data">2.100–2.450 m</span> A la derecha: una cadena de DeepCore, 50 sensores separados 7 m en el hielo más transparente, y 10 más por encima del polvo.</li>
+          <li><span class="data">2.450 m</span> Los últimos sensores.</li>
+          <li><span class="data">unos 3 km</span> Roca: el fondo del hielo.</li>
+        </ul>
+        <ul class="linekey" aria-label="Clave del dibujo">
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw-shape sw-shape--e" cx="24" cy="8" r="4"/></svg>Un sensor</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw-bubble" cx="24" cy="8" r="5"/></svg>Una burbuja de aire</li>
+        </ul>
+      </figcaption>
+    </figure>
+    <p>El hielo no es perfecto. Entre los 2.000 y los 2.100 m hay una <dfn>capa de polvo</dfn>: polvo y ceniza volcánica depositados hace mucho tiempo, que vuelven el hielo más turbio. Las cadenas de DeepCore de IceCube la evitan.</p>
+    <p>Francis Halzen, quien dirige IceCube, ha dicho que nadie sabía de antemano que la luz azul podía recorrer cientos de metros por este hielo. Llama a esa transparencia un golpe de suerte.</p>
+    <p class="keep"><span class="keep__label">Para recordar</span> El hielo polar profundo es transparente, oscuro y protegido: una ventana natural para la tenue luz azul.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-grid">
+    <h2 class="flourish" id="h-grid"><span class="step__num">Paso 3</span> La cuadrícula vista desde arriba</h2>
+    <p>Entre 2004 y diciembre de 2010, los equipos usaron agua caliente para derretir 86 agujeros, cada uno de más de 2,4 km de profundidad. En cada uno bajaron una <dfn>cadena</dfn>: un cable con 60 sensores. Luego el agua se congeló a su alrededor para siempre.</p>
+    <figure class="fig">
+      <img src="../../site/art/explainer-floor.svg" width="900" height="760" alt="El detector visto desde arriba. 78 cadenas, dibujadas como puntos azules, forman una cuadrícula hexagonal, cada una a 125 metros de sus vecinas. En el medio, 8 cadenas de DeepCore, dibujadas como contornos hexagonales verdes, están más juntas. Una barra abajo a la izquierda marca 125 metros.">
+      <figcaption>
+        <ul class="linekey" aria-label="Clave del dibujo">
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw-shape sw-shape--e" cx="24" cy="8" r="6"/></svg>Una cadena estándar (78)</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><polygon class="sw-hex" points="24,1 30,4.5 30,11.5 24,15 18,11.5 18,4.5"/></svg>Una cadena de DeepCore (8)</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--soft" d="M4 8H44M4 3v10M44 3v10"/></svg>125 metros</li>
+        </ul>
+        Dibujada de forma regular. La cuadrícula real es un poco desigual, y esto es un esquema, no un mapa.
+      </figcaption>
+    </figure>
+    <dl class="tally">
+      <div><dt>Cadenas</dt><dd>86 (78 estándar, 8 de DeepCore)</dd></div>
+      <div><dt>Sensores en el hielo</dt><dd>5.160 (60 en cada cadena)</dd></div>
+      <div><dt>Entre cadenas</dt><dd>125 m (DeepCore: unos 72 m)</dd></div>
+      <div><dt>Entre sensores de una cadena</dt><dd>17 m (los 50 más bajos de DeepCore: 7 m)</dd></div>
+      <div><dt>Profundidad de los sensores</dt><dd>de 1.450 a 2.450 m</dd></div>
+    </dl>
+    <p>Cada <dfn>sensor</dfn> es una esfera de vidrio. Adentro, un detector de luz de 10 pulgadas (un tubo fotomultiplicador) cuenta la luz que le llega, y la electrónica registra cuándo llegó. En la superficie, 162 tanques llenos de hielo llamados <dfn>IceTop</dfn> captan las lluvias de partículas que los rayos cósmicos producen en el aire.</p>
+    <p>La cuadrícula tiene un problema de huecos: un neutrino podría chocar en cualquier parte, pero los sensores están a 17 m entre sí a lo largo de una cadena y a 125 m de una cadena a otra. Así que ningún sensor ve al neutrino directamente. Ven su luz, repartida en cientos de metros. El patrón que deja esa luz es el siguiente paso.</p>
+    <p class="keep"><span class="keep__label">Para recordar</span> 86 cadenas en una cuadrícula hexagonal, 60 sensores en cada una: IceCube ve un neutrino solo a través del patrón de luz en sus sensores.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-shapes">
+    <h2 class="flourish" id="h-shapes"><span class="step__num">Paso 4</span> Dos formas de luz</h2>
+    <p>Cuando un neutrino sí choca con algo en el hielo, produce partículas cargadas muy rápidas, y estas emiten luz azul (<a href="neutrino-journey.html#h-ice">El viaje de un neutrino, paso 5</a>, muestra cómo). La luz deja una de dos formas principales:</p>
+    <ul>
+      <li><strong>Una traza.</strong> Un neutrino muónico puede producir un <dfn>muón</dfn>, un primo más pesado del electrón. A estas energías recorre el hielo en línea recta por un kilómetro o más y deja una línea de luz.</li>
+      <li><strong>Una cascada.</strong> Otros choques sueltan toda su energía en un solo lugar, de unos diez metros de largo. La luz se expande desde ahí como un resplandor redondo. IceCube también las llama <dfn>lluvias</dfn>.</li>
+    </ul>
+    <figure class="fig fig--motion">
+      <img src="../../site/art/explainer-shapes.svg" data-still="../../site/art/explainer-shapes-still.svg" width="1200" height="470" alt="Tres paneles, cada uno un corte del detector con siete cadenas verticales. A la izquierda, una traza: los sensores se encienden a lo largo de una línea recta, primero en dorado pálido y luego en azul, con una línea punteada que marca el camino del muón. En el medio, una cascada: los sensores se encienden en un resplandor redondo alrededor de un punto, más grandes en el centro. A la derecha, una cascada doble: dos resplandores redondos, uno después del otro.">
+      <figcaption>
+        <button type="button" class="btn btn--frame fig__pause" data-what="las dos formas de luz" hidden>Pausar</button>
+        <ul class="linekey" aria-label="Clave del dibujo">
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw-shape sw-shape--lamp" cx="14" cy="8" r="6"/><circle class="sw-shape sw-shape--e" cx="36" cy="8" r="6"/></svg>Se enciende primero (dorado pálido), después (azul)</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw-shape sw-shape--e" cx="10" cy="8" r="3"/><circle class="sw-shape sw-shape--e" cx="32" cy="8" r="7"/></svg>Círculo más grande: más luz</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><path class="sw sw--path" d="M3 8H45"/></svg>El camino del muón</li>
+        </ul>
+        De izquierda a derecha: una traza, una cascada y una cascada doble. Los sensores se encienden en el orden en que les llega la luz, muy en cámara lenta. Cada panel muestra unos 800 m de ancho.
+      </figcaption>
+    </figure>
+    <p><strong>Una tercera forma, poco común.</strong> Un neutrino tauónico puede producir un <dfn>tau</dfn>, que recorre un tramo corto y luego se desintegra. Eso deja dos resplandores: una <dfn>cascada doble</dfn>. En los eventos reales, los dos resplandores están a solo unos pocos metros o decenas de metros, mucho más cerca de lo que muestra el dibujo. Por eso son tan difíciles de detectar. En 2024, IceCube informó siete candidatos, hallados en casi 10 años de datos.</p>
+
+    <fieldset class="name-it">
+      <legend>Pruébalo: ¿qué forma tiene este evento?</legend>
+      <figure class="fig name-it__fig">
+        <img src="../../site/art/explainer-mystery.svg" width="420" height="470" alt="Un corte del detector con siete cadenas. Los sensores que se encendieron forman un solo resplandor redondo, más grandes en el centro y más pequeños hacia el borde, sin ninguna línea que lo atraviese.">
+      </figure>
+      <div class="name-it__pick">
+        <label class="choice"><input type="radio" name="shape" value="track"> Una traza</label>
+        <label class="choice"><input type="radio" name="shape" value="cascade"> Una cascada</label>
+        <label class="choice"><input type="radio" name="shape" value="double"> Una cascada doble</label>
+      </div>
+      <div role="status">
+      <p class="name-it__fb name-it__fb--yes" id="fb-yes"><strong>Sí, una cascada.</strong> Un solo resplandor redondo, más brillante en el centro, sin ninguna línea que lo atraviese.</p>
+      <p class="name-it__fb name-it__fb--no" id="fb-no"><strong>No exactamente.</strong> Busca una línea y luego cuenta los resplandores. Aquí no hay línea, y hay un solo resplandor.</p>
+      </div>
+    </fieldset>
+    <p class="keep"><span class="keep__label">Para recordar</span> Una traza es una línea de luz; una cascada es un resplandor redondo. La forma te dice qué tipo de choque fue.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-real">
+    <h2 class="flourish" id="h-real"><span class="step__num">Paso 5</span> ¿Cuál apunta a casa?</h2>
+    <p>La forma importa por una gran razón: la <strong>dirección</strong>. Una traza es una línea larga, así que su dirección es fácil de leer. Una cascada es un resplandor redondo, así que su dirección es apenas una estimación aproximada. Esta es la diferencia en datos reales.</p>
+    <p>IceCube ha publicado sus <dfn>eventos de alta energía que comienzan dentro del detector</dfn> (en inglés, <span lang="en">high-energy starting events</span>): 164 neutrinos que chocaron dentro del detector entre junio de 2010 y agosto de 2022. Para cada uno, da un mapa de la parte del cielo de donde pudo venir. Esta página dibuja el área que contiene la mitad de la probabilidad.</p>
+    <figure class="fig fig--motion">
+      <img src="../../site/art/explainer-sky.svg" data-still="../../site/art/explainer-sky-still.svg" width="1240" height="650" alt="Todo el cielo, dibujado como un óvalo. 55 eventos de traza son pequeños puntos dorado pálido, cada uno una cabeza de alfiler, porque la dirección de una traza se conoce con un margen de más o menos un grado. 109 eventos de cascada son anillos azules discontinuos y anchos, muchos de decenas de grados, porque la dirección de una cascada solo se conoce de forma aproximada. Los anillos se superponen tanto que cubren grandes partes del cielo.">
+      <figcaption>
+        <button type="button" class="btn btn--frame fig__pause" data-what="el cielo de eventos de traza" hidden>Pausar</button>
+        <ul class="linekey" aria-label="Clave del dibujo">
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw-shape sw-shape--lamp" cx="24" cy="8" r="6"/></svg>Una traza (55): su área de media probabilidad es más pequeña que el punto</li>
+          <li><svg viewBox="0 0 48 16" aria-hidden="true" focusable="false"><circle class="sw-ring" cx="24" cy="8" r="6"/></svg>Una cascada (109): su área de media probabilidad</li>
+        </ul>
+        Todo el cielo, con el ecuador celeste en el medio. Cada área está dibujada como un círculo del mismo tamaño que el mapa de IceCube para ese evento.
+      </figcaption>
+    </figure>
+    <div class="strip-wrap">
+      <figure class="strip">
+<!-- strip:start (written by scripts/make_explainer.py) -->
+<svg class="strip__svg" viewBox="0 0 1000 250" aria-hidden="true" focusable="false">
+<text class="strip__label" x="140" y="78" text-anchor="end" font-size="26">Trazas</text>
+<path class="strip__axis" d="M160 70H960"/>
+<circle class="strip__dot" cx="215.5" cy="58" r="6"/>
+<circle class="strip__dot" cx="220.8" cy="70" r="6"/>
+<circle class="strip__dot" cx="222.4" cy="82" r="6"/>
+<circle class="strip__dot" cx="222.6" cy="64" r="6"/>
+<circle class="strip__dot" cx="230.8" cy="76" r="6"/>
+<circle class="strip__dot" cx="233.8" cy="58" r="6"/>
+<circle class="strip__dot" cx="241.8" cy="70" r="6"/>
+<circle class="strip__dot" cx="250.4" cy="82" r="6"/>
+<circle class="strip__dot" cx="251.6" cy="64" r="6"/>
+<circle class="strip__dot" cx="273.3" cy="76" r="6"/>
+<circle class="strip__dot" cx="279.6" cy="58" r="6"/>
+<circle class="strip__dot" cx="285.4" cy="70" r="6"/>
+<circle class="strip__dot" cx="292.7" cy="82" r="6"/>
+<circle class="strip__dot" cx="302.5" cy="64" r="6"/>
+<circle class="strip__dot" cx="304.5" cy="76" r="6"/>
+<circle class="strip__dot" cx="308.7" cy="58" r="6"/>
+<circle class="strip__dot" cx="314.0" cy="70" r="6"/>
+<circle class="strip__dot" cx="319.3" cy="82" r="6"/>
+<circle class="strip__dot" cx="329.1" cy="64" r="6"/>
+<circle class="strip__dot" cx="332.9" cy="76" r="6"/>
+<circle class="strip__dot" cx="342.4" cy="58" r="6"/>
+<circle class="strip__dot" cx="352.3" cy="70" r="6"/>
+<circle class="strip__dot" cx="360.2" cy="82" r="6"/>
+<circle class="strip__dot" cx="365.3" cy="64" r="6"/>
+<circle class="strip__dot" cx="369.1" cy="76" r="6"/>
+<circle class="strip__dot" cx="372.4" cy="58" r="6"/>
+<circle class="strip__dot" cx="374.4" cy="70" r="6"/>
+<circle class="strip__dot" cx="375.7" cy="82" r="6"/>
+<circle class="strip__dot" cx="387.7" cy="64" r="6"/>
+<circle class="strip__dot" cx="393.5" cy="76" r="6"/>
+<circle class="strip__dot" cx="398.5" cy="58" r="6"/>
+<circle class="strip__dot" cx="401.3" cy="70" r="6"/>
+<circle class="strip__dot" cx="406.2" cy="82" r="6"/>
+<circle class="strip__dot" cx="407.3" cy="64" r="6"/>
+<circle class="strip__dot" cx="410.9" cy="76" r="6"/>
+<circle class="strip__dot" cx="412.6" cy="58" r="6"/>
+<circle class="strip__dot" cx="417.6" cy="70" r="6"/>
+<circle class="strip__dot" cx="426.8" cy="82" r="6"/>
+<circle class="strip__dot" cx="436.1" cy="64" r="6"/>
+<circle class="strip__dot" cx="450.1" cy="76" r="6"/>
+<circle class="strip__dot" cx="466.2" cy="58" r="6"/>
+<circle class="strip__dot" cx="490.6" cy="70" r="6"/>
+<circle class="strip__dot" cx="492.2" cy="82" r="6"/>
+<circle class="strip__dot" cx="520.1" cy="64" r="6"/>
+<circle class="strip__dot" cx="524.1" cy="76" r="6"/>
+<circle class="strip__dot" cx="536.4" cy="58" r="6"/>
+<circle class="strip__dot" cx="545.2" cy="70" r="6"/>
+<circle class="strip__dot" cx="575.1" cy="82" r="6"/>
+<circle class="strip__dot" cx="583.4" cy="64" r="6"/>
+<circle class="strip__dot" cx="583.7" cy="76" r="6"/>
+<circle class="strip__dot" cx="586.8" cy="58" r="6"/>
+<circle class="strip__dot" cx="601.8" cy="70" r="6"/>
+<circle class="strip__dot" cx="613.5" cy="82" r="6"/>
+<circle class="strip__dot" cx="636.7" cy="64" r="6"/>
+<circle class="strip__dot" cx="719.3" cy="76" r="6"/>
+<text class="strip__label" x="140" y="158" text-anchor="end" font-size="26">Cascadas</text>
+<path class="strip__axis" d="M160 150H960"/>
+<circle class="strip__ring" cx="504.9" cy="138" r="6"/>
+<circle class="strip__ring" cx="521.4" cy="150" r="6"/>
+<circle class="strip__ring" cx="544.6" cy="162" r="6"/>
+<circle class="strip__ring" cx="572.3" cy="144" r="6"/>
+<circle class="strip__ring" cx="574.7" cy="156" r="6"/>
+<circle class="strip__ring" cx="575.1" cy="138" r="6"/>
+<circle class="strip__ring" cx="580.9" cy="150" r="6"/>
+<circle class="strip__ring" cx="581.0" cy="162" r="6"/>
+<circle class="strip__ring" cx="584.6" cy="144" r="6"/>
+<circle class="strip__ring" cx="590.0" cy="156" r="6"/>
+<circle class="strip__ring" cx="593.5" cy="138" r="6"/>
+<circle class="strip__ring" cx="598.9" cy="150" r="6"/>
+<circle class="strip__ring" cx="602.6" cy="162" r="6"/>
+<circle class="strip__ring" cx="608.9" cy="144" r="6"/>
+<circle class="strip__ring" cx="612.3" cy="156" r="6"/>
+<circle class="strip__ring" cx="612.9" cy="138" r="6"/>
+<circle class="strip__ring" cx="618.5" cy="150" r="6"/>
+<circle class="strip__ring" cx="619.0" cy="162" r="6"/>
+<circle class="strip__ring" cx="619.5" cy="144" r="6"/>
+<circle class="strip__ring" cx="620.3" cy="156" r="6"/>
+<circle class="strip__ring" cx="620.4" cy="138" r="6"/>
+<circle class="strip__ring" cx="623.6" cy="150" r="6"/>
+<circle class="strip__ring" cx="644.3" cy="162" r="6"/>
+<circle class="strip__ring" cx="645.3" cy="144" r="6"/>
+<circle class="strip__ring" cx="646.1" cy="156" r="6"/>
+<circle class="strip__ring" cx="647.4" cy="138" r="6"/>
+<circle class="strip__ring" cx="650.0" cy="150" r="6"/>
+<circle class="strip__ring" cx="651.0" cy="162" r="6"/>
+<circle class="strip__ring" cx="652.5" cy="144" r="6"/>
+<circle class="strip__ring" cx="653.0" cy="156" r="6"/>
+<circle class="strip__ring" cx="653.0" cy="138" r="6"/>
+<circle class="strip__ring" cx="653.7" cy="150" r="6"/>
+<circle class="strip__ring" cx="655.4" cy="162" r="6"/>
+<circle class="strip__ring" cx="655.9" cy="144" r="6"/>
+<circle class="strip__ring" cx="660.6" cy="156" r="6"/>
+<circle class="strip__ring" cx="663.9" cy="138" r="6"/>
+<circle class="strip__ring" cx="664.6" cy="150" r="6"/>
+<circle class="strip__ring" cx="670.0" cy="162" r="6"/>
+<circle class="strip__ring" cx="676.3" cy="144" r="6"/>
+<circle class="strip__ring" cx="676.9" cy="156" r="6"/>
+<circle class="strip__ring" cx="678.8" cy="138" r="6"/>
+<circle class="strip__ring" cx="680.8" cy="150" r="6"/>
+<circle class="strip__ring" cx="682.3" cy="162" r="6"/>
+<circle class="strip__ring" cx="682.5" cy="144" r="6"/>
+<circle class="strip__ring" cx="682.9" cy="156" r="6"/>
+<circle class="strip__ring" cx="685.7" cy="138" r="6"/>
+<circle class="strip__ring" cx="686.7" cy="150" r="6"/>
+<circle class="strip__ring" cx="688.7" cy="162" r="6"/>
+<circle class="strip__ring" cx="689.1" cy="144" r="6"/>
+<circle class="strip__ring" cx="693.0" cy="156" r="6"/>
+<circle class="strip__ring" cx="695.2" cy="138" r="6"/>
+<circle class="strip__ring" cx="699.1" cy="150" r="6"/>
+<circle class="strip__ring" cx="706.6" cy="162" r="6"/>
+<circle class="strip__ring" cx="708.5" cy="144" r="6"/>
+<circle class="strip__ring" cx="712.0" cy="156" r="6"/>
+<circle class="strip__ring" cx="712.8" cy="138" r="6"/>
+<circle class="strip__ring" cx="714.1" cy="150" r="6"/>
+<circle class="strip__ring" cx="717.4" cy="162" r="6"/>
+<circle class="strip__ring" cx="719.5" cy="144" r="6"/>
+<circle class="strip__ring" cx="721.3" cy="156" r="6"/>
+<circle class="strip__ring" cx="721.7" cy="138" r="6"/>
+<circle class="strip__ring" cx="724.4" cy="150" r="6"/>
+<circle class="strip__ring" cx="727.5" cy="162" r="6"/>
+<circle class="strip__ring" cx="727.6" cy="144" r="6"/>
+<circle class="strip__ring" cx="728.7" cy="156" r="6"/>
+<circle class="strip__ring" cx="730.6" cy="138" r="6"/>
+<circle class="strip__ring" cx="737.0" cy="150" r="6"/>
+<circle class="strip__ring" cx="738.8" cy="162" r="6"/>
+<circle class="strip__ring" cx="744.4" cy="144" r="6"/>
+<circle class="strip__ring" cx="746.9" cy="156" r="6"/>
+<circle class="strip__ring" cx="747.0" cy="138" r="6"/>
+<circle class="strip__ring" cx="747.5" cy="150" r="6"/>
+<circle class="strip__ring" cx="749.4" cy="162" r="6"/>
+<circle class="strip__ring" cx="751.0" cy="144" r="6"/>
+<circle class="strip__ring" cx="756.6" cy="156" r="6"/>
+<circle class="strip__ring" cx="757.5" cy="138" r="6"/>
+<circle class="strip__ring" cx="762.1" cy="150" r="6"/>
+<circle class="strip__ring" cx="762.8" cy="162" r="6"/>
+<circle class="strip__ring" cx="764.1" cy="144" r="6"/>
+<circle class="strip__ring" cx="764.7" cy="156" r="6"/>
+<circle class="strip__ring" cx="767.2" cy="138" r="6"/>
+<circle class="strip__ring" cx="769.4" cy="150" r="6"/>
+<circle class="strip__ring" cx="770.6" cy="162" r="6"/>
+<circle class="strip__ring" cx="770.7" cy="144" r="6"/>
+<circle class="strip__ring" cx="773.8" cy="156" r="6"/>
+<circle class="strip__ring" cx="784.1" cy="138" r="6"/>
+<circle class="strip__ring" cx="788.4" cy="150" r="6"/>
+<circle class="strip__ring" cx="795.9" cy="162" r="6"/>
+<circle class="strip__ring" cx="799.7" cy="144" r="6"/>
+<circle class="strip__ring" cx="802.1" cy="156" r="6"/>
+<circle class="strip__ring" cx="807.6" cy="138" r="6"/>
+<circle class="strip__ring" cx="813.9" cy="150" r="6"/>
+<circle class="strip__ring" cx="820.8" cy="162" r="6"/>
+<circle class="strip__ring" cx="826.4" cy="144" r="6"/>
+<circle class="strip__ring" cx="827.0" cy="156" r="6"/>
+<circle class="strip__ring" cx="836.5" cy="138" r="6"/>
+<circle class="strip__ring" cx="845.5" cy="150" r="6"/>
+<circle class="strip__ring" cx="845.8" cy="162" r="6"/>
+<circle class="strip__ring" cx="854.4" cy="144" r="6"/>
+<circle class="strip__ring" cx="864.1" cy="156" r="6"/>
+<circle class="strip__ring" cx="864.2" cy="138" r="6"/>
+<circle class="strip__ring" cx="867.3" cy="150" r="6"/>
+<circle class="strip__ring" cx="870.1" cy="162" r="6"/>
+<circle class="strip__ring" cx="870.5" cy="144" r="6"/>
+<circle class="strip__ring" cx="887.4" cy="156" r="6"/>
+<circle class="strip__ring" cx="887.5" cy="138" r="6"/>
+<circle class="strip__ring" cx="917.4" cy="150" r="6"/>
+<circle class="strip__ring" cx="917.8" cy="162" r="6"/>
+<circle class="strip__ring" cx="921.4" cy="144" r="6"/>
+<path class="strip__tick" d="M216.9 190V204"/>
+<text class="strip__label" x="216.9" y="234" text-anchor="middle" font-size="24">0,3°</text>
+<path class="strip__tick" d="M385.7 190V204"/>
+<text class="strip__label" x="385.7" y="234" text-anchor="middle" font-size="24">1°</text>
+<path class="strip__tick" d="M539.8 190V204"/>
+<text class="strip__label" x="539.8" y="234" text-anchor="middle" font-size="24">3°</text>
+<path class="strip__tick" d="M708.7 190V204"/>
+<text class="strip__label" x="708.7" y="234" text-anchor="middle" font-size="24">10°</text>
+<path class="strip__tick" d="M862.8 190V204"/>
+<text class="strip__label" x="862.8" y="234" text-anchor="middle" font-size="24">30°</text>
+</svg>
+<!-- strip:end -->
+        <figcaption class="sr">El radio de media probabilidad de cada evento, en una escala de 0,2 a 60 grados. Los números están en la lista de abajo.</figcaption>
+      </figure>
+    </div>
+    <dl class="tally">
+      <div><dt>Trazas: la mitad de la probabilidad cae dentro de (radio típico)</dt><dd>0,9° (41 de 55 por debajo de 2°)</dd></div>
+      <div><dt>Cascadas: la mitad de la probabilidad cae dentro de (radio típico)</dt><dd>10° (55 de 109 con 10° o más)</dd></div>
+      <div><dt>Cielo cubierto por un área típica de media probabilidad</dt><dd>traza: unos 3 grados cuadrados; cascada: unos 330</dd></div>
+    </dl>
+    <p>Como referencia, la luna llena mide más o menos medio grado. El área de una traza típica es del tamaño de unas 14 lunas llenas. La de una cascada típica podría contener más de 1.500.</p>
+
+    <fieldset class="look look--send" data-announce="send-">
+      <legend>Un telescopio puede mirar una zona del cielo de alrededor de 1° de ancho. ¿Tras qué evento lo enviarías?</legend>
+      <label class="choice"><input type="radio" name="send" value="track"> <span><strong>Evento 130</strong>, 4 de enero de 2019: una traza, unos 38 TeV, la mitad de la probabilidad dentro de 0,9°</span></label>
+      <label class="choice"><input type="radio" name="send" value="cascade"> <span><strong>Evento 176</strong>, 28 de julio de 2022: una cascada, unos 54 TeV, la mitad de la probabilidad dentro de 10°</span></label>
+      <p class="look__hint">Elige uno para ver qué pasa.</p>
+      <div class="look__result" id="send-track">
+        <p><strong>Una buena apuesta.</strong> El área de media probabilidad de la traza es un círculo de unos 2° de ancho. Con unas cuatro miradas del telescopio se cubre. Si algo se encendiera ahí, tendrías una posibilidad real de verlo.</p>
+        <p>Por eso la mayoría de las alertas en tiempo real de IceCube son trazas. Sus alertas Oro y Bronce (<span lang="en">Gold</span> y <span lang="en">Bronze</span>) son todas trazas, enviadas con círculos de entre un cuarto y tres cuartos de grado de radio. Desde 2020 también envía alertas de cascadas, pero sus círculos van de unos 2° a 20° de radio.</p>
+      </div>
+      <div class="look__result" id="send-cascade">
+        <p><strong>Una búsqueda larga.</strong> El área de media probabilidad de la cascada es un círculo de unos 20° de ancho. Harían falta más de 400 miradas del telescopio para cubrirla, y encontrarías muchísimas cosas sin relación en el camino.</p>
+        <p>Las cascadas igual son valiosas. Toda su energía queda dentro del detector, así que IceCube puede medirla bien, y una mayor parte de ellas viene del espacio profundo. Sirven para contar y pesar. Las trazas son mejores para apuntar.</p>
+      </div>
+    </fieldset>
+    <details class="reveal">
+      <summary>Los 164 eventos en una tabla</summary>
+      <div class="reveal__body table-wrap">
+        <table class="events">
+          <caption>Los eventos de alta energía que comienzan dentro del detector de IceCube, de junio de 2010 a agosto de 2022, con los radios de media probabilidad y de nueve en diez calculados por esta página</caption>
+          <thead><tr><th scope="col">Evento</th><th scope="col">Fecha</th><th scope="col">Forma</th><th scope="col" class="num">Radio de media probabilidad</th><th scope="col" class="num">Radio de nueve en diez</th><th scope="col" class="num">Energía observada (TeV)</th></tr></thead>
+          <tbody>
+<!-- events:start (written by scripts/make_explainer.py) -->
+<tr><th scope="row" data-label="Evento">1</th><td data-label="Fecha">2010-06-04</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">30,3°</td><td class="num" data-label="Radio de nueve en diez">69,5°</td><td class="num" data-label="Energía observada (TeV)">45</td></tr>
+<tr><th scope="row" data-label="Evento">2</th><td data-label="Fecha">2010-06-04</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">13,1°</td><td class="num" data-label="Radio de nueve en diez">22,7°</td><td class="num" data-label="Energía observada (TeV)">102</td></tr>
+<tr><th scope="row" data-label="Evento">3</th><td data-label="Fecha">2010-09-12</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,4°</td><td class="num" data-label="Radio de nueve en diez">2,6°</td><td class="num" data-label="Energía observada (TeV)">67</td></tr>
+<tr><th scope="row" data-label="Evento">4</th><td data-label="Fecha">2010-10-08</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">4,4°</td><td class="num" data-label="Radio de nueve en diez">8,0°</td><td class="num" data-label="Energía observada (TeV)">144</td></tr>
+<tr><th scope="row" data-label="Evento">7</th><td data-label="Fecha">2011-01-10</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">31,0°</td><td class="num" data-label="Radio de nueve en diez">53,6°</td><td class="num" data-label="Energía observada (TeV)">30</td></tr>
+<tr><th scope="row" data-label="Evento">8</th><td data-label="Fecha">2011-02-16</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,3°</td><td class="num" data-label="Radio de nueve en diez">2,3°</td><td class="num" data-label="Energía observada (TeV)">20</td></tr>
+<tr><th scope="row" data-label="Evento">9</th><td data-label="Fecha">2011-05-04</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">45,6°</td><td class="num" data-label="Radio de nueve en diez">81,5°</td><td class="num" data-label="Energía observada (TeV)">55</td></tr>
+<tr><th scope="row" data-label="Evento">10</th><td data-label="Fecha">2011-05-14</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">4,1°</td><td class="num" data-label="Radio de nueve en diez">7,5°</td><td class="num" data-label="Energía observada (TeV)">84</td></tr>
+<tr><th scope="row" data-label="Evento">11</th><td data-label="Fecha">2011-06-02</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">15,9°</td><td class="num" data-label="Radio de nueve en diez">29,7°</td><td class="num" data-label="Energía observada (TeV)">80</td></tr>
+<tr><th scope="row" data-label="Evento">12</th><td data-label="Fecha">2011-06-27</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">9,1°</td><td class="num" data-label="Radio de nueve en diez">16,7°</td><td class="num" data-label="Energía observada (TeV)">78</td></tr>
+<tr><th scope="row" data-label="Evento">13</th><td data-label="Fecha">2011-07-14</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">2,1°</td><td class="num" data-label="Radio de nueve en diez">3,9°</td><td class="num" data-label="Energía observada (TeV)">256</td></tr>
+<tr><th scope="row" data-label="Evento">14</th><td data-label="Fecha">2011-08-09</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">5,3°</td><td class="num" data-label="Radio de nueve en diez">9,7°</td><td class="num" data-label="Energía observada (TeV)">943</td></tr>
+<tr><th scope="row" data-label="Evento">15</th><td data-label="Fecha">2011-08-10</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">10,9°</td><td class="num" data-label="Radio de nueve en diez">18,8°</td><td class="num" data-label="Energía observada (TeV)">54</td></tr>
+<tr><th scope="row" data-label="Evento">16</th><td data-label="Fecha">2011-08-25</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">11,4°</td><td class="num" data-label="Radio de nueve en diez">21,2°</td><td class="num" data-label="Energía observada (TeV)">27</td></tr>
+<tr><th scope="row" data-label="Evento">17</th><td data-label="Fecha">2011-08-27</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,7°</td><td class="num" data-label="Radio de nueve en diez">16,0°</td><td class="num" data-label="Energía observada (TeV)">174</td></tr>
+<tr><th scope="row" data-label="Evento">18</th><td data-label="Fecha">2011-12-28</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,2°</td><td class="num" data-label="Radio de nueve en diez">2,2°</td><td class="num" data-label="Energía observada (TeV)">33</td></tr>
+<tr><th scope="row" data-label="Evento">19</th><td data-label="Fecha">2011-12-30</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,4°</td><td class="num" data-label="Radio de nueve en diez">11,7°</td><td class="num" data-label="Energía observada (TeV)">64</td></tr>
+<tr><th scope="row" data-label="Evento">20</th><td data-label="Fecha">2012-01-03</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">4,9°</td><td class="num" data-label="Radio de nueve en diez">8,9°</td><td class="num" data-label="Energía observada (TeV)">1.193</td></tr>
+<tr><th scope="row" data-label="Evento">21</th><td data-label="Fecha">2012-01-10</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">26,5°</td><td class="num" data-label="Radio de nueve en diez">52,9°</td><td class="num" data-label="Energía observada (TeV)">27</td></tr>
+<tr><th scope="row" data-label="Evento">22</th><td data-label="Fecha">2012-01-15</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">4,6°</td><td class="num" data-label="Radio de nueve en diez">8,3°</td><td class="num" data-label="Energía observada (TeV)">195</td></tr>
+<tr><th scope="row" data-label="Evento">23</th><td data-label="Fecha">2012-01-23</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">3,9°</td><td class="num" data-label="Radio de nueve en diez">7,0°</td><td class="num" data-label="Energía observada (TeV)">81</td></tr>
+<tr><th scope="row" data-label="Evento">24</th><td data-label="Fecha">2012-01-24</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">22,2°</td><td class="num" data-label="Radio de nueve en diez">43,1°</td><td class="num" data-label="Energía observada (TeV)">27</td></tr>
+<tr><th scope="row" data-label="Evento">25</th><td data-label="Fecha">2012-02-09</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">31,7°</td><td class="num" data-label="Radio de nueve en diez">55,1°</td><td class="num" data-label="Energía observada (TeV)">36</td></tr>
+<tr><th scope="row" data-label="Evento">26</th><td data-label="Fecha">2012-02-22</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">13,2°</td><td class="num" data-label="Radio de nueve en diez">24,8°</td><td class="num" data-label="Energía observada (TeV)">168</td></tr>
+<tr><th scope="row" data-label="Evento">27</th><td data-label="Fecha">2012-03-22</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,5°</td><td class="num" data-label="Radio de nueve en diez">15,6°</td><td class="num" data-label="Energía observada (TeV)">51</td></tr>
+<tr><th scope="row" data-label="Evento">28</th><td data-label="Fecha">2012-05-01</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,8°</td><td class="num" data-label="Radio de nueve en diez">1,5°</td><td class="num" data-label="Energía observada (TeV)">48</td></tr>
+<tr><th scope="row" data-label="Evento">29</th><td data-label="Fecha">2012-06-30</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,7°</td><td class="num" data-label="Radio de nueve en diez">12,3°</td><td class="num" data-label="Energía observada (TeV)">29</td></tr>
+<tr><th scope="row" data-label="Evento">30</th><td data-label="Fecha">2012-07-07</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">5,3°</td><td class="num" data-label="Radio de nueve en diez">9,7°</td><td class="num" data-label="Energía observada (TeV)">121</td></tr>
+<tr><th scope="row" data-label="Evento">31</th><td data-label="Fecha">2012-09-06</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">35,8°</td><td class="num" data-label="Radio de nueve en diez">63,9°</td><td class="num" data-label="Energía observada (TeV)">35</td></tr>
+<tr><th scope="row" data-label="Evento">33</th><td data-label="Fecha">2012-10-21</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,9°</td><td class="num" data-label="Radio de nueve en diez">12,5°</td><td class="num" data-label="Energía observada (TeV)">302</td></tr>
+<tr><th scope="row" data-label="Evento">34</th><td data-label="Fecha">2012-10-28</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">35,8°</td><td class="num" data-label="Radio de nueve en diez">66,0°</td><td class="num" data-label="Energía observada (TeV)">40</td></tr>
+<tr><th scope="row" data-label="Evento">35</th><td data-label="Fecha">2012-12-04</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">5,3°</td><td class="num" data-label="Radio de nueve en diez">9,7°</td><td class="num" data-label="Energía observada (TeV)">2.075</td></tr>
+<tr><th scope="row" data-label="Evento">36</th><td data-label="Fecha">2013-01-16</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">19,5°</td><td class="num" data-label="Radio de nueve en diez">45,3°</td><td class="num" data-label="Energía observada (TeV)">25</td></tr>
+<tr><th scope="row" data-label="Evento">37</th><td data-label="Fecha">2013-04-08</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,9°</td><td class="num" data-label="Radio de nueve en diez">1,7°</td><td class="num" data-label="Energía observada (TeV)">24</td></tr>
+<tr><th scope="row" data-label="Evento">38</th><td data-label="Fecha">2013-06-27</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,6°</td><td class="num" data-label="Radio de nueve en diez">1,0°</td><td class="num" data-label="Energía observada (TeV)">167</td></tr>
+<tr><th scope="row" data-label="Evento">39</th><td data-label="Fecha">2013-07-07</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,3°</td><td class="num" data-label="Radio de nueve en diez">15,2°</td><td class="num" data-label="Energía observada (TeV)">94</td></tr>
+<tr><th scope="row" data-label="Evento">40</th><td data-label="Fecha">2013-07-28</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">5,0°</td><td class="num" data-label="Radio de nueve en diez">9,2°</td><td class="num" data-label="Energía observada (TeV)">138</td></tr>
+<tr><th scope="row" data-label="Evento">41</th><td data-label="Fecha">2013-11-07</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,9°</td><td class="num" data-label="Radio de nueve en diez">16,2°</td><td class="num" data-label="Energía observada (TeV)">74</td></tr>
+<tr><th scope="row" data-label="Evento">43</th><td data-label="Fecha">2013-12-02</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">15,4°</td><td class="num" data-label="Radio de nueve en diez">28,3°</td><td class="num" data-label="Energía observada (TeV)">29</td></tr>
+<tr><th scope="row" data-label="Evento">44</th><td data-label="Fecha">2014-01-14</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">2,1°</td><td class="num" data-label="Radio de nueve en diez">3,8°</td><td class="num" data-label="Energía observada (TeV)">71</td></tr>
+<tr><th scope="row" data-label="Evento">45</th><td data-label="Fecha">2014-01-22</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,3°</td><td class="num" data-label="Radio de nueve en diez">0,5°</td><td class="num" data-label="Energía observada (TeV)">320</td></tr>
+<tr><th scope="row" data-label="Evento">46</th><td data-label="Fecha">2014-01-31</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">4,3°</td><td class="num" data-label="Radio de nueve en diez">7,8°</td><td class="num" data-label="Energía observada (TeV)">137</td></tr>
+<tr><th scope="row" data-label="Evento">47</th><td data-label="Fecha">2014-02-16</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,2°</td><td class="num" data-label="Radio de nueve en diez">15,0°</td><td class="num" data-label="Energía observada (TeV)">63</td></tr>
+<tr><th scope="row" data-label="Evento">48</th><td data-label="Fecha">2014-02-17</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,7°</td><td class="num" data-label="Radio de nueve en diez">12,3°</td><td class="num" data-label="Energía observada (TeV)">99</td></tr>
+<tr><th scope="row" data-label="Evento">49</th><td data-label="Fecha">2014-03-06</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">23,1°</td><td class="num" data-label="Radio de nueve en diez">42,7°</td><td class="num" data-label="Energía observada (TeV)">55</td></tr>
+<tr><th scope="row" data-label="Evento">50</th><td data-label="Fecha">2014-03-21</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">11,7°</td><td class="num" data-label="Radio de nueve en diez">21,9°</td><td class="num" data-label="Energía observada (TeV)">20</td></tr>
+<tr><th scope="row" data-label="Evento">51</th><td data-label="Fecha">2014-04-12</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">11,5°</td><td class="num" data-label="Radio de nueve en diez">20,6°</td><td class="num" data-label="Energía observada (TeV)">57</td></tr>
+<tr><th scope="row" data-label="Evento">52</th><td data-label="Fecha">2014-04-16</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,7°</td><td class="num" data-label="Radio de nueve en diez">15,9°</td><td class="num" data-label="Energía observada (TeV)">138</td></tr>
+<tr><th scope="row" data-label="Evento">54</th><td data-label="Fecha">2014-04-22</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,8°</td><td class="num" data-label="Radio de nueve en diez">12,4°</td><td class="num" data-label="Energía observada (TeV)">46</td></tr>
+<tr><th scope="row" data-label="Evento">56</th><td data-label="Fecha">2014-06-09</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">5,3°</td><td class="num" data-label="Radio de nueve en diez">9,6°</td><td class="num" data-label="Energía observada (TeV)">103</td></tr>
+<tr><th scope="row" data-label="Evento">57</th><td data-label="Fecha">2014-06-22</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">14,8°</td><td class="num" data-label="Radio de nueve en diez">27,4°</td><td class="num" data-label="Energía observada (TeV)">130</td></tr>
+<tr><th scope="row" data-label="Evento">58</th><td data-label="Fecha">2014-07-21</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">3,1°</td><td class="num" data-label="Radio de nueve en diez">5,7°</td><td class="num" data-label="Energía observada (TeV)">46</td></tr>
+<tr><th scope="row" data-label="Evento">59</th><td data-label="Fecha">2014-09-22</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">4,0°</td><td class="num" data-label="Radio de nueve en diez">7,3°</td><td class="num" data-label="Energía observada (TeV)">116</td></tr>
+<tr><th scope="row" data-label="Evento">60</th><td data-label="Fecha">2014-10-01</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">13,5°</td><td class="num" data-label="Radio de nueve en diez">24,3°</td><td class="num" data-label="Energía observada (TeV)">90</td></tr>
+<tr><th scope="row" data-label="Evento">64</th><td data-label="Fecha">2015-01-14</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">11,0°</td><td class="num" data-label="Radio de nueve en diez">18,8°</td><td class="num" data-label="Energía observada (TeV)">66</td></tr>
+<tr><th scope="row" data-label="Evento">65</th><td data-label="Fecha">2015-01-29</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">31,6°</td><td class="num" data-label="Radio de nueve en diez">61,2°</td><td class="num" data-label="Energía observada (TeV)">37</td></tr>
+<tr><th scope="row" data-label="Evento">66</th><td data-label="Fecha">2015-01-31</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">17,7°</td><td class="num" data-label="Radio de nueve en diez">27,9°</td><td class="num" data-label="Energía observada (TeV)">83</td></tr>
+<tr><th scope="row" data-label="Evento">67</th><td data-label="Fecha">2015-02-26</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,6°</td><td class="num" data-label="Radio de nueve en diez">12,0°</td><td class="num" data-label="Energía observada (TeV)">156</td></tr>
+<tr><th scope="row" data-label="Evento">68</th><td data-label="Fecha">2015-02-28</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,3°</td><td class="num" data-label="Radio de nueve en diez">15,1°</td><td class="num" data-label="Energía observada (TeV)">61</td></tr>
+<tr><th scope="row" data-label="Evento">70</th><td data-label="Fecha">2015-04-22</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">7,3°</td><td class="num" data-label="Radio de nueve en diez">13,2°</td><td class="num" data-label="Energía observada (TeV)">92</td></tr>
+<tr><th scope="row" data-label="Evento">71</th><td data-label="Fecha">2015-04-28</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,5°</td><td class="num" data-label="Radio de nueve en diez">0,9°</td><td class="num" data-label="Energía observada (TeV)">70</td></tr>
+<tr><th scope="row" data-label="Evento">72</th><td data-label="Fecha">2015-05-02</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">12,4°</td><td class="num" data-label="Radio de nueve en diez">23,0°</td><td class="num" data-label="Energía observada (TeV)">35</td></tr>
+<tr><th scope="row" data-label="Evento">74</th><td data-label="Fecha">2015-05-15</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">2,6°</td><td class="num" data-label="Radio de nueve en diez">4,8°</td><td class="num" data-label="Energía observada (TeV)">36</td></tr>
+<tr><th scope="row" data-label="Evento">75</th><td data-label="Fecha">2015-05-26</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">12,9°</td><td class="num" data-label="Radio de nueve en diez">23,6°</td><td class="num" data-label="Energía observada (TeV)">154</td></tr>
+<tr><th scope="row" data-label="Evento">76</th><td data-label="Fecha">2015-09-11</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,3°</td><td class="num" data-label="Radio de nueve en diez">2,4°</td><td class="num" data-label="Energía observada (TeV)">118</td></tr>
+<tr><th scope="row" data-label="Evento">77</th><td data-label="Fecha">2015-09-20</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,7°</td><td class="num" data-label="Radio de nueve en diez">1,2°</td><td class="num" data-label="Energía observada (TeV)">38</td></tr>
+<tr><th scope="row" data-label="Evento">78</th><td data-label="Fecha">2015-12-07</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,2°</td><td class="num" data-label="Radio de nueve en diez">2,2°</td><td class="num" data-label="Energía observada (TeV)">52</td></tr>
+<tr><th scope="row" data-label="Evento">79</th><td data-label="Fecha">2015-12-09</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">10,6°</td><td class="num" data-label="Radio de nueve en diez">18,9°</td><td class="num" data-label="Energía observada (TeV)">154</td></tr>
+<tr><th scope="row" data-label="Evento">80</th><td data-label="Fecha">2015-12-30</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,1°</td><td class="num" data-label="Radio de nueve en diez">14,8°</td><td class="num" data-label="Energía observada (TeV)">73</td></tr>
+<tr><th scope="row" data-label="Evento">81</th><td data-label="Fecha">2016-04-02</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,2°</td><td class="num" data-label="Radio de nueve en diez">2,1°</td><td class="num" data-label="Energía observada (TeV)">99</td></tr>
+<tr><th scope="row" data-label="Evento">82</th><td data-label="Fecha">2016-04-27</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,3°</td><td class="num" data-label="Radio de nueve en diez">0,6°</td><td class="num" data-label="Energía observada (TeV)">121</td></tr>
+<tr><th scope="row" data-label="Evento">83</th><td data-label="Fecha">2016-06-10</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">28,3°</td><td class="num" data-label="Radio de nueve en diez">49,4°</td><td class="num" data-label="Energía observada (TeV)">48</td></tr>
+<tr><th scope="row" data-label="Evento">84</th><td data-label="Fecha">2016-07-11</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,0°</td><td class="num" data-label="Radio de nueve en diez">14,5°</td><td class="num" data-label="Energía observada (TeV)">672</td></tr>
+<tr><th scope="row" data-label="Evento">85</th><td data-label="Fecha">2016-07-16</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">5,3°</td><td class="num" data-label="Radio de nueve en diez">9,6°</td><td class="num" data-label="Energía observada (TeV)">52</td></tr>
+<tr><th scope="row" data-label="Evento">86</th><td data-label="Fecha">2016-07-31</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,4°</td><td class="num" data-label="Radio de nueve en diez">0,7°</td><td class="num" data-label="Energía observada (TeV)">139</td></tr>
+<tr><th scope="row" data-label="Evento">87</th><td data-label="Fecha">2016-08-14</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,1°</td><td class="num" data-label="Radio de nueve en diez">2,0°</td><td class="num" data-label="Energía observada (TeV)">107</td></tr>
+<tr><th scope="row" data-label="Evento">88</th><td data-label="Fecha">2016-09-28</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">5,1°</td><td class="num" data-label="Radio de nueve en diez">9,2°</td><td class="num" data-label="Energía observada (TeV)">45</td></tr>
+<tr><th scope="row" data-label="Evento">89</th><td data-label="Fecha">2016-10-06</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,1°</td><td class="num" data-label="Radio de nueve en diez">2,0°</td><td class="num" data-label="Energía observada (TeV)">113</td></tr>
+<tr><th scope="row" data-label="Evento">90</th><td data-label="Fecha">2016-10-16</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">14,9°</td><td class="num" data-label="Radio de nueve en diez">27,2°</td><td class="num" data-label="Energía observada (TeV)">140</td></tr>
+<tr><th scope="row" data-label="Evento">91</th><td data-label="Fecha">2016-11-03</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,9°</td><td class="num" data-label="Radio de nueve en diez">1,6°</td><td class="num" data-label="Energía observada (TeV)">74</td></tr>
+<tr><th scope="row" data-label="Evento">92</th><td data-label="Fecha">2016-11-06</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,7°</td><td class="num" data-label="Radio de nueve en diez">12,3°</td><td class="num" data-label="Energía observada (TeV)">66</td></tr>
+<tr><th scope="row" data-label="Evento">93</th><td data-label="Fecha">2016-11-14</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,4°</td><td class="num" data-label="Radio de nueve en diez">11,7°</td><td class="num" data-label="Energía observada (TeV)">36</td></tr>
+<tr><th scope="row" data-label="Evento">94</th><td data-label="Fecha">2016-11-24</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">15,6°</td><td class="num" data-label="Radio de nueve en diez">28,9°</td><td class="num" data-label="Energía observada (TeV)">49</td></tr>
+<tr><th scope="row" data-label="Evento">95</th><td data-label="Fecha">2016-11-30</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">10,0°</td><td class="num" data-label="Radio de nueve en diez">18,6°</td><td class="num" data-label="Energía observada (TeV)">261</td></tr>
+<tr><th scope="row" data-label="Evento">96</th><td data-label="Fecha">2016-12-26</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">14,2°</td><td class="num" data-label="Radio de nueve en diez">25,5°</td><td class="num" data-label="Energía observada (TeV)">167</td></tr>
+<tr><th scope="row" data-label="Evento">97</th><td data-label="Fecha">2017-01-29</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">4,7°</td><td class="num" data-label="Radio de nueve en diez">8,5°</td><td class="num" data-label="Energía observada (TeV)">41</td></tr>
+<tr><th scope="row" data-label="Evento">98</th><td data-label="Fecha">2017-03-04</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">7,3°</td><td class="num" data-label="Radio de nueve en diez">13,3°</td><td class="num" data-label="Energía observada (TeV)">237</td></tr>
+<tr><th scope="row" data-label="Evento">99</th><td data-label="Fecha">2017-03-12</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,5°</td><td class="num" data-label="Radio de nueve en diez">0,9°</td><td class="num" data-label="Energía observada (TeV)">57</td></tr>
+<tr><th scope="row" data-label="Evento">100</th><td data-label="Fecha">2017-03-23</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">9,3°</td><td class="num" data-label="Radio de nueve en diez">16,3°</td><td class="num" data-label="Energía observada (TeV)">82</td></tr>
+<tr><th scope="row" data-label="Evento">101</th><td data-label="Fecha">2017-04-16</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">26,6°</td><td class="num" data-label="Radio de nueve en diez">59,2°</td><td class="num" data-label="Energía observada (TeV)">43</td></tr>
+<tr><th scope="row" data-label="Evento">102</th><td data-label="Fecha">2017-05-06</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,3°</td><td class="num" data-label="Radio de nueve en diez">0,6°</td><td class="num" data-label="Energía observada (TeV)">43</td></tr>
+<tr><th scope="row" data-label="Evento">103</th><td data-label="Fecha">2017-05-11</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">3,9°</td><td class="num" data-label="Radio de nueve en diez">7,0°</td><td class="num" data-label="Energía observada (TeV)">138</td></tr>
+<tr><th scope="row" data-label="Evento">104</th><td data-label="Fecha">2017-05-15</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,5°</td><td class="num" data-label="Radio de nueve en diez">15,5°</td><td class="num" data-label="Energía observada (TeV)">46</td></tr>
+<tr><th scope="row" data-label="Evento">105</th><td data-label="Fecha">2017-05-23</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,3°</td><td class="num" data-label="Radio de nueve en diez">11,6°</td><td class="num" data-label="Energía observada (TeV)">35</td></tr>
+<tr><th scope="row" data-label="Evento">106</th><td data-label="Fecha">2017-06-26</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">2,3°</td><td class="num" data-label="Radio de nueve en diez">4,3°</td><td class="num" data-label="Energía observada (TeV)">391</td></tr>
+<tr><th scope="row" data-label="Evento">107</th><td data-label="Fecha">2017-08-06</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">13,1°</td><td class="num" data-label="Radio de nueve en diez">24,0°</td><td class="num" data-label="Energía observada (TeV)">191</td></tr>
+<tr><th scope="row" data-label="Evento">108</th><td data-label="Fecha">2017-09-11</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">10,3°</td><td class="num" data-label="Radio de nueve en diez">19,8°</td><td class="num" data-label="Energía observada (TeV)">28</td></tr>
+<tr><th scope="row" data-label="Evento">109</th><td data-label="Fecha">2017-10-10</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,8°</td><td class="num" data-label="Radio de nueve en diez">12,6°</td><td class="num" data-label="Energía observada (TeV)">97</td></tr>
+<tr><th scope="row" data-label="Evento">110</th><td data-label="Fecha">2017-10-15</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,9°</td><td class="num" data-label="Radio de nueve en diez">1,7°</td><td class="num" data-label="Energía observada (TeV)">62</td></tr>
+<tr><th scope="row" data-label="Evento">111</th><td data-label="Fecha">2017-10-28</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">23,2°</td><td class="num" data-label="Radio de nueve en diez">38,4°</td><td class="num" data-label="Energía observada (TeV)">38</td></tr>
+<tr><th scope="row" data-label="Evento">112</th><td data-label="Fecha">2017-11-08</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">6,0°</td><td class="num" data-label="Radio de nueve en diez">11,1°</td><td class="num" data-label="Energía observada (TeV)">23</td></tr>
+<tr><th scope="row" data-label="Evento">113</th><td data-label="Fecha">2017-11-14</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">4,7°</td><td class="num" data-label="Radio de nueve en diez">8,6°</td><td class="num" data-label="Energía observada (TeV)">108</td></tr>
+<tr><th scope="row" data-label="Evento">114</th><td data-label="Fecha">2017-11-22</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">2,6°</td><td class="num" data-label="Radio de nueve en diez">4,8°</td><td class="num" data-label="Energía observada (TeV)">102</td></tr>
+<tr><th scope="row" data-label="Evento">115</th><td data-label="Fecha">2017-11-29</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">7,1°</td><td class="num" data-label="Radio de nueve en diez">13,0°</td><td class="num" data-label="Energía observada (TeV)">36</td></tr>
+<tr><th scope="row" data-label="Evento">116</th><td data-label="Fecha">2018-01-02</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">10,8°</td><td class="num" data-label="Radio de nueve en diez">19,9°</td><td class="num" data-label="Energía observada (TeV)">134</td></tr>
+<tr><th scope="row" data-label="Evento">117</th><td data-label="Fecha">2018-01-17</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,8°</td><td class="num" data-label="Radio de nueve en diez">1,4°</td><td class="num" data-label="Energía observada (TeV)">76</td></tr>
+<tr><th scope="row" data-label="Evento">118</th><td data-label="Fecha">2018-01-24</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">3,8°</td><td class="num" data-label="Radio de nueve en diez">6,9°</td><td class="num" data-label="Energía observada (TeV)">209</td></tr>
+<tr><th scope="row" data-label="Evento">119</th><td data-label="Fecha">2018-02-26</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">5,5°</td><td class="num" data-label="Radio de nueve en diez">9,9°</td><td class="num" data-label="Energía observada (TeV)">148</td></tr>
+<tr><th scope="row" data-label="Evento">120</th><td data-label="Fecha">2018-04-17</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,9°</td><td class="num" data-label="Radio de nueve en diez">1,6°</td><td class="num" data-label="Energía observada (TeV)">59</td></tr>
+<tr><th scope="row" data-label="Evento">121</th><td data-label="Fecha">2018-04-19</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">12,2°</td><td class="num" data-label="Radio de nueve en diez">22,6°</td><td class="num" data-label="Energía observada (TeV)">50</td></tr>
+<tr><th scope="row" data-label="Evento">122</th><td data-label="Fecha">2018-04-23</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">10,4°</td><td class="num" data-label="Radio de nueve en diez">19,0°</td><td class="num" data-label="Energía observada (TeV)">414</td></tr>
+<tr><th scope="row" data-label="Evento">123</th><td data-label="Fecha">2018-08-18</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">21,2°</td><td class="num" data-label="Radio de nueve en diez">38,5°</td><td class="num" data-label="Energía observada (TeV)">43</td></tr>
+<tr><th scope="row" data-label="Evento">124</th><td data-label="Fecha">2018-08-20</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,8°</td><td class="num" data-label="Radio de nueve en diez">3,2°</td><td class="num" data-label="Energía observada (TeV)">25</td></tr>
+<tr><th scope="row" data-label="Evento">125</th><td data-label="Fecha">2018-09-13</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,5°</td><td class="num" data-label="Radio de nueve en diez">11,8°</td><td class="num" data-label="Energía observada (TeV)">366</td></tr>
+<tr><th scope="row" data-label="Evento">126</th><td data-label="Fecha">2018-09-14</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">4,0°</td><td class="num" data-label="Radio de nueve en diez">7,3°</td><td class="num" data-label="Energía observada (TeV)">134</td></tr>
+<tr><th scope="row" data-label="Evento">127</th><td data-label="Fecha">2018-10-14</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,2°</td><td class="num" data-label="Radio de nueve en diez">2,1°</td><td class="num" data-label="Energía observada (TeV)">26</td></tr>
+<tr><th scope="row" data-label="Evento">129</th><td data-label="Fecha">2018-12-12</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,6°</td><td class="num" data-label="Radio de nueve en diez">2,9°</td><td class="num" data-label="Energía observada (TeV)">34</td></tr>
+<tr><th scope="row" data-label="Evento">130</th><td data-label="Fecha">2019-01-04</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,9°</td><td class="num" data-label="Radio de nueve en diez">1,7°</td><td class="num" data-label="Energía observada (TeV)">38</td></tr>
+<tr><th scope="row" data-label="Evento">131</th><td data-label="Fecha">2019-01-24</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,4°</td><td class="num" data-label="Radio de nueve en diez">0,7°</td><td class="num" data-label="Energía observada (TeV)">203</td></tr>
+<tr><th scope="row" data-label="Evento">133</th><td data-label="Fecha">2019-02-18</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">44,4°</td><td class="num" data-label="Radio de nueve en diez">75,5°</td><td class="num" data-label="Energía observada (TeV)">26</td></tr>
+<tr><th scope="row" data-label="Evento">134</th><td data-label="Fecha">2019-02-21</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,0°</td><td class="num" data-label="Radio de nueve en diez">1,8°</td><td class="num" data-label="Energía observada (TeV)">89</td></tr>
+<tr><th scope="row" data-label="Evento">135</th><td data-label="Fecha">2019-03-31</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,4°</td><td class="num" data-label="Radio de nueve en diez">0,7°</td><td class="num" data-label="Energía observada (TeV)">4.803</td></tr>
+<tr><th scope="row" data-label="Evento">136</th><td data-label="Fecha">2019-05-04</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,3°</td><td class="num" data-label="Radio de nueve en diez">0,6°</td><td class="num" data-label="Energía observada (TeV)">28</td></tr>
+<tr><th scope="row" data-label="Evento">137</th><td data-label="Fecha">2019-05-17</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">8,3°</td><td class="num" data-label="Radio de nueve en diez">16,1°</td><td class="num" data-label="Energía observada (TeV)">46</td></tr>
+<tr><th scope="row" data-label="Evento">138</th><td data-label="Fecha">2019-05-29</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">30,3°</td><td class="num" data-label="Radio de nueve en diez">51,8°</td><td class="num" data-label="Energía observada (TeV)">42</td></tr>
+<tr><th scope="row" data-label="Evento">139</th><td data-label="Fecha">2019-06-28</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">4,2°</td><td class="num" data-label="Radio de nueve en diez">7,6°</td><td class="num" data-label="Energía observada (TeV)">31</td></tr>
+<tr><th scope="row" data-label="Evento">140</th><td data-label="Fecha">2019-07-24</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">3,1°</td><td class="num" data-label="Radio de nueve en diez">5,7°</td><td class="num" data-label="Energía observada (TeV)">95</td></tr>
+<tr><th scope="row" data-label="Evento">141</th><td data-label="Fecha">2019-08-23</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">7,9°</td><td class="num" data-label="Radio de nueve en diez">14,6°</td><td class="num" data-label="Energía observada (TeV)">70</td></tr>
+<tr><th scope="row" data-label="Evento">142</th><td data-label="Fecha">2019-08-26</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">11,2°</td><td class="num" data-label="Radio de nueve en diez">19,8°</td><td class="num" data-label="Energía observada (TeV)">22</td></tr>
+<tr><th scope="row" data-label="Evento">143</th><td data-label="Fecha">2019-09-14</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,6°</td><td class="num" data-label="Radio de nueve en diez">1,1°</td><td class="num" data-label="Energía observada (TeV)">26</td></tr>
+<tr><th scope="row" data-label="Evento">144</th><td data-label="Fecha">2019-09-21</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">44,3°</td><td class="num" data-label="Radio de nueve en diez">80,0°</td><td class="num" data-label="Energía observada (TeV)">30</td></tr>
+<tr><th scope="row" data-label="Evento">145</th><td data-label="Fecha">2019-10-06</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,5°</td><td class="num" data-label="Radio de nueve en diez">0,9°</td><td class="num" data-label="Energía observada (TeV)">80</td></tr>
+<tr><th scope="row" data-label="Evento">146</th><td data-label="Fecha">2019-11-20</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">9,9°</td><td class="num" data-label="Radio de nueve en diez">17,4°</td><td class="num" data-label="Energía observada (TeV)">100</td></tr>
+<tr><th scope="row" data-label="Evento">147</th><td data-label="Fecha">2019-12-13</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">18,6°</td><td class="num" data-label="Radio de nueve en diez">35,2°</td><td class="num" data-label="Energía observada (TeV)">31</td></tr>
+<tr><th scope="row" data-label="Evento">148</th><td data-label="Fecha">2019-12-16</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">6,6°</td><td class="num" data-label="Radio de nueve en diez">12,0°</td><td class="num" data-label="Energía observada (TeV)">115</td></tr>
+<tr><th scope="row" data-label="Evento">149</th><td data-label="Fecha">2020-01-07</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,7°</td><td class="num" data-label="Radio de nueve en diez">1,2°</td><td class="num" data-label="Energía observada (TeV)">111</td></tr>
+<tr><th scope="row" data-label="Evento">150</th><td data-label="Fecha">2020-01-10</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,6°</td><td class="num" data-label="Radio de nueve en diez">1,1°</td><td class="num" data-label="Energía observada (TeV)">30</td></tr>
+<tr><th scope="row" data-label="Evento">151</th><td data-label="Fecha">2020-02-01</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">1,1°</td><td class="num" data-label="Radio de nueve en diez">1,9°</td><td class="num" data-label="Energía observada (TeV)">23</td></tr>
+<tr><th scope="row" data-label="Evento">152</th><td data-label="Fecha">2020-02-10</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">13,4°</td><td class="num" data-label="Radio de nueve en diez">23,9°</td><td class="num" data-label="Energía observada (TeV)">100</td></tr>
+<tr><th scope="row" data-label="Evento">153</th><td data-label="Fecha">2020-04-17</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">15,2°</td><td class="num" data-label="Radio de nueve en diez">28,5°</td><td class="num" data-label="Energía observada (TeV)">37</td></tr>
+<tr><th scope="row" data-label="Evento">154</th><td data-label="Fecha">2020-04-22</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">24,9°</td><td class="num" data-label="Radio de nueve en diez">43,8°</td><td class="num" data-label="Energía observada (TeV)">27</td></tr>
+<tr><th scope="row" data-label="Evento">155</th><td data-label="Fecha">2020-04-24</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">4,1°</td><td class="num" data-label="Radio de nueve en diez">7,5°</td><td class="num" data-label="Energía observada (TeV)">81</td></tr>
+<tr><th scope="row" data-label="Evento">156</th><td data-label="Fecha">2020-05-13</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">17,1°</td><td class="num" data-label="Radio de nueve en diez">34,6°</td><td class="num" data-label="Energía observada (TeV)">36</td></tr>
+<tr><th scope="row" data-label="Evento">157</th><td data-label="Fecha">2020-09-26</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,3°</td><td class="num" data-label="Radio de nueve en diez">0,6°</td><td class="num" data-label="Energía observada (TeV)">112</td></tr>
+<tr><th scope="row" data-label="Evento">158</th><td data-label="Fecha">2020-10-14</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,4°</td><td class="num" data-label="Radio de nueve en diez">0,8°</td><td class="num" data-label="Energía observada (TeV)">79</td></tr>
+<tr><th scope="row" data-label="Evento">159</th><td data-label="Fecha">2020-12-03</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,7°</td><td class="num" data-label="Radio de nueve en diez">1,3°</td><td class="num" data-label="Energía observada (TeV)">158</td></tr>
+<tr><th scope="row" data-label="Evento">160</th><td data-label="Fecha">2021-01-06</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">4,1°</td><td class="num" data-label="Radio de nueve en diez">7,5°</td><td class="num" data-label="Energía observada (TeV)">38</td></tr>
+<tr><th scope="row" data-label="Evento">161</th><td data-label="Fecha">2021-01-21</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">14,1°</td><td class="num" data-label="Radio de nueve en diez">24,6°</td><td class="num" data-label="Energía observada (TeV)">99</td></tr>
+<tr><th scope="row" data-label="Evento">162</th><td data-label="Fecha">2021-03-22</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,3°</td><td class="num" data-label="Radio de nueve en diez">0,6°</td><td class="num" data-label="Energía observada (TeV)">44</td></tr>
+<tr><th scope="row" data-label="Evento">163</th><td data-label="Fecha">2021-03-29</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">19,1°</td><td class="num" data-label="Radio de nueve en diez">33,5°</td><td class="num" data-label="Energía observada (TeV)">98</td></tr>
+<tr><th scope="row" data-label="Evento">164</th><td data-label="Fecha">2021-04-16</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">20,2°</td><td class="num" data-label="Radio de nueve en diez">38,4°</td><td class="num" data-label="Energía observada (TeV)">34</td></tr>
+<tr><th scope="row" data-label="Evento">165</th><td data-label="Fecha">2021-05-19</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,6°</td><td class="num" data-label="Radio de nueve en diez">1,0°</td><td class="num" data-label="Energía observada (TeV)">77</td></tr>
+<tr><th scope="row" data-label="Evento">166</th><td data-label="Fecha">2021-07-17</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">10,8°</td><td class="num" data-label="Radio de nueve en diez">20,1°</td><td class="num" data-label="Energía observada (TeV)">72</td></tr>
+<tr><th scope="row" data-label="Evento">167</th><td data-label="Fecha">2021-09-26</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">15,5°</td><td class="num" data-label="Radio de nueve en diez">28,4°</td><td class="num" data-label="Energía observada (TeV)">36</td></tr>
+<tr><th scope="row" data-label="Evento">168</th><td data-label="Fecha">2021-11-28</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">14,7°</td><td class="num" data-label="Radio de nueve en diez">25,1°</td><td class="num" data-label="Energía observada (TeV)">55</td></tr>
+<tr><th scope="row" data-label="Evento">169</th><td data-label="Fecha">2021-12-10</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">14,6°</td><td class="num" data-label="Radio de nueve en diez">27,3°</td><td class="num" data-label="Energía observada (TeV)">28</td></tr>
+<tr><th scope="row" data-label="Evento">170</th><td data-label="Fecha">2022-01-12</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">2,7°</td><td class="num" data-label="Radio de nueve en diez">4,9°</td><td class="num" data-label="Energía observada (TeV)">111</td></tr>
+<tr><th scope="row" data-label="Evento">171</th><td data-label="Fecha">2022-02-21</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">2,9°</td><td class="num" data-label="Radio de nueve en diez">5,3°</td><td class="num" data-label="Energía observada (TeV)">68</td></tr>
+<tr><th scope="row" data-label="Evento">172</th><td data-label="Fecha">2022-02-26</td><td data-label="Forma">Traza</td><td class="num" data-label="Radio de media probabilidad">0,6°</td><td class="num" data-label="Radio de nueve en diez">1,1°</td><td class="num" data-label="Energía observada (TeV)">25</td></tr>
+<tr><th scope="row" data-label="Evento">173</th><td data-label="Fecha">2022-05-27</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">5,1°</td><td class="num" data-label="Radio de nueve en diez">9,2°</td><td class="num" data-label="Energía observada (TeV)">70</td></tr>
+<tr><th scope="row" data-label="Evento">174</th><td data-label="Fecha">2022-06-02</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">11,4°</td><td class="num" data-label="Radio de nueve en diez">20,0°</td><td class="num" data-label="Energía observada (TeV)">105</td></tr>
+<tr><th scope="row" data-label="Evento">175</th><td data-label="Fecha">2022-06-25</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">3,8°</td><td class="num" data-label="Radio de nueve en diez">7,0°</td><td class="num" data-label="Energía observada (TeV)">502</td></tr>
+<tr><th scope="row" data-label="Evento">176</th><td data-label="Fecha">2022-07-28</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">10,2°</td><td class="num" data-label="Radio de nueve en diez">18,4°</td><td class="num" data-label="Energía observada (TeV)">54</td></tr>
+<tr><th scope="row" data-label="Evento">177</th><td data-label="Fecha">2022-08-01</td><td data-label="Forma">Cascada</td><td class="num" data-label="Radio de media probabilidad">7,6°</td><td class="num" data-label="Radio de nueve en diez">14,1°</td><td class="num" data-label="Energía observada (TeV)">122</td></tr>
+<!-- events:end -->
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="keep"><span class="keep__label">Para recordar</span> Las trazas apuntan; las cascadas pesan. La dirección de una traza se conoce con un margen de un grado más o menos; la de una cascada, solo con un margen de unos diez.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-who">
+    <h2 class="flourish" id="h-who"><span class="step__num">Paso 6</span> Quiénes lo hicieron posible</h2>
+    <p>IceCube está a cargo de una colaboración internacional: unos 450 científicos de 58 instituciones en 14 países (IceCube, octubre de 2026). La Fundación Nacional de Ciencias de Estados Unidos (NSF) lo financia y lo opera, principalmente a través de la Universidad de Wisconsin–Madison. Cada año, dos personas pasan el invierno polar en el Polo Sur para mantenerlo funcionando.</p>
+    <p>En octubre de 2026, el Premio Nobel de Física fue para Francis Halzen, investigador principal de IceCube, por IceCube y el descubrimiento de neutrinos de alta energía venidos del espacio. Él le dio el mérito a toda la colaboración.</p>
+    <p>También se apoya en premios anteriores:</p>
+    <ul class="prizes">
+      <li><strong>1958:</strong> Pável Cherenkov, Iliá Frank e Ígor Tamm, por la luz azul que ve IceCube.</li>
+      <li><strong>1988:</strong> Leon Lederman, Melvin Schwartz y Jack Steinberger, por el neutrino muónico, que produce las trazas.</li>
+      <li><strong>1995:</strong> Frederick Reines, por detectar el neutrino por primera vez.</li>
+      <li><strong>2002:</strong> Raymond Davis Jr. y Masatoshi Koshiba, por los primeros neutrinos captados del espacio, del Sol y de una supernova.</li>
+      <li><strong>2015:</strong> Takaaki Kajita y Arthur B. McDonald, por demostrar que los neutrinos cambian de tipo, y por lo tanto tienen masa.</li>
+    </ul>
+    <p><strong>Si quieres escucharlo de él:</strong> <a href="https://startalkmedia.com/show/neutrinos-on-ice-with-francis-halzen/" hreflang="en">StarTalk, <span lang="en">«Neutrinos on Ice with Francis Halzen»</span></a> (24 de noviembre de 2026). Es un pódcast en inglés, en otro sitio.</p>
+    <p class="keep"><span class="keep__label">Para recordar</span> Un descubrimiento así requiere miles de personas durante décadas, desde quienes perforan hasta quienes pasan el invierno en el Polo.</p>
+  </section>
+
+  <section class="step takeaway" aria-labelledby="h-take">
+    <h2 class="flourish" id="h-take"><span class="step__num">Tu turno</span> Llévatelo contigo</h2>
+    <div class="takeaway__part">
+      <h3 id="h-transfer">Úsalo esta semana</h3>
+      <p>Algunas noticias son como cascadas: te dicen que pasó algo grande, pero no hacia dónde apunta. Otras son como trazas: más pequeñas, pero precisas. Elige una noticia que veas esta semana. Por ejemplo:</p>
+      <ul>
+        <li>un titular que dice que algo «va en aumento»;</li>
+        <li>una advertencia de que «mucha gente» está afectada;</li>
+        <li>la respuesta de una herramienta de IA que suena muy segura de sí misma.</li>
+      </ul>
+      <p>Hazte dos preguntas:</p>
+      <ol>
+        <li><strong>¿Apunta a algún lugar que yo pueda comprobar?</strong> Un nombre, una fecha, un lugar, una fuente.</li>
+        <li><strong>¿O solo dice que pasó algo grande?</strong> Entonces vale la pena saberlo, pero todavía no vale la pena actuar.</li>
+      </ol>
+    </div>
+    <div class="takeaway__part">
+      <h3 id="h-recall">Pruébalo de memoria</h3>
+      <p>Responde cada pregunta en tu cabeza, o en voz alta, antes de abrirla. No vuelvas a subir. Luego regresa en unos días e inténtalo otra vez: espaciar el repaso ayuda a que dure.</p>
+      <details class="reveal">
+        <summary>¿Por qué un detector de neutrinos tiene que ser tan grande?</summary>
+        <div class="reveal__body"><p>Los neutrinos casi nunca se detienen. Unos 100 billones te atraviesan cada segundo, pero esperarías unos 100 años para que uno se detenga en un detector de tu tamaño. Vigilar un kilómetro cúbico de hielo permite atrapar unos pocos.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>¿Por qué hielo profundo, y no hielo cerca de la superficie?</summary>
+        <div class="reveal__body"><p>Cerca de la superficie, el hielo está lleno de burbujas de aire, que dispersan la luz. En lo profundo, el peso de arriba las exprime, así que el hielo es transparente. Además es oscuro, y el hielo de arriba protege a los sensores.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>¿Qué forma apunta de vuelta al cielo, y cuál guarda su energía dentro del detector?</summary>
+        <div class="reveal__body"><p>Una traza apunta: su dirección se conoce con un margen de un grado más o menos. Una cascada guarda su energía dentro del detector, así que su energía se mide bien, pero su dirección solo se conoce con un margen de unos diez grados.</p></div>
+      </details>
+      <details class="reveal">
+        <summary>¿Qué deja un neutrino tauónico, y por qué es difícil de ver?</summary>
+        <div class="reveal__body"><p>Dos resplandores: una cascada doble. En los eventos reales están a solo unos pocos metros o decenas de metros, así que a menudo parecen uno solo.</p></div>
+      </details>
+    </div>
+    <p class="takeaway__next"><strong>Sigue con:</strong> <a href="neutrino-journey.html">El viaje de un neutrino</a>: dónde nace un neutrino del espacio profundo y por qué viaja en línea recta. O ve directo a <a href="alert-desk.html">La mesa de alertas</a>, donde cada alerta es una traza.</p>
+  </section>
+
+  <section class="step credits" aria-labelledby="h-credits">
+    <h2 class="flourish" id="h-credits">Fuentes y agradecimientos</h2>
+    <p>La ciencia de esta página viene del <a href="https://icecube.wisc.edu/" hreflang="en">Observatorio de Neutrinos IceCube</a>. Los eventos reales del paso 5 vienen de la publicación de datos abiertos de IceCube, que cualquiera puede usar (CC0). Las fuentes están en inglés y se citan con sus títulos originales.</p>
+    <ul class="sources">
+      <li>IceCube Collaboration (2023). <span lang="en">IceCube HESE 12-year data release (Version 2)</span> [conjunto de datos]. Harvard Dataverse. <a href="https://doi.org/10.7910/DVN/PZNO2T">doi:10.7910/DVN/PZNO2T</a>. CC0 1.0. Esta página usa solo el archivo de eventos; el archivo de licencia LGPL de la publicación cubre su script de ajuste, que esta página no usa.</li>
+      <li>Yuan, T., y Chirkin, D., por la IceCube Collaboration (2023). <span lang="en">Updated directions of IceCube HESE events with the latest ice model using DirectFit</span>. <cite lang="en">Proceedings of Science</cite> (ICRC2023), 1030. <a href="https://arxiv.org/abs/2307.13878">arXiv:2307.13878</a>. Cómo se construye el mapa del cielo de cada evento (una distribución de Fisher–Bingham de ocho parámetros).</li>
+      <li>Yuan, T., y otros. <cite lang="en">sphere</cite>: la distribución FB8 en Python [software]. <a href="https://github.com/tianluyuan/sphere">github.com/tianluyuan/sphere</a>. MIT. Se usó para leer el orden y el significado de los ocho números del mapa; esta página recalcula las áreas con su propio script.</li>
+      <li>IceCube Collaboration (2017). <span lang="en">The IceCube Neutrino Observatory: Instrumentation and online systems</span>. <cite lang="en">Journal of Instrumentation</cite>, 12, P03012. <a href="https://arxiv.org/abs/1612.05093">arXiv:1612.05093</a>. Cadenas, sensores, profundidades, DeepCore, la capa de polvo e IceTop.</li>
+      <li>Chirkin, D., y Rongen, M., por la IceCube Collaboration (2025). <span lang="en">State of the ice model in the IceCube Observatory</span>. ICRC2025. <a href="https://arxiv.org/abs/2507.06341">arXiv:2507.06341</a>. Burbujas de aire por debajo de unos 1.350 m.</li>
+      <li>IceCube Collaboration (2024). <span lang="en">Observation of seven astrophysical tau neutrino candidates with IceCube</span>. <cite lang="en">Physical Review Letters</cite>, 132, 151001. <a href="https://arxiv.org/abs/2403.02516">arXiv:2403.02516</a></li>
+      <li>NASA General Coordinates Network. <a href="https://gcn.nasa.gov/missions/icecube">IceCube</a> (tipos de alerta, frecuencias y tamaños de los círculos). Consultado el 5 de diciembre de 2026.</li>
+      <li>IceCube. <a href="https://icecube.wisc.edu/about-us/facts/" hreflang="en"><span lang="en">Quick facts</span></a>, <a href="https://icecube.wisc.edu/about-us/faq/" hreflang="en"><span lang="en">Frequently asked questions</span></a> y <a href="https://icecube.wisc.edu/science/icecube/" hreflang="en"><span lang="en">The IceCube detector</span></a>. Consultado el 5 de diciembre de 2026.</li>
+      <li>Halzen, F. (2026, octubre). Entrevista telefónica [transcripción]. <a href="https://www.nobelprize.org/prizes/physics/2026/halzen/interview/">nobelprize.org</a>. La transparencia del hielo como golpe de suerte.</li>
+      <li>El Premio Nobel. Resúmenes de los premios de Física de 1958, 1988, 1995, 2002, 2015 y 2026, en <a href="https://www.nobelprize.org/">nobelprize.org</a>.</li>
+      <li>IceCube (2026, 6 de octubre). <a href="https://icecube.wisc.edu/news/awards/2026/10/francis-halzen-icecube-principal-investigator-wins-2026-physics-nobel-prize/" hreflang="en"><span lang="en">Francis Halzen, IceCube principal investigator, wins 2026 physics Nobel Prize</span></a>. El tamaño de la colaboración.</li>
+    </ul>
+  </section>
+</main>
+<footer class="frame frame--foot">
+  <div class="frame__inner">
+    <p><strong>Imágenes:</strong> dibujadas por este proyecto. El cielo del paso 5 se dibujó a partir de los datos de IceCube; los demás dibujos salen de la física de las fuentes de arriba, no de IceCube.</p>
+    <p>Un prototipo educativo. Código: MIT. Textos e imágenes: CC BY 4.0. Datos: Colaboración IceCube, CC0 1.0. Fuentes tipográficas: SIL Open Font License, servidas desde este sitio.</p>
+  </div>
+</footer>
+</body>
+</html>

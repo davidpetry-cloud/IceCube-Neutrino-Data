@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+<title>Para docentes · Datos públicos de IceCube (prototipo)</title>
+<meta name="description" content="Un plan de dos clases para estudiantes de 15 a 18 años que usa las cuatro lecciones de IceCube para enseñar azar, evidencia y cómo una detección se vuelve confiable, con estándares, tiempos, una pregunta bisagra, un boleto de salida y las respuestas.">
+<link rel="alternate" hreflang="en" href="https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/site/for-teachers.html">
+<link rel="alternate" hreflang="es" href="https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/es/site/for-teachers.html">
+<link rel="alternate" hreflang="x-default" href="https://davidpetry-cloud.github.io/IceCube-Neutrino-Data/site/for-teachers.html">
+<script src="../../site/theme.js"></script>
+<link rel="stylesheet" href="../../theme/fonts.css">
+<link rel="stylesheet" href="../../theme/tokens.css">
+<link rel="stylesheet" href="../../theme/base.css">
+<link rel="stylesheet" href="../../site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al plan</a>
+<header class="frame">
+  <div class="frame__inner">
+    <div class="frame__bar">
+      <p class="eyebrow">Prototipo · Datos públicos de IceCube</p>
+      <div class="frame__tools">
+        <a class="btn btn--frame lang-switch" href="../../site/for-teachers.html" hreflang="en" lang="en">English</a>
+        <button class="btn btn--frame" id="theme-toggle" type="button" aria-pressed="false" hidden>Tema oscuro</button>
+      </div>
+    </div>
+    <h1>Para docentes</h1>
+    <p class="lede">Dos clases, cuatro lecciones cortas, un hábito: una detección es una probabilidad, no un hecho. Tus estudiantes atrapan una partícula fantasma, ponen a prueba un cielo contra el azar y atienden una mesa de alertas.</p>
+    <p class="disclaimer">Sin afiliación ni respaldo de la Colaboración IceCube, la NSF ni la Universidad de Wisconsin–Madison. De uso libre en clase. Nada en el sitio necesita una cuenta, y ninguna página envía nada a ninguna parte.</p>
+  </div>
+</header>
+<svg class="horizon" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ice" d="M0 0H1200V10Q600 46 0 10Z"/><path class="glow" d="M0 10Q600 46 1200 10"/></svg>
+
+<main id="main" class="lesson">
+  <section class="intro" aria-labelledby="h-glance">
+    <h2 class="flourish" id="h-glance">De un vistazo</h2>
+    <table class="data glance">
+      <caption>El plan en una tabla</caption>
+      <tbody>
+        <tr><th scope="row">Título de la lección</th><td>Atrapar un fantasma, y saber cuándo creerle</td></tr>
+        <tr><th scope="row">Áreas</th><td>Física y astronomía, con estadística y probabilidad</td></tr>
+        <tr><th scope="row">Nivel</th><td>De 15 a 18 años (en Estados Unidos, grados 10 a 12)</td></tr>
+        <tr><th scope="row">Tiempo</th><td>Dos clases de unos 50 minutos</td></tr>
+        <tr><th scope="row">Páginas que se usan</th><td><a href="ghost-under-the-ice.html">Atrapar un fantasma bajo el hielo</a> (12 min), <a href="neutrino-journey.html">El viaje de un neutrino</a> (10 min), <a href="real-or-shuffled.html">¿Cielo real o cielo barajado?</a> (15 min), <a href="alert-desk.html">La mesa de alertas</a> (15 min)</td></tr>
+        <tr><th scope="row">Hoja del alumnado</th><td><a href="student-handout.html">Hoja de trabajo</a>: imprime una por estudiante. Las respuestas están solo en esta página.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="step" aria-labelledby="h-standards">
+    <h2 class="flourish" id="h-standards">Estándares</h2>
+    <p>Citados de los Estándares Estatales Comunes de Matemáticas de Estados Unidos (<span lang="en">Common Core State Standards for Mathematics</span>), en una traducción propia. Los estándares marcados con (+) van más allá del núcleo para la universidad y el trabajo, y sirven para profundizar.</p>
+    <ul>
+      <li><strong>CCSS.MATH.CONTENT.HSS.IC.A.2:</strong> «Decidir si un modelo especificado es coherente con los resultados de un proceso generador de datos dado, por ejemplo, mediante simulación». <em>¿Cielo real o cielo barajado?</em> compara el cielo real con 1.000 cielos barajados al azar.</li>
+      <li><strong>CCSS.MATH.CONTENT.HSS.CP.A.2:</strong> «Comprender que dos eventos A y B son independientes si la probabilidad de que A y B ocurran juntos es el producto de sus probabilidades, y usar esta caracterización para determinar si son independientes». <em>La mesa de alertas:</em> la probabilidad de que las cuatro alertas se hayan originado en el espacio profundo.</li>
+      <li><strong>CCSS.MATH.CONTENT.HSS.MD.A.2 (+):</strong> «Calcular el valor esperado de una variable aleatoria; interpretarlo como la media de la distribución de probabilidad». <em>La mesa de alertas:</em> sumar las probabilidades da el número que se puede esperar.</li>
+      <li><strong>CCSS.MATH.CONTENT.HSS.MD.B.7 (+):</strong> «Analizar decisiones y estrategias usando conceptos de probabilidad (por ejemplo, pruebas de productos, pruebas médicas, sacar al portero de hockey al final de un partido)». <em>La mesa de alertas:</em> qué cuatro alertas se llevan los telescopios.</li>
+    </ul>
+    <p>De los Estándares de Ciencias de la Próxima Generación (<span lang="en">Next Generation Science Standards</span>), las lecciones practican tres prácticas de ciencia e ingeniería: <strong>analizar e interpretar datos</strong>, <strong>usar las matemáticas y el pensamiento computacional</strong> y <strong>argumentar a partir de evidencia</strong>. También usan dos conceptos transversales: <strong>patrones</strong> y <strong>escala, proporción y cantidad</strong>.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-goals">
+    <h2 class="flourish" id="h-goals">Intenciones de aprendizaje y criterios de logro</h2>
+    <h3>Estamos aprendiendo a</h3>
+    <ul>
+      <li>explicar cómo IceCube atrapa una partícula que casi nunca se detiene;</li>
+      <li>distinguir una señal precisa (una traza) de una aproximada (una cascada);</li>
+      <li>juzgar un patrón preguntando con qué frecuencia lo produciría el azar por sí solo;</li>
+      <li>leer una probabilidad como la descripción de un tipo de evento, no de un solo evento.</li>
+    </ul>
+    <h3>Puedo</h3>
+    <ul>
+      <li>decir por qué un detector de neutrinos tiene que ser enorme, profundo y transparente;</li>
+      <li>elegir una traza antes que una cascada para apuntar un telescopio, y decir por qué;</li>
+      <li>explicar por qué un lugar nombrado antes de mirar merece más confianza que uno hallado mirando en todas partes;</li>
+      <li>estimar cuántas de varias alertas se originaron en el espacio profundo sumando sus probabilidades;</li>
+      <li>hallar la probabilidad de que todas lo hayan hecho multiplicando sus probabilidades.</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="h-prior">
+    <h2 class="flourish" id="h-prior">Conocimientos previos</h2>
+    <ul>
+      <li>Porcentajes como decimales (60&nbsp;% = 0,6) y multiplicación de decimales.</li>
+      <li>La luz viaja en línea recta a una velocidad fija; un año luz es una distancia.</li>
+      <li>Los átomos tienen protones; algunas partículas tienen carga eléctrica y otras no.</li>
+    </ul>
+    <p><strong>Para activarlos:</strong> empieza con «Un pronóstico dice 60&nbsp;% de probabilidad de lluvia. Mañana no llueve. ¿El pronóstico estaba equivocado?». Deja que las parejas lo discutan un minuto. Vuelve a sus respuestas al final de la clase 2.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-materials">
+    <h2 class="flourish" id="h-materials">Materiales</h2>
+    <ul>
+      <li>Un dispositivo con navegador web por cada uno o dos estudiantes. Los teléfonos sirven. Sin inicios de sesión ni instalaciones.</li>
+      <li>Un proyector para los ganchos y el conteo de la clase.</li>
+      <li>La <a href="student-handout.html">hoja de trabajo</a>, una por estudiante.</li>
+      <li>Clase 2: diez monedas por pareja y una fuente de números al azar (un dado de diez caras, una tabla de números aleatorios o la función aleatoria de una calculadora).</li>
+      <li>Pizarras pequeñas o papel borrador para la pregunta bisagra.</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="h-p1">
+    <h2 class="flourish" id="h-p1"><span class="step__num">Clase 1</span> Atrapar un fantasma</h2>
+    <h3>Inicio (5 minutos)</h3>
+    <p><strong>Gancho:</strong> «Unos 100 billones de neutrinos te atraviesan cada segundo. ¿Cuántos se detuvieron dentro de ti mientras decía esta frase?». (Casi seguro ninguno: esperarías unos 100 años para que uno se detenga en un detector de tu tamaño). Pregunta: ¿cómo atraparías algo que casi nunca se detiene?</p>
+    <h3>Desarrollo (35 minutos)</h3>
+    <ol>
+      <li><strong>Atrapar un fantasma bajo el hielo (12 minutos, en parejas).</strong> El alumnado recorre la página y responde la parte 1 de la hoja a medida que avanza. En el paso 4, pide a las parejas que <strong>predigan antes de elegir</strong>: ¿traza, cascada o cascada doble? Luego comprueban.</li>
+      <li><strong>Piensa, comparte en pareja, comparte con el grupo (5 minutos).</strong> «Un telescopio solo puede mirar una zona de alrededor de 1° de ancho. ¿Lo enviarías tras una traza o tras una cascada?». Toma dos respuestas y pide la razón, no solo la elección.</li>
+      <li><strong>El viaje de un neutrino (10 minutos, en parejas).</strong> Parte 2 de la hoja. Pide al alumnado que diga en voz alta por qué un rayo cósmico llega «desde la dirección equivocada».</li>
+      <li><strong>Recuperación (8 minutos, individual).</strong> El alumnado responde las preguntas de «Pruébalo de memoria» al final de ambas páginas <em>antes</em> de abrirlas, y luego comprueba. Recuérdales: equivocarse primero y luego comprobar ayuda a que dure.</li>
+    </ol>
+    <h3>Cierre (5 minutos)</h3>
+    <p>Resumen de una oración en la hoja: «Un neutrino apunta a casa porque…». Recoge dos o tres en voz alta.</p>
+    <p class="keep"><span class="keep__label">Para recordar</span> Las trazas apuntan, las cascadas no; los neutrinos viajan en línea recta, los rayos cósmicos se desvían.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-p2">
+    <h2 class="flourish" id="h-p2"><span class="step__num">Clase 2</span> Saber cuándo creerle</h2>
+    <h3>Inicio (5 minutos)</h3>
+    <p><strong>Gancho: una racha salida de la nada.</strong> Cada pareja lanza una moneda 10 veces y anota su racha más larga de caras o de cruces. Anota en el pizarrón la racha más larga de la clase. Casi siempre alguien saca una racha de 4 o más, solo por azar: cada pareja tiene alrededor de un 47&nbsp;% de probabilidad, así que en una clase de 8 parejas o más es probable en más de un 99&nbsp;%. Pregunta: si una estrella del deporte hiciera eso, ¿los comentaristas lo llamarían una racha?</p>
+    <h3>Desarrollo (37 minutos)</h3>
+    <ol>
+      <li><strong>¿Cielo real o cielo barajado? (15 minutos, en parejas).</strong> Parte 3 de la hoja. En el paso 2, cada pareja tiene que <strong>elegir dónde mirar antes de ver los números</strong>, y luego probar las otras dos opciones.</li>
+      <li><strong>Pregunta bisagra (3 minutos, pizarras).</strong> Muestra la pregunta de abajo. Todos responden a la vez. Las respuestas te dicen si avanzar o volver a enseñar.</li>
+      <li><strong>La mesa de alertas (12 minutos, en parejas).</strong> Parte 4 de la hoja. Las parejas eligen sus cuatro alertas y anotan los dos totales de la página.</li>
+      <li><strong>Conteo de la clase y simulación (7 minutos).</strong> Las parejas dicen en voz alta su número de «cuántas se espera que se hayan originado en el espacio profundo»; escríbelos en el pizarrón. Luego cada pareja simula sus cuatro alertas: para una alerta con 74&nbsp;% de probabilidad, un número al azar de 00 a 73 significa «espacio profundo». Lo hacen cinco veces y sacan el promedio. El promedio cae cerca del total de la página. Eso es el valor esperado, hecho a mano.</li>
+    </ol>
+    <aside class="note" aria-labelledby="h-hinge">
+      <h3 id="h-hinge">Pregunta bisagra</h3>
+      <p>Una alerta tiene un 40&nbsp;% de probabilidad de haberse originado en el espacio profundo. ¿Qué describe ese 40&nbsp;%?</p>
+      <ol type="A">
+        <li>Este neutrino es 40&nbsp;% del espacio y 60&nbsp;% de nuestra atmósfera.</li>
+        <li>De las alertas como esta, unas 40 de cada 100 se originaron en el espacio profundo.</li>
+        <li>El detector está 40&nbsp;% seguro de haber visto algo.</li>
+        <li>Hay un 40&nbsp;% de probabilidad de que el telescopio encuentre algo.</li>
+      </ol>
+      <p>Respuesta: <strong>B</strong>. La A muestra la idea de que una probabilidad parte una cosa en dos. La C confunde la probabilidad con que el detector funcione. La D la confunde con lo que encuentra el seguimiento.</p>
+    </aside>
+    <h3>Cierre (8 minutos)</h3>
+    <p>Vuelve al pronóstico de lluvia del inicio: «¿El 60&nbsp;% de qué?». (De los días como este). Luego, el boleto de salida: parte 5 de la hoja, individual, y se entrega en la puerta.</p>
+    <p class="keep"><span class="keep__label">Para recordar</span> Suma las probabilidades para saber cuántas esperar; multiplícalas para saber la probabilidad de que todas se cumplan.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-assess">
+    <h2 class="flourish" id="h-assess">Evaluación</h2>
+    <ul>
+      <li><strong>Durante las lecciones:</strong> las predicciones y elecciones integradas en cada página, el «piensa, comparte en pareja, comparte con el grupo» y la pregunta bisagra. Las páginas dan retroalimentación inmediata, así que puedes dedicar tu tiempo a las parejas que se traban.</li>
+      <li><strong>Boleto de salida:</strong> cuatro preguntas (parte 5 de la hoja). Separa los boletos en tres pilas: lo logró, en parte, todavía no. Empieza la siguiente clase con el error más común.</li>
+      <li><strong>Retroalimentación:</strong> escrita como un siguiente paso, no como una nota. Por ejemplo: «Sumaste las probabilidades. Ahora prueba multiplicarlas para "las cuatro"».</li>
+      <li><strong>Recuperación espaciada:</strong> unos días después, vuelve a hacer dos preguntas de «Pruébalo de memoria», sin ninguna página abierta.</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="h-diff">
+    <h2 class="flourish" id="h-diff">Diferenciación</h2>
+    <h3>Apoyo</h3>
+    <ul>
+      <li>Junta a quien lee con seguridad con quien lee con menos seguridad. Cada paso termina con un resumen de una línea, «Para recordar», al que pueden volver.</li>
+      <li>Las imágenes en movimiento se pueden pausar, y se quedan quietas para quien tenga su dispositivo configurado con menos movimiento.</li>
+      <li>Todas las páginas funcionan solo con teclado y con lectores de pantalla. Cada imagen tiene una descripción escrita. Hay tema claro y oscuro en todas las páginas, en español y en inglés.</li>
+      <li>Para las sumas de la mesa de alertas, deja que usen calculadora. Importa más la idea que la aritmética.</li>
+    </ul>
+    <h3>Profundización</h3>
+    <ul>
+      <li>Calcula a mano la probabilidad de que tus cuatro alertas se hayan originado en el espacio profundo, y compárala con la de la página.</li>
+      <li>¿Cielo real o cielo barajado? revisa unas 10.000 zonas. Si cada una tuviera una probabilidad de 1 en 1.000 de parecer especial por accidente, ¿más o menos cuántas lo parecerían? ¿Qué dice eso de «la zona más brillante»?</li>
+      <li>TXS 0506+056 está unas 85 veces más lejos que NGC 1068 (47 millones de años luz). ¿Más o menos cuánto tiempo lleva viajando su neutrino?</li>
+      <li>Busca la alerta más energética de La mesa de alertas. ¿Por qué un destello más grande podría no ser una mejor apuesta?</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="h-keys">
+    <h2 class="flourish" id="h-keys">Respuestas</h2>
+    <details class="reveal">
+      <summary>Partes 1 a 4 de la hoja</summary>
+      <div class="reveal__body">
+        <h3>Parte 1: Atrapar un fantasma bajo el hielo</h3>
+        <ol>
+          <li>Los neutrinos casi nunca se detienen. Vigilar un kilómetro cúbico de hielo permite atrapar unos pocos.</li>
+          <li>Cerca de la superficie, las burbujas de aire dispersan la luz. En lo profundo, el peso de arriba las exprime, así que el hielo es transparente. Además es oscuro, y el hielo de arriba protege a los sensores.</li>
+          <li>Una cascada: un solo resplandor redondo, más brillante en el centro, sin ninguna línea que lo atraviese.</li>
+          <li>La traza. Su área de media probabilidad mide unos 2° de ancho, así que unas pocas miradas la cubren. La de la cascada mide unos 20°: más de 400 miradas.</li>
+        </ol>
+        <h3>Parte 2: El viaje de un neutrino</h3>
+        <ol>
+          <li>Un neutrino y un rayo gamma. Un rayo cósmico choca contra gas o luz y produce piones, que se desintegran en ambos.</li>
+          <li>Tiene carga eléctrica, así que los campos magnéticos desvían su trayectoria. Un neutrino no tiene carga y va derecho.</li>
+          <li>Hace unos 47 millones de años. Los neutrinos viajan casi a la velocidad de la luz.</li>
+          <li>Los rayos cósmicos que chocan con nuestra atmósfera también producen neutrinos, y esos atraviesan la Tierra con la misma facilidad.</li>
+        </ol>
+        <h3>Parte 3: ¿Cielo real o cielo barajado?</h3>
+        <ol>
+          <li>El cielo C. Nadie puede distinguirlo a simple vista: todo cielo tiene zonas brillantes, y en los cielos barajados cada una de ellas es azar. Acertar fue suerte, una probabilidad entre cuatro.</li>
+          <li>NGC 1068 se nombró de antemano. Ninguno de los 1.000 cielos barajados alcanzó su conteo real, así que el azar por sí solo produjo un conteo tan alto menos de 1 vez en 1.000.</li>
+          <li>Mirando en todas partes, todos los cielos barajados tenían una zona más brillante que la de NGC 1068. Cuantos más lugares miras, más probable es que uno parezca especial por azar.</li>
+        </ol>
+        <h3>Parte 4: La mesa de alertas</h3>
+        <ol>
+          <li>Las alertas como esta: unas 40 de cada 100 se originaron en el espacio profundo. No este evento en particular.</li>
+          <li>Unas 2. Suma las probabilidades: 0,5 + 0,5 + 0,25 + 0,75 = 2.</li>
+          <li>Multiplica: 0,5 × 0,5 × 0,5 × 0,5 = 0,0625, más o menos un 6&nbsp;%.</li>
+          <li>¿Es el tipo correcto de cosa? ¿Y estaría ahí de todos modos?</li>
+        </ol>
+      </div>
+    </details>
+    <details class="reveal">
+      <summary>Parte 5 de la hoja: boleto de salida</summary>
+      <div class="reveal__body">
+        <ol>
+          <li>De los días como este, en unos 30 de cada 100 llovió. No promete un día seco, y un día seco no lo vuelve equivocado.</li>
+          <li>Esperadas: 0,6 + 0,3 + 0,9 = 1,8, o sea, unas 2. Las tres: 0,6 × 0,3 × 0,9 = 0,162, más o menos un 16&nbsp;%.</li>
+          <li>Miraron en todas partes. Con 500 pueblos, el azar por sí solo hará que algunos parezcan inusuales. Pregunta: ¿eligieron el pueblo antes de mirar, y en cuántos lugares podrían haber mirado?</li>
+          <li>La traza: su dirección se conoce con un margen de un grado más o menos, así que un telescopio puede cubrirla. La de una cascada solo se conoce con un margen de unos diez grados.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="step" aria-labelledby="h-reflect">
+    <h2 class="flourish" id="h-reflect">Después de las lecciones: reflexión</h2>
+    <ul>
+      <li>¿Qué respuesta de la pregunta bisagra fue la más común, y qué te dijo sobre cómo tus estudiantes leen una probabilidad?</li>
+      <li>¿El gancho de las monedas cambió cómo el alumnado juzgó la zona más brillante del mapa?</li>
+      <li>¿Quién usó «¿el 60&nbsp;% de qué?» por su cuenta, sin que se lo pidieran?</li>
+      <li>¿Qué página mantuvo la atención, y dónde se trabaron las parejas? ¿Fue la física, la lectura o la aritmética?</li>
+      <li>¿Qué volverás a preguntar en una semana, como recuperación espaciada?</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="frame frame--foot">
+  <div class="frame__inner">
+    <p><strong>Fuentes:</strong> cada dato y cada número de este plan sale de las cuatro lecciones, que citan sus fuentes. Estándares: <span lang="en">Common Core State Standards for Mathematics</span>; <span lang="en">Next Generation Science Standards</span> (las citas en español son traducciones de este proyecto).</p>
+    <p>Un prototipo educativo. Código: MIT. Textos: CC BY 4.0, así que puedes copiar y adaptar este plan dando crédito. Fuentes tipográficas: SIL Open Font License, servidas desde este sitio.</p>
+  </div>
+</footer>
+</body>
+</html>
