@@ -367,3 +367,23 @@ dl.tally dd { margin: 0; font-weight: 700; }
   .events td::before, .events tbody th::before { content: attr(data-label) ": "; color: var(--ink-soft); font-family: var(--font-text); }
 }
 @media print { .look--send .look__result, .name-it__fb { display: block; } }
+
+/* Teacher pack: the student handout's word list, writing space and print layout */
+.handout__words div { margin-bottom: var(--s3); }
+.handout__words dt { font-weight: 700; }
+.handout__words dd { margin: 0; }
+.handout__qs li { margin-bottom: var(--s4); }
+.handout__space { display: block; height: 4.5em; border-bottom: 1.5px dashed var(--edge); }
+.handout__line, .handout__short { display: inline-block; height: 1.2em; border-bottom: 1.5px solid currentColor; vertical-align: bottom; }
+.handout__line { width: min(22rem, 70%); }
+.handout__short { width: 6rem; margin-right: var(--s4); }
+@media print {
+  .handout .step { break-inside: avoid-page; }
+  .handout__exit { break-before: page; }
+}
+/* The teacher plan's summary table holds sentences, not data: set it in the text face */
+.glance td { font-family: var(--font-text); font-variant-numeric: normal; }
+/* On paper the header and footer lose their dark ground, so their pale text turns black */
+@media print {
+  .frame :is(p, h1, a, strong, em, cite, .eyebrow, .lede, .disclaimer) { color: #000; }
+}

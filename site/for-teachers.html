@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'">
+<title>For Teachers · IceCube's public data (prototype)</title>
+<meta name="description" content="A two-lesson plan for ages 15 to 18 that uses the four IceCube lessons to teach chance, evidence and how a detection becomes trustworthy, with standards, timings, a hinge question, an exit ticket and answer keys.">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="../theme/fonts.css">
+<link rel="stylesheet" href="../theme/tokens.css">
+<link rel="stylesheet" href="../theme/base.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the plan</a>
+<header class="frame">
+  <div class="frame__inner">
+    <div class="frame__bar">
+      <p class="eyebrow">Prototype · IceCube's public data</p>
+      <button class="btn btn--frame" id="theme-toggle" type="button" aria-pressed="false" hidden>Dark theme</button>
+    </div>
+    <h1>For Teachers</h1>
+    <p class="lede">Two class periods, four short lessons, one habit: a detection is a probability, not a fact. Your students catch a ghost particle, test a sky against chance, and run an alert desk.</p>
+    <p class="disclaimer">Not affiliated with or endorsed by the IceCube Collaboration, the NSF or the University of Wisconsin–Madison. Free to use in class. Nothing on the site needs an account, and no page sends anything anywhere.</p>
+  </div>
+</header>
+<svg class="horizon" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="ice" d="M0 0H1200V10Q600 46 0 10Z"/><path class="glow" d="M0 10Q600 46 1200 10"/></svg>
+
+<main id="main" class="lesson">
+  <section class="intro" aria-labelledby="h-glance">
+    <h2 class="flourish" id="h-glance">At a Glance</h2>
+    <table class="data glance">
+      <caption>The plan in one table</caption>
+      <tbody>
+        <tr><th scope="row">Lesson title</th><td>Catching a Ghost, and Knowing When to Believe It</td></tr>
+        <tr><th scope="row">Subject areas</th><td>Physics and astronomy, with statistics and probability</td></tr>
+        <tr><th scope="row">Year level</th><td>Ages 15 to 18 (US grades 10 to 12)</td></tr>
+        <tr><th scope="row">Time</th><td>Two periods of about 50 minutes</td></tr>
+        <tr><th scope="row">Pages used</th><td><a href="ghost-under-the-ice.html">Catching a Ghost Under the Ice</a> (12 min), <a href="neutrino-journey.html">A Neutrino's Journey</a> (10 min), <a href="real-or-shuffled.html">Real Sky or Shuffled Sky?</a> (15 min), <a href="alert-desk.html">The Alert Desk</a> (15 min)</td></tr>
+        <tr><th scope="row">Student sheet</th><td><a href="student-handout.html">Student handout</a>: print one per student. The answers are only on this page.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="step" aria-labelledby="h-standards">
+    <h2 class="flourish" id="h-standards">Standards</h2>
+    <p>Quoted from the Common Core State Standards for Mathematics. Standards marked (+) go beyond the college- and career-ready core and suit extension work.</p>
+    <ul>
+      <li><strong>CCSS.MATH.CONTENT.HSS.IC.A.2:</strong> "Decide if a specified model is consistent with results from a given data-generating process, e.g., using simulation." <em>Real Sky or Shuffled Sky?</em> compares the real sky with 1,000 skies shuffled at random.</li>
+      <li><strong>CCSS.MATH.CONTENT.HSS.CP.A.2:</strong> "Understand that two events A and B are independent if the probability of A and B occurring together is the product of their probabilities, and use this characterization to determine if they are independent." <em>The Alert Desk:</em> the chance that all four alerts were made in deep space.</li>
+      <li><strong>CCSS.MATH.CONTENT.HSS.MD.A.2 (+):</strong> "Calculate the expected value of a random variable; interpret it as the mean of the probability distribution." <em>The Alert Desk:</em> adding the chances gives the number to expect.</li>
+      <li><strong>CCSS.MATH.CONTENT.HSS.MD.B.7 (+):</strong> "Analyze decisions and strategies using probability concepts (e.g., product testing, medical testing, pulling a hockey goalie at the end of a game)." <em>The Alert Desk:</em> which four alerts get the telescopes.</li>
+    </ul>
+    <p>From the Next Generation Science Standards, the lessons practise three science and engineering practices: <strong>Analyzing and Interpreting Data</strong>, <strong>Using Mathematics and Computational Thinking</strong> and <strong>Engaging in Argument from Evidence</strong>. They also use two crosscutting concepts: <strong>Patterns</strong> and <strong>Scale, Proportion, and Quantity</strong>.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-goals">
+    <h2 class="flourish" id="h-goals">Learning Intentions and Success Criteria</h2>
+    <h3>We are learning to</h3>
+    <ul>
+      <li>explain how IceCube catches a particle that almost never stops;</li>
+      <li>tell a precise signal (a track) from a rough one (a cascade);</li>
+      <li>judge a pattern by asking how often chance alone would make it;</li>
+      <li>read a chance as describing a kind of event, not one event.</li>
+    </ul>
+    <h3>I can</h3>
+    <ul>
+      <li>say why a neutrino detector has to be huge, deep and clear;</li>
+      <li>choose a track over a cascade for pointing a telescope, and say why;</li>
+      <li>explain why a spot named before looking deserves more trust than one found by looking everywhere;</li>
+      <li>estimate how many of several alerts were made in deep space by adding their chances;</li>
+      <li>find the chance that all of them were by multiplying their chances.</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="h-prior">
+    <h2 class="flourish" id="h-prior">Prior Knowledge</h2>
+    <ul>
+      <li>Percentages as decimals (60% = 0.6), and multiplying decimals.</li>
+      <li>Light travels in straight lines at a fixed speed; a light-year is a distance.</li>
+      <li>Atoms have protons; some particles have an electric charge and some don't.</li>
+    </ul>
+    <p><strong>To activate it:</strong> open with "A forecast says 60% chance of rain. Tomorrow it stays dry. Was the forecast wrong?" Let pairs argue for one minute. Come back to their answers at the end of Period 2.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-materials">
+    <h2 class="flourish" id="h-materials">Materials</h2>
+    <ul>
+      <li>One device per one or two students, with a web browser. Phones work. No logins, no installs.</li>
+      <li>A projector for the hooks and the class tally.</li>
+      <li>The <a href="student-handout.html">student handout</a>, one per student.</li>
+      <li>Period 2: ten coins per pair, and a random-number source (a ten-sided die, a random-number table, or a calculator's random function).</li>
+      <li>Mini whiteboards or scrap paper for the hinge question.</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="h-p1">
+    <h2 class="flourish" id="h-p1"><span class="step__num">Period 1</span> Catching a Ghost</h2>
+    <h3>Introduction (5 minutes)</h3>
+    <p><strong>Hook:</strong> "About 100 trillion neutrinos pass through you every second. How many stopped inside you during this sentence?" (Almost certainly none: you'd wait about 100 years for one to stop in a detector your size.) Ask: how would you catch something that almost never stops?</p>
+    <h3>Development (35 minutes)</h3>
+    <ol>
+      <li><strong>Catching a Ghost Under the Ice (12 minutes, pairs).</strong> Students work through the page and answer Part 1 of the handout as they go. At Step 4, have pairs <strong>predict before they pick</strong>: track, cascade or double cascade? Then they check.</li>
+      <li><strong>Think, pair, share (5 minutes).</strong> "A telescope can only look at a patch about 1° wide. Would you send it after a track or a cascade?" Take two answers and ask for the reason, not just the choice.</li>
+      <li><strong>A Neutrino's Journey (10 minutes, pairs).</strong> Handout Part 2. Ask students to say aloud why a cosmic ray arrives "from the wrong direction".</li>
+      <li><strong>Retrieval (8 minutes, alone).</strong> Students answer the "Try It From Memory" questions at the end of both pages <em>before</em> opening them, then check. Remind them: getting it wrong first, then checking, helps it last.</li>
+    </ol>
+    <h3>Conclusion (5 minutes)</h3>
+    <p>One-sentence summary on the handout: "A neutrino points home because…". Collect two or three aloud.</p>
+    <p class="keep"><span class="keep__label">Keep this</span> Tracks point, cascades don't; neutrinos fly straight, cosmic rays bend.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-p2">
+    <h2 class="flourish" id="h-p2"><span class="step__num">Period 2</span> Knowing When to Believe It</h2>
+    <h3>Introduction (5 minutes)</h3>
+    <p><strong>Hook: a hot streak from nothing.</strong> Each pair flips a coin 10 times and records its longest run of heads or tails. Tally the class's longest run on the board. Somebody almost always gets a run of 4 or more, by chance alone: each pair has about a 47% chance, so in a class of 8 or more pairs it's over 99% likely. Ask: if a sports star did that, would the commentators call it a hot streak?</p>
+    <h3>Development (37 minutes)</h3>
+    <ol>
+      <li><strong>Real Sky or Shuffled Sky? (15 minutes, pairs).</strong> Handout Part 3. In Step 2, every pair must <strong>choose where to look before seeing the numbers</strong>, then try the other two choices.</li>
+      <li><strong>Hinge question (3 minutes, whiteboards).</strong> Show the question below. Everyone answers at once. The answers tell you whether to move on or reteach.</li>
+      <li><strong>The Alert Desk (12 minutes, pairs).</strong> Handout Part 4. Pairs pick their four alerts and write down the page's two totals.</li>
+      <li><strong>Class tally and simulation (7 minutes).</strong> Pairs call out their "expected to be made in deep space" number; write them on the board. Then each pair simulates its four alerts: for an alert with a 74% chance, a random number from 00 to 73 means "deep space". Do it five times and average. The average lands near the page's total. That's expected value, made by hand.</li>
+    </ol>
+    <aside class="note" aria-labelledby="h-hinge">
+      <h3 id="h-hinge">Hinge question</h3>
+      <p>An alert has a 40% chance of being made in deep space. What does the 40% describe?</p>
+      <ol type="A">
+        <li>This neutrino is 40% from space and 60% from our air.</li>
+        <li>Of alerts like this one, about 40 in 100 were made in deep space.</li>
+        <li>The detector is 40% sure it saw anything at all.</li>
+        <li>There's a 40% chance the telescope will find something.</li>
+      </ol>
+      <p>Answer: <strong>B</strong>. A shows the idea that a chance splits one thing in two. C mixes the chance up with the detector working. D mixes it up with what follow-up finds.</p>
+    </aside>
+    <h3>Conclusion (8 minutes)</h3>
+    <p>Go back to the opening rain forecast: "60% of what?" (Of days like this one.) Then the exit ticket: handout Part 5, alone, collected at the door.</p>
+    <p class="keep"><span class="keep__label">Keep this</span> Add the chances to get how many to expect; multiply them to get the chance that all of them come true.</p>
+  </section>
+
+  <section class="step" aria-labelledby="h-assess">
+    <h2 class="flourish" id="h-assess">Assessment</h2>
+    <ul>
+      <li><strong>During the lessons:</strong> the predictions and choices built into each page, think-pair-share, and the hinge question. The pages give instant feedback, so you can spend your time on the pairs who are stuck.</li>
+      <li><strong>Exit ticket:</strong> four questions (handout Part 5). Sort the tickets into three piles: got it, partly, not yet. Start the next lesson with the most common mistake.</li>
+      <li><strong>Feedback:</strong> written as a next step, not a score. For example, "You added the chances. Now try multiplying them for 'all four'."</li>
+      <li><strong>Spaced retrieval:</strong> a few days later, ask two "Try It From Memory" questions again, with no pages open.</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="h-diff">
+    <h2 class="flourish" id="h-diff">Differentiation</h2>
+    <h3>Support</h3>
+    <ul>
+      <li>Pair a confident reader with a less confident one. Each step ends with a one-line "Keep this" summary to fall back on.</li>
+      <li>Moving pictures can be paused, and they stay still for anyone whose device asks for less motion.</li>
+      <li>Every page works with a keyboard alone and with screen readers. Each picture has a written description. Light and dark themes are available on every page.</li>
+      <li>For the Alert Desk sums, let students use a calculator. The idea matters more than the arithmetic.</li>
+    </ul>
+    <h3>Extension</h3>
+    <ul>
+      <li>Find the chance that all four of your alerts were made in deep space, by hand, and check it against the page.</li>
+      <li>Real Sky or Shuffled Sky? looks at about 10,000 patches. If each had a 1 in 1,000 chance of looking special by accident, about how many would? What does that say about "the brightest patch"?</li>
+      <li>TXS 0506+056 is about 85 times farther away than NGC 1068 (47 million light-years). About how long has its neutrino been travelling?</li>
+      <li>Find the most energetic alert on The Alert Desk. Why might a bigger flash not mean a better bet?</li>
+    </ul>
+  </section>
+
+  <section class="step" aria-labelledby="h-keys">
+    <h2 class="flourish" id="h-keys">Answer Keys</h2>
+    <details class="reveal">
+      <summary>Handout Parts 1 to 4</summary>
+      <div class="reveal__body">
+        <h3>Part 1: Catching a Ghost Under the Ice</h3>
+        <ol>
+          <li>Neutrinos almost never stop. Watching a cubic kilometre of ice catches a few.</li>
+          <li>Near the surface, air bubbles scatter light. Deep down the weight above squeezes them out, so the ice is clear. It's also dark, and the ice above shields the sensors.</li>
+          <li>A cascade: one round glow, brightest in the middle, with no line running through it.</li>
+          <li>The track. Its half-chance area is about 2° wide, so a few looks cover it. The cascade's is about 20° wide: over 400 looks.</li>
+        </ol>
+        <h3>Part 2: A Neutrino's Journey</h3>
+        <ol>
+          <li>A neutrino and a gamma ray. A cosmic ray hits gas or light, making pions, which break up into both.</li>
+          <li>It has an electric charge, so magnetic fields bend its path. A neutrino has no charge and goes straight.</li>
+          <li>About 47 million years ago. Neutrinos travel at almost the speed of light.</li>
+          <li>Cosmic rays hitting our air make neutrinos too, and those pass through the Earth just as easily.</li>
+        </ol>
+        <h3>Part 3: Real Sky or Shuffled Sky?</h3>
+        <ol>
+          <li>Sky C. Nobody can tell by eye: every sky has bright patches, and on the shuffled skies every one of them is chance. A right guess was luck, one chance in four.</li>
+          <li>NGC 1068 was named in advance. None of the 1,000 shuffled skies reached its real count, so chance alone made a count that high less than 1 time in 1,000.</li>
+          <li>Looking everywhere, every shuffled sky had a patch brighter than NGC 1068's. The more places you look, the more likely one looks special by chance.</li>
+        </ol>
+        <h3>Part 4: The Alert Desk</h3>
+        <ol>
+          <li>Alerts like this one: about 40 in 100 of them were made in deep space. Not this one event.</li>
+          <li>About 2. Add the chances: 0.5 + 0.5 + 0.25 + 0.75 = 2.</li>
+          <li>Multiply: 0.5 × 0.5 × 0.5 × 0.5 = 0.0625, about 6%.</li>
+          <li>Is it the right kind of thing? And would it be there anyway?</li>
+        </ol>
+      </div>
+    </details>
+    <details class="reveal">
+      <summary>Handout Part 5: exit ticket</summary>
+      <div class="reveal__body">
+        <ol>
+          <li>Of days like this one, about 30 in 100 had rain. It doesn't promise a dry day, and a dry day doesn't make it wrong.</li>
+          <li>Expected: 0.6 + 0.3 + 0.9 = 1.8, so about 2. All three: 0.6 × 0.3 × 0.9 = 0.162, about 16%.</li>
+          <li>They looked everywhere. With 500 towns, chance alone will make some look unusual. Ask: did they choose the town before looking, and how many places could they have looked?</li>
+          <li>The track: its direction is known to about a degree, so a telescope can cover it. A cascade's is only known to about ten degrees.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="step" aria-labelledby="h-reflect">
+    <h2 class="flourish" id="h-reflect">After the Lessons: Reflection</h2>
+    <ul>
+      <li>Which hinge answer was most common, and what did it tell you about how your students read a chance?</li>
+      <li>Did the coin-flip hook change how students judged the brightest patch on the map?</li>
+      <li>Who used "60% of what?" on their own, without a prompt?</li>
+      <li>Which page held attention, and where did pairs stall? Was it the physics, the reading or the arithmetic?</li>
+      <li>What will you ask again in a week, as spaced retrieval?</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="frame frame--foot">
+  <div class="frame__inner">
+    <p><strong>Sources:</strong> every fact and number in this plan comes from the four lessons, which cite their sources. Standards: Common Core State Standards for Mathematics; Next Generation Science Standards.</p>
+    <p>A learning prototype. Code: MIT. Words: CC BY 4.0, so you may copy and adapt this plan with credit. Fonts: SIL Open Font License, served from this site.</p>
+  </div>
+</footer>
+</body>
+</html>
