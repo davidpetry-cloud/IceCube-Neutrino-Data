@@ -421,3 +421,8 @@ dl.tally dd { margin: 0; font-weight: 700; }
 .kind { display: flex; align-items: center; gap: var(--s5); margin: 0 0 var(--s5); }
 .kind img { flex: none; border-radius: var(--s3); }
 .frame--foot .kind p { margin: 0; color: var(--frame-ink); font-size: var(--fs-md, 1rem); }
+.kind-art { display: flex; flex-direction: column; align-items: center; gap: var(--s3); flex: none; }
+.kind-art picture { display: block; }
+.kind-toggle { min-height: 44px; padding: 0 var(--s5); font: inherit; font-weight: 600; color: var(--frame-ink); background: transparent; border: 2px solid var(--frame-ink-soft); border-radius: 999px; cursor: pointer; }
+.kind-toggle:hover { border-color: var(--frame-ink); }
+.frame--foot .kind-toggle:focus-visible { outline-color: var(--frame-accent); }
