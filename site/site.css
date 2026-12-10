@@ -417,3 +417,7 @@ dl.tally dd { margin: 0; font-weight: 700; }
 .pager__more { list-style: none; margin: var(--s5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); }
 .pager__more a { display: inline-block; padding: var(--s2) 0; }
 @media print { .crumbs, .pager { display: none; } }
+/* Footer mark: two people, one world. Animated on the home pages; holds still with reduce motion. */
+.kind { display: flex; align-items: center; gap: var(--s5); margin: 0 0 var(--s5); }
+.kind img { flex: none; border-radius: var(--s3); }
+.frame--foot .kind p { margin: 0; color: var(--frame-ink); font-size: var(--fs-md, 1rem); }
