@@ -426,3 +426,6 @@ dl.tally dd { margin: 0; font-weight: 700; }
 .kind-toggle { min-height: 44px; padding: 0 var(--s5); font: inherit; font-weight: 600; color: var(--frame-ink); background: transparent; border: 2px solid var(--frame-ink-soft); border-radius: 999px; cursor: pointer; }
 .kind-toggle:hover { border-color: var(--frame-ink); }
 .frame--foot .kind-toggle:focus-visible { outline-color: var(--frame-accent); }
+
+/* Let the footer tagline wrap beside the mark on the narrowest phones */
+.kind p { min-width: 0; overflow-wrap: break-word; }

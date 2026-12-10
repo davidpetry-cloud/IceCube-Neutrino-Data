@@ -182,3 +182,7 @@ figcaption { font-size: var(--fs-sm); color: var(--ink-soft); margin-top: var(--
 @media print {
   .frame { background: none; color: #000; } .frame::before, .horizon { display: none; }
 }
+
+/* Footer links (privacy note): a comfortable tap target, hidden in print */
+.frame--foot .foot-links a { display: inline-block; padding: var(--s2) 0; }
+@media print { .frame--foot .foot-links { display: none; } }
